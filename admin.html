@@ -41,7 +41,8 @@ body{padding:20px 16px 60px}
       <div class="inp"><input id="em" type="email" placeholder="email@cliente.com" autocapitalize="off"></div>
       <div class="inp"><input id="nm" placeholder="Nome (opcional)"></div>
     </div>
-    <div class="ad-row"><button class="btn" id="blib">Liberar acesso</button><button class="btn ghost" id="bblq">Bloquear</button></div>
+    <div class="ad-row"><button class="btn" id="blib">Liberar vitalício</button><button class="btn" id="bmes">Liberar mensal (+30 dias)</button></div>
+    <button class="btn ghost" id="bblq">Bloquear</button>
     <button class="btn ghost" id="bbv">Enviar e-mail de instalação para esse e-mail</button>
     <button class="btn ghost" id="brec">Mandar e-mails de recuperação (abandonou o pagamento)</button>
     <p id="msg" class="small"></p>
@@ -76,10 +77,11 @@ body{padding:20px 16px 60px}
   function draw() {
     const q = ($('#busca').value || '').toLowerCase();
     const arr = ITENS.filter(i => i.email.includes(q));
-    const at = ITENS.filter(i => i.status === 'ativo').length;
-    $('#cnt').textContent = at + ' ativos · ' + ITENS.length + ' no total' + (FIXOS.length ? ' · ' + FIXOS.length + ' fixos' : '');
-    $('#list').innerHTML = arr.map(i => `<div class="ad-it"><div class="t"><b>${esc(i.email)}</b><span class="tiny muted">${esc(i.nome || '')}${i.nome ? ' · ' : ''}${esc(i.origem || '')} · ${esc((i.atualizado || '').slice(0, 10).split('-').reverse().join('/'))}${i.boasVindas ? ' · 📧 instruções enviadas' : i.boasVindasErro ? ' · ⚠️ e-mail de instruções falhou' : ''}</span></div><span class="pill ${esc(i.status)}">${i.status === 'ativo' ? 'ativo' : 'bloqueado'}</span><button data-e="${esc(i.email)}" data-a="${i.status === 'ativo' ? 'bloquear' : 'liberar'}">${i.status === 'ativo' ? 'Bloquear' : 'Liberar'}</button></div>`).join('') || '<p class="small muted">Ninguém ainda.</p>';
-    document.querySelectorAll('#list [data-e]').forEach(b => b.onclick = async () => { const r = await call({ acao: b.dataset.a, email: b.dataset.e }); if (r.ok) load(); });
+    const vence = i => i.plano === 'mensal' && i.ate && Date.parse(i.ate) + 3 * 864e5 < Date.now();
+    const ativos = ITENS.filter(i => i.status === 'ativo' && !vence(i)), men = ativos.filter(i => i.plano === 'mensal');
+    $('#cnt').textContent = ativos.length + ' ativos (' + (ativos.length - men.length) + ' vitalício · ' + men.length + ' mensal = R$ ' + (men.length * 9.9).toFixed(2).replace('.', ',') + '/mês) · ' + ITENS.length + ' no total' + (FIXOS.length ? ' · ' + FIXOS.length + ' fixos' : '');
+    $('#list').innerHTML = arr.map(i => `<div class="ad-it"><div class="t"><b>${esc(i.email)}</b><span class="tiny muted">${esc(i.nome || '')}${i.nome ? ' · ' : ''}${esc(i.origem || '')} · ${esc((i.atualizado || '').slice(0, 10).split('-').reverse().join('/'))}${i.boasVindas ? ' · 📧 instruções enviadas' : i.boasVindasErro ? ' · ⚠️ e-mail de instruções falhou' : ''}</span></div><span class="pill ${esc(i.status)}">${i.status !== 'ativo' ? 'bloqueado' : vence(i) ? 'vencido' : i.plano === 'mensal' ? 'mensal' + (i.cancelada ? ' · cancelou' : '') + ' até ' + esc((i.ate || '').slice(0, 10).split('-').reverse().join('/')) : 'vitalício'}</span><button data-e="${esc(i.email)}" data-a="${i.status === 'ativo' ? 'bloquear' : 'liberar'}">${i.status === 'ativo' ? 'Bloquear' : 'Liberar'}</button></div>`).join('') || '<p class="small muted">Ninguém ainda.</p>';
+    document.querySelectorAll('#list [data-e]').forEach(b => b.onclick = async () => { const r = await call({ acao: b.dataset.a, email: b.dataset.e, manter: true }); if (r.ok) load(); });
   }
   async function load() {
     const r = await call({ acao: 'listar' });
@@ -107,12 +109,12 @@ body{padding:20px 16px 60px}
   async function acao(a) {
     const email = ($('#em').value || '').trim().toLowerCase();
     const r = await call({ acao: a, email, nome: ($('#nm').value || '').trim() });
-    $('#msg').textContent = r.ok ? ({ liberar: '✓ Acesso liberado para ', bloquear: '✓ Acesso bloqueado para ', boasvindas: '✓ E-mail de instalação enviado para ', recuperar: r.ja ? 'Esse e-mail já está recebendo a recuperação: ' : '✓ Recuperação agendada (1º e-mail em até 15 min, entre 7h e 23h; depois 24h e 72h) para ' }[a]) + email : r.erro === 'ja_comprou' ? 'Esse e-mail já comprou. Nada foi enviado.' : 'Erro: ' + (r.erro || r.status);
+    $('#msg').textContent = r.ok ? ({ liberar: '✓ Acesso vitalício liberado para ', mensal: '✓ Acesso mensal (+30 dias) liberado para ', bloquear: '✓ Acesso bloqueado para ', boasvindas: '✓ E-mail de instalação enviado para ', recuperar: r.ja ? 'Esse e-mail já está recebendo a recuperação: ' : '✓ Recuperação agendada (1º e-mail em até 15 min, entre 7h e 23h; depois 24h e 72h) para ' }[a]) + email : r.erro === 'ja_comprou' ? 'Esse e-mail já comprou. Nada foi enviado.' : 'Erro: ' + (r.erro || r.status);
     if (r.ok) { $('#em').value = ''; $('#nm').value = ''; load(); }
   }
   $('#bkey').onclick = () => { KEY = $('#key').value.trim(); try { sessionStorage.setItem('efr.admkey', KEY); } catch (e) {} load(); };
   $('#key').onkeydown = e => { if (e.key === 'Enter') $('#bkey').click(); };
-  $('#blib').onclick = () => acao('liberar'); $('#bblq').onclick = () => acao('bloquear'); $('#bbv').onclick = () => acao('boasvindas'); $('#brec').onclick = () => acao('recuperar');
+  $('#blib').onclick = () => acao('liberar'); $('#bmes').onclick = () => acao('mensal'); $('#bblq').onclick = () => acao('bloquear'); $('#bbv').onclick = () => acao('boasvindas'); $('#brec').onclick = () => acao('recuperar');
   $('#busca').oninput = draw;
   if (KEY) load();
 })();

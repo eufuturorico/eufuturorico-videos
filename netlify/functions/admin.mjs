@@ -19,9 +19,10 @@ export default async (req) => {
   if (b.acao === 'funil') return json({ ok: true, ...(await resumo(Math.max(1, Math.min(90, +b.dias || 14)))) });
   const email = normEmail(b.email);
   if (!emailOk(email)) return json({ erro: 'email_invalido' }, 400);
-  if (b.acao === 'liberar' || b.acao === 'bloquear') {
+  if (b.acao === 'liberar' || b.acao === 'bloquear' || b.acao === 'mensal') {
     const ant = (await st.get(email, { type: 'json' })) || {};
-    const v = { ...ant, status: b.acao === 'liberar' ? 'ativo' : 'bloqueado', nome: b.nome || ant.nome || '', origem: ant.origem || 'manual', evento: 'manual', atualizado: new Date().toISOString(), criado: ant.criado || new Date().toISOString() };
+    const pl = b.acao === 'mensal' ? { plano: 'mensal', ate: new Date(Math.max(Date.now(), Date.parse(ant.ate || 0) || 0) + 30 * 864e5).toISOString(), cancelada: '' } : b.acao === 'liberar' && !b.manter ? { plano: 'vitalicio', ate: '' } : {};
+    const v = { ...ant, ...pl, status: b.acao === 'bloquear' ? 'bloqueado' : 'ativo', nome: b.nome || ant.nome || '', origem: ant.origem || 'manual', evento: 'manual', atualizado: new Date().toISOString(), criado: ant.criado || new Date().toISOString() };
     await st.setJSON(email, v);
     return json({ ok: true, email, ...v });
   }
