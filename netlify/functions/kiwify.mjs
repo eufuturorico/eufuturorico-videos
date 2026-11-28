@@ -4,9 +4,13 @@ import { registrar } from '../lib/funil.mjs';
 import { enviarBoasVindas } from '../lib/boasvindas.mjs';
 import { recuperas } from '../lib/recupera.mjs';
 
-const LIBERA = ['paid', 'approved', 'order_approved', 'compra_aprovada', 'subscription_renewed'];
+const LIBERA = ['paid', 'approved', 'order_approved', 'compra_aprovada', 'subscription_renewed', 'subscription_active', 'active'];
+const SUB_FIM = ['subscription_canceled', 'subscription_cancelled', 'canceled', 'cancelled', 'assinatura_cancelada'];
+const SUB_ATRASO = ['subscription_late', 'subscription_overdue', 'late', 'overdue', 'assinatura_atrasada'];
+const DIA = 864e5;
 const ABANDONA = ['abandoned', 'abandoned_cart', 'cart_abandoned', 'carrinho_abandonado', 'checkout_abandoned', 'refused', 'order_refused', 'compra_recusada', 'pix_created', 'billet_created', 'boleto_created', 'waiting_payment'];
 const EXCLUI = ['refunded', 'chargedback', 'chargeback', 'order_refunded', 'order_chargedback', 'compra_reembolsada', 'canceled', 'cancelled', 'order_canceled', 'subscription_canceled'];
+const dataOk = v => { const t = Date.parse(v || ''); return isFinite(t) && t > Date.now() - 400 * DIA ? new Date(t).toISOString() : ''; };
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ erro: 'metodo' }, 405);
@@ -32,6 +36,21 @@ export default async (req) => {
   if (!emailOk(email)) { console.warn('webhook sem e-mail', evento, status); return json({ ok: true, ignorado: 'sem_email' }); }
 
   const st = acessos();
+  const sub = o.Subscription || o.subscription || null;
+  const subId = o.subscription_id || (sub && (sub.id || sub.subscription_id)) || '';
+  const ehSub = !!(subId || sub || evento.startsWith('subscription'));
+  const reembolso = sinais.some(s => ['refunded', 'chargedback', 'chargeback', 'order_refunded', 'order_chargedback', 'compra_reembolsada'].includes(s));
+  const a0 = !reembolso && sinais.some(s => SUB_FIM.includes(s) || SUB_ATRASO.includes(s)) ? await st.get(email, { type: 'json' }) : null;
+  if (!reembolso && sinais.some(s => SUB_FIM.includes(s) || SUB_ATRASO.includes(s)) && (ehSub || (a0 && a0.plano === 'mensal'))) {
+    const a = a0;
+    if (!a || a.plano !== 'mensal') { console.log('evento de assinatura ignorado (sem plano mensal)', evento || status); return json({ ok: true, ignorado: 'sem_assinatura' }); }
+    const fim = sinais.some(s => SUB_FIM.includes(s));
+    const prox = dataOk(sub && (sub.next_payment || sub.current_period_end));
+    await st.setJSON(email, { ...a, ate: prox && Date.parse(prox) > Date.parse(a.ate || 0) ? prox : a.ate, cancelada: fim ? new Date().toISOString() : a.cancelada || '', atrasada: fim ? '' : new Date().toISOString(), evento: evento || status, atualizado: new Date().toISOString() });
+    if (fim) await marcar('cancelamento');
+    console.log(fim ? 'assinatura cancelada: acesso até' : 'assinatura atrasada: acesso até', a.ate, email.replace(/(.).+@/, '$1***@'));
+    return json({ ok: true, status: fim ? 'cancelada' : 'atrasada' });
+  }
   if (sinais.some(s => EXCLUI.includes(s))) {
     await st.delete(email);
     await codigos().delete(email);
@@ -54,12 +73,16 @@ export default async (req) => {
   const novo = 'ativo';
 
   const ant = (await st.get(email, { type: 'json' })) || {};
+  const vital = ant.status === 'ativo' && ant.plano !== 'mensal';
+  const plano = ehSub && !vital ? 'mensal' : 'vitalicio';
+  const prox = dataOk(sub && (sub.next_payment || sub.current_period_end));
+  const ate = plano === 'mensal' ? (prox && Date.parse(prox) > Date.now() ? prox : new Date(Date.now() + 32 * DIA).toISOString()) : '';
   await st.setJSON(email, {
-    ...ant, status: novo, nome: cli.full_name || cli.first_name || cli.name || ant.nome || '',
+    ...ant, status: novo, plano, ate, assinatura: plano === 'mensal' ? subId || ant.assinatura || '' : '', cancelada: '', atrasada: '', nome: cli.full_name || cli.first_name || cli.name || ant.nome || '',
     pedido: o.order_id || o.order_ref || ant.pedido || '', produto: (o.Product && (o.Product.product_name || o.Product.name)) || ant.produto || '',
     evento: evento || status, origem: 'kiwify', atualizado: new Date().toISOString(), criado: ant.criado || new Date().toISOString()
   });
-  await marcar('venda');
+  if (!(ant.status === 'ativo' && plano === 'mensal' && ant.plano === 'mensal')) await marcar(plano === 'mensal' ? 'assinatura' : 'venda'); else await marcar('renovacao');
   try { const rs = recuperas(), rc = await rs.get(email, { type: 'json' }); if (rc) { if ((rc.enviados || []).length) await marcar('recuperado'); await rs.delete(email); } } catch (e) { console.warn('recupera limpeza', e.message); }
   if (!ant.boasVindas || ant.status !== 'ativo') {
     try {

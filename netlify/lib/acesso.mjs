@@ -33,7 +33,9 @@ export function liberadosFixos() {
 export async function acessoAtivo(email) {
   if (liberadosFixos().includes(email)) return { status: 'ativo', origem: 'fixo' };
   const a = await acessos().get(email, { type: 'json' });
-  return a && a.status === 'ativo' ? a : null;
+  if (!a || a.status !== 'ativo') return null;
+  if (a.plano === 'mensal' && a.ate && Date.parse(a.ate) + 3 * 864e5 < Date.now()) return null;
+  return a;
 }
 
 export const hashCodigo = (email, cod) => createHash('sha256').update(email + ':' + cod + ':' + env('SESSION_SECRET')).digest('hex');

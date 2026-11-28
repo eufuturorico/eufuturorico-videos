@@ -409,6 +409,9 @@ section[id]{scroll-margin-top:60px}
 .mcta p b{color:var(--ouro)}
 .mcta small{color:var(--muted);font-size:13px}
 @media(max-width:560px){.mcta .btn{width:100%;justify-content:center}}
+.omes{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.omes[hidden]{display:none}.omes p{margin:4px 0 0;font-size:14px;opacity:.8}.omes-p{font-weight:800;opacity:1}.omes .btn{flex:0 0 auto;padding:12px 16px;font-size:14px}
+@media(max-width:420px){.omes{flex-direction:column;align-items:stretch;text-align:center}}
 </style>
 </head>
 <body>
@@ -630,6 +633,10 @@ section[id]{scroll-margin-top:60px}
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Todas as atualizações futuras</b> sem pagar de novo</span></li>
       </ul>
     </div>
+    <div class="omes rv" id="omes" hidden>
+      <div><b>Prefere pagar por mês?</b><p><span class="omes-p">R$ <span id="mesv">9,90</span>/mês</span> · cancele quando quiser, sem multa</p></div>
+      <a class="btn ghost" href="#" id="mesbtn" rel="noopener">Assinar mensal</a>
+    </div>
     <div class="guar rv">
       <div class="seal"><div><b>7</b><span>DIAS</span></div></div>
       <div><h3>Garantia incondicional de 7 dias</h3><p>Não gostou, por qualquer motivo? Peça o reembolso pela Kiwify e receba 100% de volta.</p></div>
@@ -676,6 +683,8 @@ section[id]{scroll-margin-top:60px}
 <script>
 (() => {
   const CHECKOUT = 'https://pay.kiwify.com.br/YDH2bQZ';
+  const CHECKOUT_MENSAL = '';
+  const PRECO_MENSAL = '9,90';
   const pronto = !/SEU-LINK/.test(CHECKOUT);
   document.querySelectorAll('[data-buy]').forEach(a => {
     if (pronto) a.rel = 'noopener';
@@ -711,6 +720,15 @@ section[id]{scroll-margin-top:60px}
     if (pronto) a.href = LINK;
     a.addEventListener('click', () => ev('checkout'));
   });
+  if (/^https:\/\/pay\.kiwify\.com\.br\//.test(CHECKOUT_MENSAL)) {
+    const om = $('omes'), mb = $('mesbtn');
+    $('mesv').textContent = PRECO_MENSAL; om.hidden = false;
+    mb.href = CHECKOUT_MENSAL + '?' + ckp.replace('utm_campaign=' + encodeURIComponent(ori.c || 'oferta'), 'utm_campaign=mensal');
+    mb.addEventListener('click', () => ev('checkout'));
+    const tg = document.querySelector('#preco .offer .tag'); if (tg) tg.textContent = 'Mais vantajoso · pagamento único';
+    const dl = document.querySelector('#preco .offer .daily'); if (dl) dl.innerHTML = `Custa menos que <b class="verde">5 meses</b> do plano mensal, e é seu para sempre.`;
+    document.querySelectorAll('#faq summary').forEach(su => { if (/assinatura/i.test(su.textContent)) { su.textContent = 'É assinatura? Vou pagar todo mês?'; su.nextElementSibling.textContent = `Você escolhe: R$ 47 uma vez, com acesso vitalício e todas as atualizações, ou R$ ${PRECO_MENSAL} por mês, cancelando quando quiser. Os dois têm 7 dias de garantia.`; } });
+  }
 
   /* ---------- teste com a PETR4 ---------- */
   const LIVRE = 'PETR4';
