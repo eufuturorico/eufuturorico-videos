@@ -409,9 +409,29 @@ section[id]{scroll-margin-top:60px}
 .mcta p b{color:var(--ouro)}
 .mcta small{color:var(--muted);font-size:13px}
 @media(max-width:560px){.mcta .btn{width:100%;justify-content:center}}
-.omes{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
-.omes[hidden]{display:none}.omes p{margin:4px 0 0;font-size:14px;opacity:.8}.omes-p{font-weight:800;opacity:1}.omes .btn{flex:0 0 auto;padding:12px 16px;font-size:14px}
-@media(max-width:420px){.omes{flex-direction:column;align-items:stretch;text-align:center}}
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.planos.um{grid-template-columns:1fr}
+.pl{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 14px 14px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--linha);text-align:center}
+.pl-v{background:linear-gradient(180deg,rgba(245,193,61,.16),rgba(245,193,61,.04));border-color:rgba(245,193,61,.7);box-shadow:0 18px 50px -20px rgba(245,193,61,.45)}
+.pl-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 10px;border-radius:999px;background:linear-gradient(180deg,#FFDA6B,#F5A623);color:#0A0E24;font:800 11px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pl-n{font:800 13px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pl-v .pl-n{color:var(--ouro)}
+.pl-p{font:900 40px/1 var(--display);letter-spacing:-.04em;margin:4px 0 0}
+.pl-p sup{font-size:15px;vertical-align:top;margin-right:2px;letter-spacing:0;position:relative;top:6px}
+.pl-p small{display:block;font:600 13px Inter,system-ui,sans-serif;letter-spacing:0;color:var(--muted);margin-top:6px}
+.pl-d{font-size:12.5px;color:var(--muted);line-height:1.35;flex:1}
+.pl .btn{margin-top:8px;padding:13px 10px;font-size:14.5px}
+.offer .incl{margin:22px 0 0;padding-top:20px;border-top:1px solid var(--linha);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.offer .incl+ul{margin-top:12px;padding-top:0;border-top:0}
+.pmod{position:fixed;inset:0;z-index:100;display:grid;align-items:end;justify-items:center}
+.pmod[hidden]{display:none}
+.pmod-bg{position:absolute;inset:0;background:rgba(5,7,20,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}
+.pmod-box{position:relative;width:min(560px,100%);padding:26px 18px calc(22px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;background:linear-gradient(180deg,#141C4A,#0B1030);border:1px solid rgba(245,193,61,.3);border-bottom:0;transform:translateY(100%);transition:transform .22s ease-out;text-align:center}
+.pmod.on .pmod-bg{opacity:1}.pmod.on .pmod-box{transform:none}
+.pmod-box h3{font:900 26px var(--display);letter-spacing:-.02em;margin:8px 0 22px}
+.pmod-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--txt);font-size:22px;cursor:pointer}
+.pmod-g{margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+@media(min-width:640px){.pmod{align-items:center}.pmod-box{border-radius:28px;border-bottom:1px solid rgba(245,193,61,.3)}}
 </style>
 </head>
 <body>
@@ -451,7 +471,7 @@ section[id]{scroll-margin-top:60px}
       <h1>Saiba em <span class="grad">instantes</span> se o seu investimento vale a pena.</h1>
       <p class="lead">Ações da B3, FIIs, ações dos EUA e renda fixa analisados com os números de hoje. Mais as taxas do dia, oportunidades do filtro, notícias, carteira e renda passiva num app só.</p>
       <div class="cta">
-        <a class="btn" href="#preco" data-buy>Quero o app · R$ 47 <svg class="ico"><use href="#i-seta"/></svg></a>
+        <a class="btn" href="#preco" data-buy>Quero o app · a partir de R$ 9,90 <svg class="ico"><use href="#i-seta"/></svg></a>
         <a class="tbtn" href="#teste"><span class="tplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ttx"><b>Testar o app agora</b><small>Veja a análise da Petrobras ao vivo</small></span></a>
       </div>
       <div class="micro"><span>Pagamento único</span><span>Acesso vitalício</span><span>Garantia de 7 dias</span></div>
@@ -617,25 +637,23 @@ section[id]{scroll-margin-top:60px}
 
 <section id="preco" class="price">
   <div class="wrap">
-    <div class="sh c rv"><span class="kicker"><b>Acesso vitalício</b></span><h2>Quanto custa continuar <span class="verm">no escuro</span>?</h2><p class="lead">Uma ação comprada cara pode custar centenas de reais. O app custa menos que um lanche, uma vez só.</p></div>
+    <div class="sh c rv"><span class="kicker"><b>Mensal ou vitalício</b></span><h2>Quanto custa continuar <span class="verm">no escuro</span>?</h2><p class="lead">Uma ação comprada cara pode custar centenas de reais. O app custa menos que um lanche por mês, ou R$ 47 uma vez só.</p></div>
     <div class="offer rv">
-      <span class="tag">Pagamento único</span>
-      <div class="amount"><p class="rs"><sup>R$</sup>47</p><p class="per">uma vez<br>acesso para sempre</p></div>
-      <p class="daily">Dá <b class="verde">R$ 0,13 por dia</b> no primeiro ano. Depois, nenhuma mensalidade.</p>
-      <a class="btn full" href="#" data-buy data-checkout>Quero minha Carteira Inteligente</a>
+      <span class="tag">Escolha seu plano</span>
+      <div class="planos">
+        <div class="pl pl-m"><span class="pl-n">Mensal</span><p class="pl-p"><sup>R$</sup>9,90<small>/mês</small></p><p class="pl-d">Cancele quando quiser</p><a class="btn ghost full" href="#" data-plano="mensal" rel="noopener">Assinar mensal</a></div>
+        <div class="pl pl-v"><span class="pl-badge">Mais vantajoso</span><span class="pl-n">Vitalício</span><p class="pl-p"><sup>R$</sup>47<small>uma vez</small></p><p class="pl-d">Menos que 5 meses do mensal, e é seu para sempre</p><a class="btn full" href="#" data-plano="vitalicio" rel="noopener">Quero o vitalício</a></div>
+      </div>
       <div class="pay"><span>Pix</span><span>Cartão de crédito</span><span>Compra segura Kiwify</span></div>
+      <p class="incl">Os dois planos incluem:</p>
       <ul>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Análise de ações, FIIs, EUA e renda fixa</b> com dados oficiais de hoje</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Ranking diário do filtro</b>, comparador e ações que cabem no bolso</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Orçamento do mês</b> com categorias e gastos fixos</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Carteira, dividendos</b> e as contas que eles já pagam</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Meta de viver de renda</b>, missões e lição do dia</span></li>
-        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Todas as atualizações futuras</b> sem pagar de novo</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Todas as atualizações</b> enquanto o plano estiver ativo (no vitalício, para sempre)</span></li>
       </ul>
-    </div>
-    <div class="omes rv" id="omes" hidden>
-      <div><b>Prefere pagar por mês?</b><p><span class="omes-p">R$ <span id="mesv">9,90</span>/mês</span> · cancele quando quiser, sem multa</p></div>
-      <a class="btn ghost" href="#" id="mesbtn" rel="noopener">Assinar mensal</a>
     </div>
     <div class="guar rv">
       <div class="seal"><div><b>7</b><span>DIAS</span></div></div>
@@ -663,7 +681,7 @@ section[id]{scroll-margin-top:60px}
     <p class="assin rv">Rico não chuta. Rico confere.</p>
     <h2 class="rv">Seu eu do futuro agradece a decisão de hoje.</h2>
     <p class="lead rv">Comece agora a saber para onde vai seu dinheiro e onde ele rende mais.</p>
-    <a class="btn rv" href="#preco" data-buy>Quero minha Carteira Inteligente por R$ 47</a>
+    <a class="btn rv" href="#preco" data-buy>Quero minha Carteira Inteligente</a>
     <div class="micro"><span>Pagamento único</span><span>Acesso vitalício</span><span>Garantia de 7 dias</span></div>
   </div>
 </section>
@@ -678,6 +696,10 @@ section[id]{scroll-margin-top:60px}
   </div>
 </footer>
 
+<div class="pmod" id="pmod" hidden role="dialog" aria-modal="true" aria-labelledby="pmodt"><div class="pmod-bg" data-fecha></div><div class="pmod-box"><button class="pmod-x" data-fecha aria-label="Fechar">×</button><span class="kicker"><b>Carteira Inteligente</b></span><h3 id="pmodt">Escolha seu plano</h3><div class="planos">
+        <div class="pl pl-m"><span class="pl-n">Mensal</span><p class="pl-p"><sup>R$</sup>9,90<small>/mês</small></p><p class="pl-d">Cancele quando quiser</p><a class="btn ghost full" href="#" data-plano="mensal" rel="noopener">Assinar mensal</a></div>
+        <div class="pl pl-v"><span class="pl-badge">Mais vantajoso</span><span class="pl-n">Vitalício</span><p class="pl-p"><sup>R$</sup>47<small>uma vez</small></p><p class="pl-d">Menos que 5 meses do mensal, e é seu para sempre</p><a class="btn full" href="#" data-plano="vitalicio" rel="noopener">Quero o vitalício</a></div>
+      </div><p class="pmod-g">🛡️ Garantia de 7 dias nos dois planos · Pix ou cartão · Compra segura Kiwify</p></div></div>
 <div class="sticky" id="sticky"><div class="p"><b>R$ 47</b><small>ou R$ 9,90/mês</small></div><a class="btn" href="#preco" data-buy>Quero o app</a></div>
 
 <script>
@@ -686,10 +708,6 @@ section[id]{scroll-margin-top:60px}
   const CHECKOUT_MENSAL = 'https://pay.kiwify.com.br/FQZNmN5';
   const PRECO_MENSAL = '9,90';
   const pronto = !/SEU-LINK/.test(CHECKOUT);
-  document.querySelectorAll('[data-buy]').forEach(a => {
-    if (pronto) a.rel = 'noopener';
-    else if (a.hasAttribute('data-checkout')) a.href = '#preco';
-  });
 
   const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   const $ = id => document.getElementById(id);
@@ -716,19 +734,21 @@ section[id]{scroll-margin-top:60px}
   ev('visita');
   const ckp = new URLSearchParams({ utm_source: ori.s, utm_medium: ori.m || 'site', utm_campaign: ori.c || 'oferta', src: ori.s }).toString();
   const LINK = pronto ? CHECKOUT + '?' + ckp : '#preco';
-  document.querySelectorAll('[data-buy]').forEach(a => {
-    if (pronto) a.href = LINK;
-    a.addEventListener('click', () => ev('checkout'));
+  const temMes = /^https:\/\/pay\.kiwify\.com\.br\//.test(CHECKOUT_MENSAL);
+  const LINK_MES = temMes ? CHECKOUT_MENSAL + '?' + ckp.replace('utm_campaign=' + encodeURIComponent(ori.c || 'oferta'), 'utm_campaign=mensal') : '';
+  document.querySelectorAll('[data-plano]').forEach(a => {
+    const m = a.dataset.plano === 'mensal';
+    if (m && !temMes) { a.closest('.pl').remove(); return; }
+    a.href = m ? LINK_MES : LINK;
+    a.addEventListener('click', () => { ev('checkout'); fecharPlanos(); });
   });
-  if (/^https:\/\/pay\.kiwify\.com\.br\//.test(CHECKOUT_MENSAL)) {
-    const om = $('omes'), mb = $('mesbtn');
-    $('mesv').textContent = PRECO_MENSAL; om.hidden = false;
-    mb.href = CHECKOUT_MENSAL + '?' + ckp.replace('utm_campaign=' + encodeURIComponent(ori.c || 'oferta'), 'utm_campaign=mensal');
-    mb.addEventListener('click', () => ev('checkout'));
-    const tg = document.querySelector('#preco .offer .tag'); if (tg) tg.textContent = 'Mais vantajoso · pagamento único';
-    const dl = document.querySelector('#preco .offer .daily'); if (dl) dl.innerHTML = `Custa menos que <b class="verde">5 meses</b> do plano mensal, e é seu para sempre.`;
-    document.querySelectorAll('#faq summary').forEach(su => { if (/assinatura/i.test(su.textContent)) { su.textContent = 'É assinatura? Vou pagar todo mês?'; su.nextElementSibling.textContent = `Você escolhe: R$ 47 uma vez, com acesso vitalício e todas as atualizações, ou R$ ${PRECO_MENSAL} por mês, cancelando quando quiser. Os dois têm 7 dias de garantia.`; } });
-  }
+  if (!temMes) document.querySelectorAll('.planos').forEach(p => p.classList.add('um'));
+  const pm = $('pmod');
+  function abrirPlanos() { ev('preco'); pm.hidden = false; requestAnimationFrame(() => pm.classList.add('on')); document.body.style.overflow = 'hidden'; }
+  function fecharPlanos() { pm.classList.remove('on'); document.body.style.overflow = ''; setTimeout(() => { pm.hidden = true; }, 220); }
+  pm.querySelectorAll('[data-fecha]').forEach(b => b.addEventListener('click', fecharPlanos));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pm.hidden) fecharPlanos(); });
+  document.querySelectorAll('[data-buy]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrirPlanos(); }));
 
   /* ---------- teste com a PETR4 ---------- */
   const LIVRE = 'PETR4';
@@ -777,13 +797,13 @@ section[id]{scroll-margin-top:60px}
   }
   const dres = $('dres'), dcode = $('dcode');
   const marcaChip = c => document.querySelectorAll('#dchips button').forEach(b => b.classList.toggle('on', b.dataset.d === c));
-  const bindBuy = () => dres.querySelectorAll('[data-buy2]').forEach(a => a.addEventListener('click', () => ev('checkout')));
+  const bindBuy = () => dres.querySelectorAll('[data-buy2]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrirPlanos(); }));
   function travado(cod) {
     ev('outra');
     const nm = DADOS && DADOS.nomes && DADOS.nomes[cod], n = DADOS ? Object.keys(DADOS.nomes || {}).length : 0;
     dres.innerHTML = `<div class="dlock"><h3>🔒 ${esc(cod)}${nm ? ' · ' + esc(nm) : ''}</h3>
       <p>${nm ? 'Essa ação está no app, com balanço da CVM e cotação da B3.' : 'Não achei esse código no teste.'} No teste você analisa só a <b>PETR4</b>. No app são <b>${n || 'quase 300'} ações</b>, atualizadas todo dia.</p>
-      <a class="btn" href="${LINK}" rel="noopener" data-buy2>Liberar todas as ações · R$ 47</a>
+      <a class="btn" href="${LINK}" rel="noopener" data-buy2>Liberar todas as ações</a>
       <div class="micro"><span>Pagamento único</span><span>Garantia de 7 dias</span></div>
       <button type="button" class="back" id="dback">Ver a análise da PETR4</button></div>`;
     bindBuy();
@@ -816,7 +836,7 @@ section[id]{scroll-margin-top:60px}
       <p class="dsrc">CVM balanço ${esc(q.periodo || '')} · B3 fechamento ${dc} · Selic ${pc(sel.valor, 2)} · Banco Central</p>
       <div class="dlock"><h3>Gostou? Faltam outras ${resto} ações.</h3>
         <p>No app você analisa qualquer uma delas, monta sua lista ordenada por retorno, acompanha a carteira e vê em que mês vive de renda.</p>
-        <a class="btn" href="${LINK}" rel="noopener" data-buy2>Quero analisar todas · R$ 47</a>
+        <a class="btn" href="${LINK}" rel="noopener" data-buy2>Quero analisar todas</a>
         <div class="micro"><span>Pagamento único</span><span>Acesso vitalício</span><span>Garantia de 7 dias</span></div></div>
       <p class="dsrc">Ferramenta educativa. Não é recomendação de compra ou venda.</p>`;
     bindBuy();
@@ -836,7 +856,7 @@ section[id]{scroll-margin-top:60px}
     const M = MODOS[modo];
     dres.innerHTML = `<div class="dlock"><h3>🔒 ${esc(cod)}</h3>
       <p>No teste você analisa só ${modo === 'eua' ? 'a' : 'o'} <b>${M.livre}</b>. No app são <b>${total}</b>, atualizados todo dia.</p>
-      <a class="btn" href="${LINK}" rel="noopener" data-buy2>Liberar todos · R$ 47</a>
+      <a class="btn" href="${LINK}" rel="noopener" data-buy2>Liberar todos</a>
       <div class="micro"><span>Pagamento único</span><span>Garantia de 7 dias</span></div>
       <button type="button" class="back" id="dback">Ver a análise de ${M.livre}</button></div>`;
     bindBuy();
@@ -844,7 +864,7 @@ section[id]{scroll-margin-top:60px}
   }
   const veredito = (img, linha1, titulo, okN, retLbl, ret, retOk) => `<div class="dverd ${titulo === 'Passou com folga' ? 'ok' : titulo === 'Passou, sem folga' ? 'mid' : 'no'}"><img src="/img/reacao${Math.max(1, okN)}.webp?v=prem1" alt="" width="56" height="84"><div class="t"><small>${linha1}</small><b>${titulo}</b><small>${okN} de 4 critérios</small></div><div class="r"><small>${retLbl}</small><b class="${retOk ? 'g' : 'r'}">${ret}</b></div></div>`;
   const crit = c => `<div class="dcrit">${c.map(k => `<div class="${k.ok ? 'ok' : 'no'}"><span>${k.ok ? '✓' : '✕'}</span><p>${esc(k.n)}<b>${k.v}</b><em>${esc(k.d)}</em></p></div>`).join('')}</div>`;
-  const cta = (txt, sub) => `<div class="dlock"><h3>${txt}</h3><p>${sub}</p><a class="btn" href="${LINK}" rel="noopener" data-buy2>Quero o app completo · R$ 47</a><div class="micro"><span>Pagamento único</span><span>Acesso vitalício</span><span>Garantia de 7 dias</span></div></div>`;
+  const cta = (txt, sub) => `<div class="dlock"><h3>${txt}</h3><p>${sub}</p><a class="btn" href="${LINK}" rel="noopener" data-buy2>Quero o app completo</a><div class="micro"><span>A partir de R$ 9,90/mês</span><span>ou R$ 47 vitalício</span><span>Garantia de 7 dias</span></div></div>`;
   async function rodarEUA() {
     const cod = (dcode.value || '').toUpperCase().replace(/[^A-Z.]/g, ''); dcode.value = cod; marcaChip(cod);
     let d; try { d = await getX('eua'); } catch (e) { if (modo !== 'eua') return; dres.innerHTML = '<p class="dsrc">Não consegui carregar os dados agora. Tente de novo em instantes.</p>'; return; }
