@@ -23,7 +23,13 @@ try { DATA = JSON.parse(localStorage.getItem(KEY + '.dados') || 'null'); } catch
 let rTimer = 0;
 function agendaRender() { clearTimeout(rTimer); rTimer = setTimeout(() => { if (S.onboarded && authed()) render(); }, 80); }
 let dadosPedidos = false;
-function carregaDados() { if (dadosPedidos) return; dadosPedidos = true; loadData(); setTimeout(() => loadExtra('fiis'), 900); }
+function carregaDados() { if (dadosPedidos) return; dadosPedidos = true; loadData(); setTimeout(() => loadExtra('fiis'), 900); setTimeout(() => ['noticias', 'rf', 'eua'].forEach(k => { if (EXTRA[k]) loadExtra(k); }), 1500); }
+let extraVisto = Date.now();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (Date.now() - extraVisto < 20 * 60 * 1000) return; extraVisto = Date.now();
+  for (const k of ['noticias', 'rf', 'eua', 'fiis']) if (EXTRA[k]) { EXTRA_LOAD[k] = 0; loadExtra(k); }
+});
 async function loadData() {
   try {
     const r = await fetch('data/dados.json', { cache: 'no-cache' });
@@ -761,16 +767,16 @@ function oportunidades() {
   </section>`;
 }
 let notT = 'tudo', notN = 5;
-function quandoTxt(d) { const m = Math.max(0, (Date.now() - new Date(d)) / 6e4); return m < 60 ? 'há ' + Math.max(1, Math.round(m)) + ' min' : m < 1440 ? 'há ' + Math.round(m / 60) + ' h' : 'há ' + Math.round(m / 1440) + ' d'; }
+function haTxt(d) { const m = Math.max(0, (Date.now() - new Date(d)) / 6e4); return m < 60 ? 'há ' + Math.max(1, Math.round(m)) + ' min' : m < 1440 ? 'há ' + Math.round(m / 60) + ' h' : 'há ' + Math.round(m / 1440) + ' d'; }
 function noticiasCard() {
-  const N = EXTRA.noticias; if (!N) { loadExtra('noticias'); return ''; }
+  const N = EXTRA.noticias; if (!EXTRA_LOAD.noticias) loadExtra('noticias'); if (!N) return '';
   const minhas = new Set(S.assets.map(a => (a.code || '').toUpperCase()));
   const T = [['tudo', 'Tudo'], ['bolsa', 'Bolsa'], ['juros', 'Juros'], ['fii', 'FIIs'], ['dividendos', 'Dividendos'], ['mundo', 'Mundo']];
   const lista = N.noticias.filter(n => notT === 'tudo' || n.tema === notT).sort((a, b) => (b.tickers.some(t => minhas.has(t)) - a.tickers.some(t => minhas.has(t))) || b.quando.localeCompare(a.quando));
   return `<section class="card nws">
-    <div class="row between"><h3>Notícias</h3><span class="tiny muted">${N.gerado ? 'atualizado ' + quandoTxt(N.gerado) : ''}</span></div>
+    <div class="row between"><h3>Notícias</h3><span class="tiny muted">${N.gerado ? 'atualizado ' + haTxt(N.gerado) : ''}</span></div>
     <div class="chips scroll" id="nwt">${T.map(([k, l]) => `<button data-nwt="${k}" data-c="n-${k}" class="${notT === k ? 'on' : ''}">${k === 'tudo' ? '' : '<i class="cdot"></i>'}${l}</button>`).join('')}</div>
-    <div class="nws-l">${lista.slice(0, notN).map(n => `<a class="nw" data-c="n-${n.tema}" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer"><span class="nw-t">${esc(n.titulo)}</span><span class="nw-m">${n.tickers.filter(t => minhas.has(t)).map(t => `<em>${t} · sua carteira</em>`).join('')}<i class="cdot"></i>${{ bolsa: 'Bolsa', juros: 'Juros', fii: 'FIIs', dividendos: 'Dividendos', mundo: 'Mundo' }[n.tema] || ''} · ${esc(n.fonte)} · ${quandoTxt(n.quando)}</span></a>`).join('') || '<p class="small muted">Sem notícias deste tema agora.</p>'}</div>
+    <div class="nws-l">${lista.slice(0, notN).map(n => `<a class="nw" data-c="n-${n.tema}" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer"><span class="nw-t">${esc(n.titulo)}</span><span class="nw-m">${n.tickers.filter(t => minhas.has(t)).map(t => `<em>${t} · sua carteira</em>`).join('')}<i class="cdot"></i>${{ bolsa: 'Bolsa', juros: 'Juros', fii: 'FIIs', dividendos: 'Dividendos', mundo: 'Mundo' }[n.tema] || ''} · ${esc(n.fonte)} · ${haTxt(n.quando)}</span></a>`).join('') || '<p class="small muted">Sem notícias deste tema agora.</p>'}</div>
     ${lista.length > notN ? `<button class="more" id="nwmore">Mais notícias</button>` : ''}
     <p class="tiny dim">Manchetes com link para a matéria original no site de cada veículo.</p>
   </section>`;
