@@ -1372,7 +1372,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.a
 const resTabs = k => { if (k !== resKey) { resKey = k; resTab = 'analise'; } return `<div class="seg3 restabs" role="tablist">${[['analise', 'Análise'], ['ind', 'Indicadores'], ['sim', 'Simular']].map(([k, l]) => `<button data-rt="${k}" class="${resTab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-rt]'); if (!b) return; resTab = b.dataset.rt; document.querySelectorAll('[data-rt]').forEach(z => z.classList.toggle('on', z.dataset.rt === resTab)); document.querySelectorAll('[data-rp]').forEach(z => { z.hidden = z.dataset.rp !== resTab; }); animaAnalise(); const t = document.querySelector('.restabs'); if (t && t.getBoundingClientRect().top < 60) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 /* ---------- SIMULADOR (aba Simular) ---------- */
-const SIM = { key: '', valor: 10000, aporte: 300, anos: 10, dy: 0, g: 0, reinv: true, ver: 'pat', o: null };
+const SIM = { key: '', valor: 10000, aporte: 300, anos: 10, dy: 0, g: 0, reinv: true, ver: 'pat', sel: null, open: false, o: null };
 const SIM_SL = [
   { k: 'valor', l: 'Valor investido hoje', pre: 'R$', min: 0, max: 200000, step: 500, dec: 0 },
   { k: 'aporte', l: 'Aporte todo mês', pre: 'R$', min: 0, max: 10000, step: 50, dec: 0 },
@@ -1383,47 +1383,75 @@ const SIM_SL = [
 function simTaxas() { const m = mercadoX(), selic = (m.selic && m.selic.valor) || S.settings.selic, cdi = (m.cdi && m.cdi.valor) || selic - 0.001; return { selic, cdi }; }
 function simCalc(o) {
   const n = Math.round(SIM.anos) * 12, T = simTaxas(), dym = SIM.dy / 100 / 12, gm = Math.pow(1 + SIM.g / 100, 1 / 12) - 1, ret = o.retencao || 0;
-  let p = o.preco, cotas = Math.floor(SIM.valor / p), cash = SIM.valor - cotas * p, guard = 0, divTot = 0, inv = SIM.valor;
-  const c0 = cotas, bm = { cdi: SIM.valor, selic: SIM.valor }, fm = { cdi: Math.pow(1 + T.cdi, 1 / 12), selic: Math.pow(1 + T.selic, 1 / 12) };
+  let p = o.preco, cA = Math.floor(SIM.valor / p), cD = 0, cashA = SIM.valor - cA * p, cashD = 0, guard = 0, divTot = 0, inv = SIM.valor;
+  const c0 = cA, bm = { cdi: SIM.valor, selic: SIM.valor }, fm = { cdi: Math.pow(1 + T.cdi, 1 / 12), selic: Math.pow(1 + T.selic, 1 / 12) };
   const liq = (b, i, mes) => b - Math.max(0, b - i) * irAliq(mes * 30.4);
-  const pt = [{ a: 0, pat: SIM.valor, cdi: SIM.valor, selic: SIM.valor, renda: cotas * p * dym * (1 - ret), cotas }];
+  const rCdi = b => b * (fm.cdi - 1) * 0.85;
+  const pt = [{ a: 0, pat: SIM.valor, cdi: SIM.valor, selic: SIM.valor, renda: cA * p * dym * (1 - ret), rcdi: rCdi(SIM.valor), cotas: cA, cA, cD: 0, inv }];
   for (let mes = 1; mes <= n; mes++) {
     p *= 1 + gm;
-    const d = cotas * p * dym * (1 - ret); divTot += d;
-    if (SIM.reinv) cash += d; else guard += d;
-    cash += SIM.aporte; inv += SIM.aporte;
-    const k = Math.floor(cash / p); if (k > 0) { cotas += k; cash -= k * p; }
+    const d = (cA + cD) * p * dym * (1 - ret); divTot += d;
+    if (SIM.reinv) cashD += d; else guard += d;
+    cashA += SIM.aporte; inv += SIM.aporte;
+    let k = Math.floor(cashA / p); if (k > 0) { cA += k; cashA -= k * p; }
+    k = Math.floor(cashD / p); if (k > 0) { cD += k; cashD -= k * p; }
     bm.cdi = bm.cdi * fm.cdi + SIM.aporte; bm.selic = bm.selic * fm.selic + SIM.aporte;
-    if (mes % 12 === 0) pt.push({ a: mes / 12, pat: cotas * p + cash + guard, cdi: liq(bm.cdi, inv, mes), selic: liq(bm.selic, inv, mes), renda: cotas * p * dym * (1 - ret), cotas });
+    if (mes % 12 === 0) pt.push({ a: mes / 12, pat: (cA + cD) * p + cashA + cashD + guard, cdi: liq(bm.cdi, inv, mes), selic: liq(bm.selic, inv, mes), renda: (cA + cD) * p * dym * (1 - ret), rcdi: rCdi(bm.cdi), cotas: cA + cD, cA, cD, inv });
   }
   const f = pt[pt.length - 1];
   return { pt, f, inv, divTot, c0, p, T, ok: o.preco > 0 && (SIM.valor > 0 || SIM.aporte > 0) };
 }
+const simAno = a => a === 0 ? 'Hoje' : a === 1 ? 'Em 1 ano' : `Em ${a} anos`;
+function simTip(R, i) {
+  const q = R.pt[i], o = SIM.o, k = SIM.ver;
+  if (k === 'pat') return `<b>${simAno(q.a)}</b><span><i class="a"></i>${esc(o.code)} ${brl(q.pat, 0)}</span><span><i class="c"></i>CDI ${brl(q.cdi, 0)}</span><span><i class="s"></i>Selic ${brl(q.selic, 0)}</span>`;
+  if (k === 'renda') return `<b>${simAno(q.a)}</b><span><i class="a"></i>${esc(o.code)} ${brl(q.renda)}/mês</span><span><i class="c"></i>CDI ${brl(q.rcdi)}/mês</span>`;
+  return `<b>${simAno(q.a)}</b><span><i class="a"></i>${nf(q.cA, 0)} com seu dinheiro</span><span><i class="v"></i>${nf(q.cD, 0)} vindas dos dividendos</span><span>Total ${nf(q.cotas, 0)}</span>`;
+}
 function simChart(R) {
-  const W = 330, H = 170, L = 8, Rr = 8, Tp = 14, B = 22, pt = R.pt, n = pt.length - 1, X = i => L + (W - L - Rr) * (n ? i / n : 0);
-  const ax = pt.length <= 2 ? [0, n] : [0, Math.round(n / 2), n];
-  const xl = ax.map(i => `<text x="${X(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n ? 'end' : 'middle'}">${i === 0 ? 'hoje' : i + (i === 1 ? ' ano' : ' anos')}</text>`).join('');
-  if (SIM.ver === 'pat') {
-    const mx = Math.max(...pt.map(q => Math.max(q.pat, q.cdi, q.selic)), 1), Y = v => Tp + (H - Tp - B) * (1 - v / mx);
-    const line = k => pt.map((q, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(q[k]).toFixed(1)}`).join('');
-    const area = line('pat') + `L${X(n).toFixed(1)},${Y(0)}L${X(0)},${Y(0)}Z`;
-    return `<svg class="smch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Patrimônio ao longo do tempo comparado com CDI e Selic"><defs><linearGradient id="smg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F5C13D" stop-opacity=".38"/><stop offset="1" stop-color="#F5C13D" stop-opacity="0"/></linearGradient></defs>
-      ${[0.25, 0.5, 0.75, 1].map(f => `<line x1="${L}" x2="${W - Rr}" y1="${Y(mx * f)}" y2="${Y(mx * f)}" class="gl"/>`).join('')}
-      <path d="${area}" fill="url(#smg)"/><path d="${line('cdi')}" class="ln c"/><path d="${line('selic')}" class="ln s"/><path d="${line('pat')}" class="ln a"/>
-      <circle cx="${X(n)}" cy="${Y(pt[n].pat)}" r="4.5" class="dt"/><text x="${W - Rr}" y="${Math.max(11, Y(mx) - 3)}" text-anchor="end" class="mx">${brlK(mx)}</text>${xl}</svg>`;
+  const W = 340, H = 196, L = 46, Rr = 10, Tp = 12, B = 24, pt = R.pt, n = pt.length - 1, k = SIM.ver;
+  const sel = SIM.sel != null && SIM.sel <= n ? SIM.sel : n;
+  const X = i => L + (W - L - Rr) * (n ? i / n : 0.5);
+  const bar = k !== 'pat', slot = (W - L - Rr) / (n + 1), Xb = i => L + slot * (i + 0.5), xx = bar ? Xb : X;
+  const vals = k === 'pat' ? pt.flatMap(q => [q.pat, q.cdi, q.selic]) : k === 'renda' ? pt.flatMap(q => [q.renda, q.rcdi]) : pt.map(q => q.cotas);
+  const raw = Math.max(...vals, 1e-9), mag = Math.pow(10, Math.floor(Math.log10(raw))), stp = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10].map(s => s * mag).find(s => raw / s <= 4) || mag * 10, mx = Math.ceil(raw / stp) * stp;
+  const Y = v => Tp + (H - Tp - B) * (1 - v / mx);
+  const fy = v => k === 'cotas' ? nf(v, 0) : v >= 1e6 ? nf(v / 1e6, 2) + ' mi' : v >= 1e3 ? nf(v / 1e3, 1) + ' mil' : nf(v, 0);
+  const grid = Array.from({ length: Math.round(mx / stp) + 1 }, (_, j) => j * stp).map(v => `<line x1="${L}" x2="${W - Rr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="gl${v === 0 ? ' z' : ''}"/><text x="${L - 6}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${fy(v)}</text>`).join('');
+  const ticks = n <= 1 ? [...Array(n + 1).keys()] : [0, Math.round(n / 2), n];
+  const xl = ticks.map(i => `<text x="${xx(i).toFixed(1)}" y="${H - 7}" text-anchor="${!bar && i === 0 ? 'start' : !bar && i === n ? 'end' : 'middle'}">${i === 0 ? 'hoje' : i + 'a'}</text>`).join('');
+  const hit = pt.map((q, i) => `<rect data-smx="${i}" x="${(xx(i) - (bar ? slot : (W - L - Rr) / Math.max(n, 1)) / 2).toFixed(1)}" y="${Tp}" width="${(bar ? slot : (W - L - Rr) / Math.max(n, 1)).toFixed(1)}" height="${H - Tp - B}" class="hit"/>`).join('');
+  const defs = `<defs><linearGradient id="smg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F5C13D" stop-opacity=".38"/><stop offset="1" stop-color="#F5C13D" stop-opacity="0"/></linearGradient><linearGradient id="smb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFDA6B"/><stop offset="1" stop-color="#E9A91E"/></linearGradient><linearGradient id="smv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5BF0B0"/><stop offset="1" stop-color="#1FB877"/></linearGradient></defs>`;
+  let body;
+  if (k === 'pat') {
+    const line = kk => pt.map((q, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(q[kk]).toFixed(1)}`).join('');
+    body = `<path d="${line('pat')}L${X(n).toFixed(1)},${Y(0)}L${X(0)},${Y(0)}Z" fill="url(#smg)"/><path d="${line('cdi')}" class="ln c"/><path d="${line('selic')}" class="ln s"/><path d="${line('pat')}" class="ln a"/>
+      <line x1="${X(sel)}" x2="${X(sel)}" y1="${Tp}" y2="${H - B}" class="cur"/><circle cx="${X(sel)}" cy="${Y(pt[sel].cdi)}" r="3.5" class="dc"/><circle cx="${X(sel)}" cy="${Y(pt[sel].pat)}" r="5" class="dt"/>`;
+  } else {
+    const bw = Math.max(4, Math.min(26, slot * 0.66)), r = Math.min(5, bw / 2);
+    const rect = (i, y0, y1, cls, top) => { const h = Math.max(0, y0 - y1); if (h < 0.5) return ''; const x0 = xx(i) - bw / 2, rr = top ? Math.min(r, h) : 0; return `<path d="M${x0.toFixed(1)},${y0.toFixed(1)}V${(y1 + rr).toFixed(1)}Q${x0.toFixed(1)},${y1.toFixed(1)} ${(x0 + rr).toFixed(1)},${y1.toFixed(1)}H${(x0 + bw - rr).toFixed(1)}Q${(x0 + bw).toFixed(1)},${y1.toFixed(1)} ${(x0 + bw).toFixed(1)},${(y1 + rr).toFixed(1)}V${y0.toFixed(1)}Z" class="${cls}"/>`; };
+    if (k === 'renda') {
+      body = pt.map((q, i) => rect(i, Y(0), Y(q.renda), 'br' + (i === sel ? ' on' : ''), true)).join('') + `<path d="${pt.map((q, i) => `${i ? 'L' : 'M'}${xx(i).toFixed(1)},${Y(q.rcdi).toFixed(1)}`).join('')}" class="ln c dash"/>${pt.map((q, i) => i === sel ? `<circle cx="${xx(i)}" cy="${Y(q.rcdi)}" r="3.5" class="dc"/>` : '').join('')}`;
+    } else {
+      body = pt.map((q, i) => rect(i, Y(0), Y(q.cA), 'br' + (i === sel ? ' on' : ''), q.cD === 0) + rect(i, Y(q.cA), Y(q.cotas), 'bv' + (i === sel ? ' on' : ''), true)).join('');
+    }
   }
-  const k = SIM.ver, mx = Math.max(...pt.map(q => q[k]), 1e-9), bw = Math.max(3, Math.min(22, (W - L - Rr) / (n + 1) * 0.62));
-  return `<svg class="smch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k === 'renda' ? 'Renda por mês' : 'Cotas'} ao longo do tempo"><defs><linearGradient id="smb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFDA6B"/><stop offset="1" stop-color="#F5C13D" stop-opacity=".35"/></linearGradient></defs>
-    ${pt.map((q, i) => { const h = (H - Tp - B) * q[k] / mx; return `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, 0).toFixed(1)}" rx="${Math.min(4, bw / 2)}" fill="url(#smb)"/>`; }).join('')}
-    <text x="${W - Rr}" y="11" text-anchor="end" class="mx">${k === 'renda' ? brl(mx) + '/mês' : nf(mx, 0) + ' cotas'}</text>${xl}</svg>`;
+  return `<div class="smtip">${simTip(R, sel)}</div><svg class="smch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k === 'pat' ? 'Patrimônio comparado com CDI e Selic' : k === 'renda' ? 'Renda por mês comparada com o CDI' : 'Cotas compradas com seu dinheiro e com dividendos'}">${defs}${grid}${body}${xl}${hit}</svg>`;
+}
+function simInsight(R) {
+  const f = R.f, p0 = R.pt[0], o = SIM.o;
+  if (SIM.ver === 'renda') { const d = f.renda - f.rcdi; return `A renda vai de <b>${brl(p0.renda)}</b> para <b class="g">${brl(f.renda)}</b> por mês. ${d >= 0 ? `Fica ${brl(d)} acima do que o mesmo dinheiro no CDI pagaria (${brl(f.rcdi)}/mês, já com IR).` : `O mesmo dinheiro no CDI pagaria mais: ${brl(f.rcdi)}/mês, já com IR.`}`; }
+  if (SIM.ver === 'cotas') return SIM.reinv ? `Você termina com <b>${nf(f.cotas, 0)} cotas</b>. <b class="g">${nf(f.cD, 0)}</b> delas (${pct(f.cotas ? f.cD / f.cotas : 0, 0)}) foram compradas só com dividendos: é o efeito bola de neve.` : `Você termina com <b>${nf(f.cotas, 0)} cotas</b>, todas compradas com seu dinheiro. Ligue "Reinvestir os dividendos" para ver o efeito bola de neve.`;
+  const dif = f.pat - Math.max(f.cdi, f.selic);
+  return dif >= 0 ? `Nesse cenário, ${esc(o.code)} termina <b class="g">${brl(dif, 0)}</b> acima da melhor renda fixa.` : `Nesse cenário, ${esc(o.code)} termina <b class="r">${brl(-dif, 0)}</b> abaixo da renda fixa.`;
 }
 function simResHTML() {
   const o = SIM.o; if (!o) return '';
   const R = simCalc(o);
-  if (!R.ok) return `<p class="small muted" style="text-align:center">Coloque um valor hoje ou um aporte por mês para simular.</p>`;
+  if (!R.ok) return `<p class="small muted" style="text-align:center">Toque em Ajustar e coloque um valor hoje ou um aporte por mês para simular.</p>`;
   const f = R.f, ganho = f.pat - R.inv, mx = Math.max(f.pat, f.cdi, f.selic, 1);
   const cmp = [[o.nome, f.pat, 'a'], ['CDB 100% do CDI', f.cdi, 'c'], ['Tesouro Selic', f.selic, 's']];
-  const dif = f.pat - Math.max(f.cdi, f.selic), pc = f.pat > 0 ? Math.round(o.preco * 100) / 100 : 0;
+  const leg = SIM.ver === 'pat' ? `<span class="a">${esc(o.code)}</span><span class="c">CDI ${pct(R.T.cdi, 2)}</span><span class="s">Selic ${pct(R.T.selic, 2)}</span>` : SIM.ver === 'renda' ? `<span class="a sq">${esc(o.code)} por mês</span><span class="c dsh">CDI por mês (com IR)</span>` : `<span class="a sq">Com seu dinheiro</span><span class="v sq">Com dividendos</span>`;
   return `
   <div class="smkpi">
     <div class="smbig"><span class="tiny muted">Patrimônio em ${SIM.anos} ${SIM.anos == 1 ? 'ano' : 'anos'}</span><b class="num o">${brl(f.pat, 0)}</b><span class="tiny ${ganho >= 0 ? 'g' : 'r'}">${ganho >= 0 ? '+' : '−'}${brl(Math.abs(ganho), 0)} sobre ${brl(R.inv, 0)} investidos</span></div>
@@ -1432,46 +1460,61 @@ function simResHTML() {
     <div><span class="tiny muted">Cotas</span><b class="num">${nf(R.c0, 0)} → ${nf(f.cotas, 0)}</b></div>
     <div><span class="tiny muted">Preço da cota no fim</span><b class="num">${brl(R.p)}</b></div>
   </div>
-  <div class="smver" role="tablist">${[['pat', 'Patrimônio'], ['renda', 'Renda/mês'], ['cotas', 'Cotas']].map(([k, l]) => `<button data-smv="${k}" class="${SIM.ver === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-  ${simChart(R)}
-  ${SIM.ver === 'pat' ? `<div class="smleg"><span class="a">${esc(o.code)}</span><span class="c">CDI ${pct(R.T.cdi, 2)}</span><span class="s">Selic ${pct(R.T.selic, 2)}</span></div>` : ''}
+  <div class="smgraf">
+    <div class="smver" role="tablist">${[['pat', 'Patrimônio'], ['renda', 'Renda/mês'], ['cotas', 'Cotas']].map(([k, l]) => `<button data-smv="${k}" class="${SIM.ver === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    ${simChart(R)}
+    <div class="smleg">${leg}</div>
+    <p class="sminsight">${simInsight(R)}</p>
+    <p class="tiny dim" style="text-align:center">Toque no gráfico para ver cada ano</p>
+  </div>
   <div class="smcmp">
     <p class="label">Comparando no mesmo prazo e com os mesmos aportes</p>
     ${cmp.map(([n, v, c]) => `<div class="smrow ${c}"><div class="row between"><span>${esc(n)}</span><b class="num">${brl(v, 0)}</b></div><i style="--w:${Math.max(2, v / mx * 100).toFixed(1)}%"></i></div>`).join('')}
-    <p class="small ${dif >= 0 ? 'g' : 'r'}" style="margin-top:4px">${dif >= 0 ? `Nesse cenário, ${esc(o.code)} termina ${brl(dif, 0)} acima da melhor renda fixa.` : `Nesse cenário, ${esc(o.code)} termina ${brl(-dif, 0)} abaixo da renda fixa: para empatar, a cota precisaria render mais.`}</p>
   </div>
-  <p class="tiny dim">Cotas inteiras a ${brl(pc)}${o.fx ? ` (${usd(o.precoUS)} × dólar ${brl(o.fx, 2)}, mantido)` : ''}; sobra em dinheiro entra na próxima compra. ${SIM.reinv ? 'Dividendos reinvestidos todo mês.' : 'Dividendos guardados em dinheiro, sem reinvestir.'} ${o.notaIR} CDI e Selic de hoje mantidos no período, com IR da renda fixa já descontado (tabela regressiva).</p>`;
+  <p class="tiny dim">Cotas inteiras a ${brl(o.preco)}${o.fx ? ` (${usd(o.precoUS)} × dólar ${brl(o.fx, 2)}, mantido)` : ''}; sobra em dinheiro entra na próxima compra. ${SIM.reinv ? 'Dividendos reinvestidos todo mês.' : 'Dividendos guardados em dinheiro, sem reinvestir.'} ${o.notaIR} CDI e Selic de hoje mantidos no período, com IR da renda fixa já descontado (tabela regressiva).</p>`;
 }
+function simResumo() { return `<span>${brl(SIM.valor, 0)}${SIM.aporte ? ` + ${brl(SIM.aporte, 0)}/mês` : ''}</span><span>${SIM.anos} ${SIM.anos == 1 ? 'ano' : 'anos'}</span><span>DY ${nf(SIM.dy, 1)}%</span><span>${SIM.g >= 0 ? '+' : ''}${nf(SIM.g, 1)}%/ano</span><span>${SIM.reinv ? 'reinveste' : 'não reinveste'}</span>`; }
 function simPane(o) {
-  if (SIM.key !== o.key) { SIM.key = o.key; SIM.dy = Math.round(Math.max(0, Math.min(20, (o.dy || 0) * 100)) * 10) / 10; SIM.g = Math.round(Math.max(-10, Math.min(20, (o.g || 0) * 100)) * 2) / 2; }
+  if (SIM.key !== o.key) { SIM.key = o.key; SIM.sel = null; SIM.dy = Math.round(Math.max(0, Math.min(20, (o.dy || 0) * 100)) * 10) / 10; SIM.g = Math.round(Math.max(-10, Math.min(20, (o.g || 0) * 100)) * 2) / 2; }
   SIM.o = o;
   const sl = d => { const v = SIM[d.k], vr = Math.min(d.max, Math.max(d.min, v)); return `<div class="sl"><div class="slh"><label for="sm_${d.k}">${d.l}${d.k === 'dy' ? ` <span class="tiny dim">(hoje ${pct(o.dy)})</span>` : d.k === 'g' ? ` <span class="tiny dim">(${o.gTxt})</span>` : ''}</label><div class="slin">${d.pre ? `<span>${d.pre}</span>` : ''}<input data-smi="${d.k}" inputmode="decimal" autocomplete="off" value="${nf(v, d.dec)}" aria-label="${d.l}">${d.suf ? `<span>${d.suf}</span>` : ''}</div></div><input type="range" id="sm_${d.k}" data-sm="${d.k}" min="${d.min}" max="${d.max}" step="${d.step}" value="${vr}" style="--v:${((vr - d.min) / (d.max - d.min) * 100).toFixed(1)}%" aria-label="${d.l}"></div>`; };
   return `<div class="stack" data-rp="sim"${resTab === 'sim' ? '' : ' hidden'}>
-  <div class="smwarn"><b>Apenas uma simulação</b><p>Os números abaixo supõem que dividendos, valorização, CDI e Selic fiquem iguais por todo o prazo. Na vida real eles mudam. Não é promessa de rendimento nem recomendação de compra ou venda.</p></div>
-  <section class="card smcard">
+  <div class="smwarn"><b>Apenas uma simulação</b><p>Os números supõem que dividendos, valorização, CDI e Selic fiquem iguais por todo o prazo. Na vida real eles mudam. Não é promessa de rendimento nem recomendação de compra ou venda.</p></div>
+  <section class="card smcard${SIM.open ? ' open' : ''}" id="smcard">
     <div class="row between"><div><p class="tiny muted">Simular</p><b class="vt" style="font-size:20px">${esc(o.code)}</b></div><span class="smpz">${brl(o.preco)} <small>por cota</small></span></div>
-    <div class="smchips">${[1, 3, 5, 10, 20].map(a => `<button data-sma="${a}" class="${SIM.anos == a ? 'on' : ''}">${a} ${a === 1 ? 'ano' : 'anos'}</button>`).join('')}</div>
-    <div class="sliders stack" style="gap:16px">${SIM_SL.map(sl).join('')}</div>
-    <button class="smtgl ${SIM.reinv ? 'on' : ''}" data-smr aria-pressed="${SIM.reinv}"><span>Reinvestir os dividendos</span><i></i></button>
-    <button class="link tiny" data-smreset>Voltar aos números de ${esc(o.code)}</button>
+    <div class="smresumo" id="smresumo">${simResumo()}</div>
+    <button class="smajb" data-smopen aria-expanded="${SIM.open}" aria-controls="smaj"><span>${SIM.open ? 'Fechar ajustes' : 'Ajustar simulação'}</span><i></i></button>
+    <div class="smaj" id="smaj"${SIM.open ? '' : ' hidden'}>
+      <div class="smchips">${[1, 3, 5, 10, 20].map(a => `<button data-sma="${a}" class="${SIM.anos == a ? 'on' : ''}">${a} ${a === 1 ? 'ano' : 'anos'}</button>`).join('')}</div>
+      <div class="stack" style="gap:16px">${SIM_SL.map(sl).join('')}</div>
+      <button class="smtgl ${SIM.reinv ? 'on' : ''}" data-smr aria-pressed="${SIM.reinv}"><span>Reinvestir os dividendos</span><i></i></button>
+      <button class="link tiny" data-smreset>Voltar aos números de ${esc(o.code)}</button>
+    </div>
   </section>
   <section class="card smres" id="simres">${simResHTML()}</section>
   </div>`;
 }
-function simRefresh() { const r = document.getElementById('simres'); if (r) r.innerHTML = deEmoji(simResHTML()); document.querySelectorAll('[data-sma]').forEach(b => b.classList.toggle('on', +b.dataset.sma === SIM.anos)); }
+function simRefresh(keepSel) { if (!keepSel) SIM.sel = null; const r = document.getElementById('simres'); if (r) r.innerHTML = deEmoji(simResHTML()); const rs = document.getElementById('smresumo'); if (rs) rs.innerHTML = simResumo(); document.querySelectorAll('[data-sma]').forEach(b => b.classList.toggle('on', +b.dataset.sma === SIM.anos)); }
 function simSync(k) { const d = SIM_SL.find(z => z.k === k); if (!d) return; const r = document.querySelector(`[data-sm="${k}"]`), t = document.querySelector(`[data-smi="${k}"]`); if (r) { r.value = Math.min(d.max, Math.max(d.min, SIM[k])); sliderFill(r); } if (t && document.activeElement !== t) t.value = nf(SIM[k], d.dec); }
 document.addEventListener('input', e => {
   const r = e.target.closest('[data-sm]'), t = e.target.closest('[data-smi]');
   if (r) { const k = r.dataset.sm; SIM[k] = Number(r.value); simSync(k); simRefresh(); }
   else if (t) { const k = t.dataset.smi, d = SIM_SL.find(z => z.k === k), v = num(t.value); if (!isFinite(v)) return; SIM[k] = k === 'anos' ? Math.max(1, Math.min(50, Math.round(v))) : Math.max(d.min < 0 ? -50 : 0, Math.min(k === 'valor' ? 1e8 : k === 'aporte' ? 1e7 : 100, v)); simSync(k); simRefresh(); }
 });
+function simSel(i) { const R = simCalc(SIM.o); SIM.sel = Math.max(0, Math.min(R.pt.length - 1, i)); const r = document.getElementById('simres'), g = r && r.querySelector('.smch'); if (!g) return; const box = g.parentElement, html = simChart(R), tmp = document.createElement('div'); tmp.innerHTML = html; box.querySelector('.smtip').replaceWith(tmp.firstElementChild); g.replaceWith(tmp.firstElementChild); }
 document.addEventListener('click', e => {
-  const v = e.target.closest('[data-smv]'), a = e.target.closest('[data-sma]'), rv = e.target.closest('[data-smr]'), rs = e.target.closest('[data-smreset]');
-  if (v) { SIM.ver = v.dataset.smv; document.querySelectorAll('[data-smv]').forEach(b => b.classList.toggle('on', b === v)); simRefresh(); }
+  const v = e.target.closest('[data-smv]'), a = e.target.closest('[data-sma]'), rv = e.target.closest('[data-smr]'), rs = e.target.closest('[data-smreset]'), op = e.target.closest('[data-smopen]'), x = e.target.closest('[data-smx]');
+  if (x) simSel(+x.dataset.smx);
+  else if (op) { SIM.open = !SIM.open; const c = document.getElementById('smcard'), p = document.getElementById('smaj'); if (c) c.classList.toggle('open', SIM.open); if (p) p.hidden = !SIM.open; op.setAttribute('aria-expanded', SIM.open); op.querySelector('span').textContent = SIM.open ? 'Fechar ajustes' : 'Ajustar simulação'; if (SIM.open) document.querySelectorAll('[data-sm]').forEach(sliderFill); }
+  else if (v) { SIM.ver = v.dataset.smv; simRefresh(); }
   else if (a) { SIM.anos = +a.dataset.sma; simSync('anos'); simRefresh(); }
   else if (rv) { SIM.reinv = !SIM.reinv; rv.classList.toggle('on', SIM.reinv); rv.setAttribute('aria-pressed', SIM.reinv); simRefresh(); }
   else if (rs && SIM.o) { SIM.key = ''; const o = SIM.o; simPane(o); ['dy', 'g'].forEach(simSync); simRefresh(); }
 });
+let SIM_DRAG = false;
+document.addEventListener('pointerdown', e => { if (e.target.closest('.smch')) SIM_DRAG = true; });
+document.addEventListener('pointerup', () => { SIM_DRAG = false; });
+document.addEventListener('pointermove', e => { if (!SIM_DRAG) return; const el = document.elementFromPoint(e.clientX, e.clientY), x = el && el.closest('[data-smx]'); if (x && +x.dataset.smx !== SIM.sel) simSel(+x.dataset.smx); });
 function resultHTML(a) {
   if (!complete(a)) {
     const c = a.code, tk = /^[A-Z]{4}\d{1,2}$/.test(c);
@@ -1962,7 +2005,7 @@ function fiiGraficos(code, q) {
   }
   if (g.cotistas && g.cotistas.length >= 3) {
     const c = g.cotistas.filter(p => p[1] > 0);
-    if (c.length >= 3) out += grafBarras('Cotistas (12 meses)', [{ nome: 'Cotistas', cor: 'var(--c-fiis)', d: c.slice(-6).map(p => [MES3[+p[0].slice(5, 7) - 1], p[1]]) }], `${c[c.length - 1][1] >= c[0][1] ? 'Mais' : 'Menos'} cotistas que há ${c.length} meses: ${(c[c.length - 1][1] / c[0][1] - 1 >= 0 ? '+' : '') + pct(c[c.length - 1][1] / c[0][1] - 1)}.`, v => v >= 1e6 ? nf(v / 1e6, 1) + ' mi' : v >= 1e3 ? nf(v / 1e3, 0) + ' mil' : nf(v, 0)).replace(/<div class="gr-c"><div class="gr-bars">/g, '<div class="gr-c"><div class="gr-bars">');
+    if (c.length >= 3) out += grafBarras('Cotistas (12 meses)', [{ nome: 'Cotistas', cor: 'var(--c-fiis)', d: c.slice(-6).map(p => [MES3[+p[0].slice(5, 7) - 1], p[1]]) }], `${c[c.length - 1][1] >= c[0][1] ? 'Mais' : 'Menos'} cotistas que há ${c.length} meses: ${(c[c.length - 1][1] / c[0][1] - 1 >= 0 ? '+' : '') + pct(c[c.length - 1][1] / c[0][1] - 1)}.`, v => v >= 1e6 ? nf(v / 1e6, 2) + ' mi' : v >= 1e3 ? nf(v / 1e3, 1) + ' mil' : nf(v, 0)).replace(/<div class="gr-c"><div class="gr-bars">/g, '<div class="gr-c"><div class="gr-bars">');
   }
   if (g.comp) {
     const cores = ['var(--c-fiis)', 'var(--c-rf)', 'var(--c-eua)', 'rgba(255,255,255,.25)'], tot = Object.values(g.comp).reduce((a, b) => a + (b > 0 ? b : 0), 0) || 1, it = Object.entries(g.comp).filter(([, v]) => v > 0.005).map(([k, v]) => [k, v / tot]);
