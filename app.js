@@ -1369,8 +1369,109 @@ document.addEventListener('focusin', e => { const sb = e.target.closest && e.tar
 document.addEventListener('focusout', e => { const sb = e.target.closest && e.target.closest('.sbar'); if (sb) setTimeout(() => { if (!sb.contains(document.activeElement)) sb.classList.remove('open'); }, 120); });
 document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.sdrop') && !e.target.closest('input')) e.preventDefault(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.activeElement && document.activeElement.closest && document.activeElement.closest('.sbar')) document.activeElement.blur(); });
-const resTabs = k => { if (k !== resKey) { resKey = k; resTab = 'analise'; } return `<div class="seg3 seg2 restabs" role="tablist">${[['analise', 'Análise'], ['ind', 'Indicadores']].map(([k, l]) => `<button data-rt="${k}" class="${resTab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`; };
+const resTabs = k => { if (k !== resKey) { resKey = k; resTab = 'analise'; } return `<div class="seg3 restabs" role="tablist">${[['analise', 'Análise'], ['ind', 'Indicadores'], ['sim', 'Simular']].map(([k, l]) => `<button data-rt="${k}" class="${resTab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-rt]'); if (!b) return; resTab = b.dataset.rt; document.querySelectorAll('[data-rt]').forEach(z => z.classList.toggle('on', z.dataset.rt === resTab)); document.querySelectorAll('[data-rp]').forEach(z => { z.hidden = z.dataset.rp !== resTab; }); animaAnalise(); const t = document.querySelector('.restabs'); if (t && t.getBoundingClientRect().top < 60) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+/* ---------- SIMULADOR (aba Simular) ---------- */
+const SIM = { key: '', valor: 10000, aporte: 300, anos: 10, dy: 0, g: 0, reinv: true, ver: 'pat', o: null };
+const SIM_SL = [
+  { k: 'valor', l: 'Valor investido hoje', pre: 'R$', min: 0, max: 200000, step: 500, dec: 0 },
+  { k: 'aporte', l: 'Aporte todo mês', pre: 'R$', min: 0, max: 10000, step: 50, dec: 0 },
+  { k: 'anos', l: 'Prazo', suf: 'anos', min: 1, max: 30, step: 1, dec: 0 },
+  { k: 'dy', l: 'Dividendos por ano', suf: '%', min: 0, max: 20, step: 0.1, dec: 1 },
+  { k: 'g', l: 'Valorização da cota por ano', suf: '%', min: -10, max: 20, step: 0.5, dec: 1 }
+];
+function simTaxas() { const m = mercadoX(), selic = (m.selic && m.selic.valor) || S.settings.selic, cdi = (m.cdi && m.cdi.valor) || selic - 0.001; return { selic, cdi }; }
+function simCalc(o) {
+  const n = Math.round(SIM.anos) * 12, T = simTaxas(), dym = SIM.dy / 100 / 12, gm = Math.pow(1 + SIM.g / 100, 1 / 12) - 1, ret = o.retencao || 0;
+  let p = o.preco, cotas = Math.floor(SIM.valor / p), cash = SIM.valor - cotas * p, guard = 0, divTot = 0, inv = SIM.valor;
+  const c0 = cotas, bm = { cdi: SIM.valor, selic: SIM.valor }, fm = { cdi: Math.pow(1 + T.cdi, 1 / 12), selic: Math.pow(1 + T.selic, 1 / 12) };
+  const liq = (b, i, mes) => b - Math.max(0, b - i) * irAliq(mes * 30.4);
+  const pt = [{ a: 0, pat: SIM.valor, cdi: SIM.valor, selic: SIM.valor, renda: cotas * p * dym * (1 - ret), cotas }];
+  for (let mes = 1; mes <= n; mes++) {
+    p *= 1 + gm;
+    const d = cotas * p * dym * (1 - ret); divTot += d;
+    if (SIM.reinv) cash += d; else guard += d;
+    cash += SIM.aporte; inv += SIM.aporte;
+    const k = Math.floor(cash / p); if (k > 0) { cotas += k; cash -= k * p; }
+    bm.cdi = bm.cdi * fm.cdi + SIM.aporte; bm.selic = bm.selic * fm.selic + SIM.aporte;
+    if (mes % 12 === 0) pt.push({ a: mes / 12, pat: cotas * p + cash + guard, cdi: liq(bm.cdi, inv, mes), selic: liq(bm.selic, inv, mes), renda: cotas * p * dym * (1 - ret), cotas });
+  }
+  const f = pt[pt.length - 1];
+  return { pt, f, inv, divTot, c0, p, T, ok: o.preco > 0 && (SIM.valor > 0 || SIM.aporte > 0) };
+}
+function simChart(R) {
+  const W = 330, H = 170, L = 8, Rr = 8, Tp = 14, B = 22, pt = R.pt, n = pt.length - 1, X = i => L + (W - L - Rr) * (n ? i / n : 0);
+  const ax = pt.length <= 2 ? [0, n] : [0, Math.round(n / 2), n];
+  const xl = ax.map(i => `<text x="${X(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n ? 'end' : 'middle'}">${i === 0 ? 'hoje' : i + (i === 1 ? ' ano' : ' anos')}</text>`).join('');
+  if (SIM.ver === 'pat') {
+    const mx = Math.max(...pt.map(q => Math.max(q.pat, q.cdi, q.selic)), 1), Y = v => Tp + (H - Tp - B) * (1 - v / mx);
+    const line = k => pt.map((q, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(q[k]).toFixed(1)}`).join('');
+    const area = line('pat') + `L${X(n).toFixed(1)},${Y(0)}L${X(0)},${Y(0)}Z`;
+    return `<svg class="smch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Patrimônio ao longo do tempo comparado com CDI e Selic"><defs><linearGradient id="smg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F5C13D" stop-opacity=".38"/><stop offset="1" stop-color="#F5C13D" stop-opacity="0"/></linearGradient></defs>
+      ${[0.25, 0.5, 0.75, 1].map(f => `<line x1="${L}" x2="${W - Rr}" y1="${Y(mx * f)}" y2="${Y(mx * f)}" class="gl"/>`).join('')}
+      <path d="${area}" fill="url(#smg)"/><path d="${line('cdi')}" class="ln c"/><path d="${line('selic')}" class="ln s"/><path d="${line('pat')}" class="ln a"/>
+      <circle cx="${X(n)}" cy="${Y(pt[n].pat)}" r="4.5" class="dt"/><text x="${W - Rr}" y="${Math.max(11, Y(mx) - 3)}" text-anchor="end" class="mx">${brlK(mx)}</text>${xl}</svg>`;
+  }
+  const k = SIM.ver, mx = Math.max(...pt.map(q => q[k]), 1e-9), bw = Math.max(3, Math.min(22, (W - L - Rr) / (n + 1) * 0.62));
+  return `<svg class="smch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k === 'renda' ? 'Renda por mês' : 'Cotas'} ao longo do tempo"><defs><linearGradient id="smb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFDA6B"/><stop offset="1" stop-color="#F5C13D" stop-opacity=".35"/></linearGradient></defs>
+    ${pt.map((q, i) => { const h = (H - Tp - B) * q[k] / mx; return `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, 0).toFixed(1)}" rx="${Math.min(4, bw / 2)}" fill="url(#smb)"/>`; }).join('')}
+    <text x="${W - Rr}" y="11" text-anchor="end" class="mx">${k === 'renda' ? brl(mx) + '/mês' : nf(mx, 0) + ' cotas'}</text>${xl}</svg>`;
+}
+function simResHTML() {
+  const o = SIM.o; if (!o) return '';
+  const R = simCalc(o);
+  if (!R.ok) return `<p class="small muted" style="text-align:center">Coloque um valor hoje ou um aporte por mês para simular.</p>`;
+  const f = R.f, ganho = f.pat - R.inv, mx = Math.max(f.pat, f.cdi, f.selic, 1);
+  const cmp = [[o.nome, f.pat, 'a'], ['CDB 100% do CDI', f.cdi, 'c'], ['Tesouro Selic', f.selic, 's']];
+  const dif = f.pat - Math.max(f.cdi, f.selic), pc = f.pat > 0 ? Math.round(o.preco * 100) / 100 : 0;
+  return `
+  <div class="smkpi">
+    <div class="smbig"><span class="tiny muted">Patrimônio em ${SIM.anos} ${SIM.anos == 1 ? 'ano' : 'anos'}</span><b class="num o">${brl(f.pat, 0)}</b><span class="tiny ${ganho >= 0 ? 'g' : 'r'}">${ganho >= 0 ? '+' : '−'}${brl(Math.abs(ganho), 0)} sobre ${brl(R.inv, 0)} investidos</span></div>
+    <div><span class="tiny muted">Dividendos recebidos</span><b class="num">${brl(R.divTot, 0)}</b></div>
+    <div><span class="tiny muted">Renda por mês no fim</span><b class="num g">${brl(f.renda)}</b></div>
+    <div><span class="tiny muted">Cotas</span><b class="num">${nf(R.c0, 0)} → ${nf(f.cotas, 0)}</b></div>
+    <div><span class="tiny muted">Preço da cota no fim</span><b class="num">${brl(R.p)}</b></div>
+  </div>
+  <div class="smver" role="tablist">${[['pat', 'Patrimônio'], ['renda', 'Renda/mês'], ['cotas', 'Cotas']].map(([k, l]) => `<button data-smv="${k}" class="${SIM.ver === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+  ${simChart(R)}
+  ${SIM.ver === 'pat' ? `<div class="smleg"><span class="a">${esc(o.code)}</span><span class="c">CDI ${pct(R.T.cdi, 2)}</span><span class="s">Selic ${pct(R.T.selic, 2)}</span></div>` : ''}
+  <div class="smcmp">
+    <p class="label">Comparando no mesmo prazo e com os mesmos aportes</p>
+    ${cmp.map(([n, v, c]) => `<div class="smrow ${c}"><div class="row between"><span>${esc(n)}</span><b class="num">${brl(v, 0)}</b></div><i style="--w:${Math.max(2, v / mx * 100).toFixed(1)}%"></i></div>`).join('')}
+    <p class="small ${dif >= 0 ? 'g' : 'r'}" style="margin-top:4px">${dif >= 0 ? `Nesse cenário, ${esc(o.code)} termina ${brl(dif, 0)} acima da melhor renda fixa.` : `Nesse cenário, ${esc(o.code)} termina ${brl(-dif, 0)} abaixo da renda fixa: para empatar, a cota precisaria render mais.`}</p>
+  </div>
+  <p class="tiny dim">Cotas inteiras a ${brl(pc)}${o.fx ? ` (${usd(o.precoUS)} × dólar ${brl(o.fx, 2)}, mantido)` : ''}; sobra em dinheiro entra na próxima compra. ${SIM.reinv ? 'Dividendos reinvestidos todo mês.' : 'Dividendos guardados em dinheiro, sem reinvestir.'} ${o.notaIR} CDI e Selic de hoje mantidos no período, com IR da renda fixa já descontado (tabela regressiva).</p>`;
+}
+function simPane(o) {
+  if (SIM.key !== o.key) { SIM.key = o.key; SIM.dy = Math.round(Math.max(0, Math.min(20, (o.dy || 0) * 100)) * 10) / 10; SIM.g = Math.round(Math.max(-10, Math.min(20, (o.g || 0) * 100)) * 2) / 2; }
+  SIM.o = o;
+  const sl = d => { const v = SIM[d.k], vr = Math.min(d.max, Math.max(d.min, v)); return `<div class="sl"><div class="slh"><label for="sm_${d.k}">${d.l}${d.k === 'dy' ? ` <span class="tiny dim">(hoje ${pct(o.dy)})</span>` : d.k === 'g' ? ` <span class="tiny dim">(${o.gTxt})</span>` : ''}</label><div class="slin">${d.pre ? `<span>${d.pre}</span>` : ''}<input data-smi="${d.k}" inputmode="decimal" autocomplete="off" value="${nf(v, d.dec)}" aria-label="${d.l}">${d.suf ? `<span>${d.suf}</span>` : ''}</div></div><input type="range" id="sm_${d.k}" data-sm="${d.k}" min="${d.min}" max="${d.max}" step="${d.step}" value="${vr}" style="--v:${((vr - d.min) / (d.max - d.min) * 100).toFixed(1)}%" aria-label="${d.l}"></div>`; };
+  return `<div class="stack" data-rp="sim"${resTab === 'sim' ? '' : ' hidden'}>
+  <div class="smwarn"><b>Apenas uma simulação</b><p>Os números abaixo supõem que dividendos, valorização, CDI e Selic fiquem iguais por todo o prazo. Na vida real eles mudam. Não é promessa de rendimento nem recomendação de compra ou venda.</p></div>
+  <section class="card smcard">
+    <div class="row between"><div><p class="tiny muted">Simular</p><b class="vt" style="font-size:20px">${esc(o.code)}</b></div><span class="smpz">${brl(o.preco)} <small>por cota</small></span></div>
+    <div class="smchips">${[1, 3, 5, 10, 20].map(a => `<button data-sma="${a}" class="${SIM.anos == a ? 'on' : ''}">${a} ${a === 1 ? 'ano' : 'anos'}</button>`).join('')}</div>
+    <div class="sliders stack" style="gap:16px">${SIM_SL.map(sl).join('')}</div>
+    <button class="smtgl ${SIM.reinv ? 'on' : ''}" data-smr aria-pressed="${SIM.reinv}"><span>Reinvestir os dividendos</span><i></i></button>
+    <button class="link tiny" data-smreset>Voltar aos números de ${esc(o.code)}</button>
+  </section>
+  <section class="card smres" id="simres">${simResHTML()}</section>
+  </div>`;
+}
+function simRefresh() { const r = document.getElementById('simres'); if (r) r.innerHTML = deEmoji(simResHTML()); document.querySelectorAll('[data-sma]').forEach(b => b.classList.toggle('on', +b.dataset.sma === SIM.anos)); }
+function simSync(k) { const d = SIM_SL.find(z => z.k === k); if (!d) return; const r = document.querySelector(`[data-sm="${k}"]`), t = document.querySelector(`[data-smi="${k}"]`); if (r) { r.value = Math.min(d.max, Math.max(d.min, SIM[k])); sliderFill(r); } if (t && document.activeElement !== t) t.value = nf(SIM[k], d.dec); }
+document.addEventListener('input', e => {
+  const r = e.target.closest('[data-sm]'), t = e.target.closest('[data-smi]');
+  if (r) { const k = r.dataset.sm; SIM[k] = Number(r.value); simSync(k); simRefresh(); }
+  else if (t) { const k = t.dataset.smi, d = SIM_SL.find(z => z.k === k), v = num(t.value); if (!isFinite(v)) return; SIM[k] = k === 'anos' ? Math.max(1, Math.min(50, Math.round(v))) : Math.max(d.min < 0 ? -50 : 0, Math.min(k === 'valor' ? 1e8 : k === 'aporte' ? 1e7 : 100, v)); simSync(k); simRefresh(); }
+});
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-smv]'), a = e.target.closest('[data-sma]'), rv = e.target.closest('[data-smr]'), rs = e.target.closest('[data-smreset]');
+  if (v) { SIM.ver = v.dataset.smv; document.querySelectorAll('[data-smv]').forEach(b => b.classList.toggle('on', b === v)); simRefresh(); }
+  else if (a) { SIM.anos = +a.dataset.sma; simSync('anos'); simRefresh(); }
+  else if (rv) { SIM.reinv = !SIM.reinv; rv.classList.toggle('on', SIM.reinv); rv.setAttribute('aria-pressed', SIM.reinv); simRefresh(); }
+  else if (rs && SIM.o) { SIM.key = ''; const o = SIM.o; simPane(o); ['dy', 'g'].forEach(simSync); simRefresh(); }
+});
 function resultHTML(a) {
   if (!complete(a)) {
     const c = a.code, tk = /^[A-Z]{4}\d{1,2}$/.test(c);
@@ -1401,6 +1502,7 @@ function resultHTML(a) {
   <button class="btn" id="asave">Salvar na minha lista</button>
   <div class="grid2"><button class="btn ghost sm" id="acmp">Comparar com outra</button><button class="btn ghost sm" id="ashare">Compartilhar imagem</button></div>
   </div>
+  ${simPane({ key: 'acao:' + a.code, code: a.code || 'Ação', nome: a.code || 'Esta ação', preco: a.price, dy: r.dyU, g: r.cres, gTxt: 'estimada: ' + pct(r.cres) + ' de crescimento', notaIR: 'Dividendos sem desconto de IR (isentos para pessoa física até o limite mensal da lei); o IR de 15% sobre o ganho na venda não foi descontado.' })}
   <div class="stack" data-rp="ind"${resTab === 'ind' ? '' : ' hidden'}>
   <div class="metrics4">
     <div><span class="tiny muted">P/L ${iB('pl')}</span><b class="num ${ckc(r, 'pl')}">${x(r.pl)}</b></div>
@@ -1558,6 +1660,7 @@ function fiiResult(c, q) {
   ${critHTML(r.c)}
   ${salvarBtn('fiis', c)}
   </div>
+  ${simPane({ key: 'fii:' + c, code: c, nome: c, preco: q.preco, dy: q.dy || 0, g: isFinite(r.vpv) ? Math.max(-0.1, Math.min(0.1, r.vpv)) : 0, gTxt: 'patrimônio por cota: ' + (isFinite(r.vpv) ? pct(r.vpv) : '—') + ' no ano', notaIR: 'Rendimento de FII isento de IR para pessoa física nas condições da lei; o IR de 20% sobre o ganho na venda não foi descontado.' })}
   <div class="stack" data-rp="ind"${resTab === 'ind' ? '' : ' hidden'}>
   <div class="metrics4">
     <div><span class="tiny muted">Tipo ${iB('ftipo')}</span><b>${esc(q.tipo)}</b></div>
@@ -1779,6 +1882,7 @@ function euaResult(c, q) {
   <div class="alerta" style="border-color:rgba(91,124,255,.35);background:rgba(91,124,255,.08)"><b>* Como investir daqui</b><p>Pela B3, por meio de BDR (recibo da ação americana negociado em reais), ou por uma corretora no exterior. Além da empresa, você fica exposto ao dólar (hoje ${isFinite(fx) ? brl(fx, 4) : '—'}).</p></div>
   ${salvarBtn('eua', c)}
   </div>
+  ${simPane({ key: 'eua:' + c, code: c, nome: c, preco: q.preco * (isFinite(fx) ? fx : 5), precoUS: q.preco, fx: isFinite(fx) ? fx : 5, dy: r.dyU, g: r.cres, gTxt: 'estimada: ' + pct(r.cres) + ' de crescimento', retencao: 0.3, notaIR: 'Dividendos já com os 30% de imposto retidos nos EUA; o IR sobre o ganho na venda não foi descontado.' })}
   <div class="stack" data-rp="ind"${resTab === 'ind' ? '' : ' hidden'}>
   <div class="metrics4">
     <div><span class="tiny muted">P/L ${iB('pl')}</span><b class="num ${ckc(r, 'pl')}">${x(r.pl)}</b></div>
