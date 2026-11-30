@@ -1278,6 +1278,38 @@ function alertasHTML(a, r) {
   if (per && pa && per !== pa) out.push(`<div class="alerta info"><b>Balanço ${esc(per)}</b><p>Esta empresa ainda não publicou o balanço ${esc(pa)}. Os números são do último disponível na CVM.</p></div>`);
   return out.length ? `<section class="alertas">${out.join('')}</section>` : '';
 }
+/* ---------- POR QUE: 4 linhas explicando o veredito ---------- */
+const pp = v => (v * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' p.p.';
+const NOMES_C = { roe: 'lucro sobre o capital (ROE)', div: 'dívida', pl: 'preço sobre o lucro (P/L)', ret: 'retorno', fdy: 'rendimento', fpvp: 'preço da cota (P/VP)', fliq: 'liquidez', fest: 'estabilidade' };
+const listaE = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
+function porqueAcao(a, r, fmt, reguaTxt) {
+  const falhas = r.c.filter(k => !k.ok).map(k => NOMES_C[k.k] || k.k);
+  const L = [];
+  L.push(r.verdict === 'ok' ? ['g', `Passou nos 4 critérios e rende ${pp(r.folga)} acima da régua: sobra margem se o lucro piorar um pouco.`]
+    : r.verdict === 'mid' ? ['y', `Passou nos 4 critérios, mas só ${pp(Math.max(0, r.folga))} acima da régua: pouca folga se algo piorar.`]
+    : ['r', `Não passou em ${listaE(falhas)}: ${falhas.length > 1 ? 'esses pontos pesam' : 'esse ponto pesa'} contra.`]);
+  const roeOk = a.roe >= S.settings.roeMin;
+  const dv = a.fin ? 'banco/seguradora, dívida não se mede pelo EBITDA' : a.nodiv ? 'sem geração de caixa para medir a dívida' : a.div <= S.settings.dividaMax ? `dívida de ${x(a.div)} o caixa gerado, sob controle` : `dívida de ${x(a.div)} o caixa gerado, acima do limite`;
+  L.push([roeOk ? 'g' : 'r', isFinite(a.roe) && a.roe < 0 ? `Deu prejuízo: perde ${fmt(-a.roe * 100).replace(/,00$/, '')} para cada ${fmt(100).replace(/,00$/, '')} do próprio capital (ROE ${pct(a.roe)}); ${dv}.` : isFinite(a.roe) ? `Lucra ${fmt(a.roe * 100).replace(/,00$/, '')} para cada ${fmt(100).replace(/,00$/, '')} do próprio capital (ROE ${pct(a.roe)}); ${dv}.` : `Sem lucro sobre o capital para medir; ${dv}.`]);
+  L.push([r.ret > r.regua ? 'g' : 'r', `Retorno estimado de ${pct(r.ret)} ao ano (dividendos ${pct(r.dyU)} + crescimento ${pct(r.cres)}) contra ${pct(r.regua)} ${reguaTxt}.`]);
+  if (!isFinite(r.graham)) L.push(['r', 'Sem preço justo: com prejuízo ou patrimônio negativo a fórmula de Graham não se aplica.']);
+  else { const m = r.margem; L.push([m >= 0.2 ? 'g' : m <= -0.1 ? 'r' : 'y', m >= 0.2 ? `Custa ${pct(m, 0)} abaixo do preço justo (${fmt(r.graham)}): há margem de segurança${r.okN < 4 ? ', mas confira por que está barata' : ''}.` : m <= -0.1 ? `Custa ${pct(-m, 0)} acima do preço justo (${fmt(r.graham)}): sem margem de segurança no preço de hoje.` : `Preço perto do justo (${fmt(r.graham)}): sem desconto, mas sem exagero.`]); }
+  return L;
+}
+function porqueFII(q, r) {
+  const falhas = r.c.filter(k => !k.ok).map(k => NOMES_C[k.k] || k.k);
+  if (r.susp) return [['r', 'Números fora do normal (cota ou rendimento distorcidos): confira o relatório gerencial antes de qualquer conclusão.']];
+  const L = [];
+  L.push(r.verdict === 'ok' ? ['g', `Passou nos 4 critérios e rende ${pp(r.dyR - r.regua)} acima da régua de ${pct(r.regua)} (85% do CDI, pois é isento de IR).`]
+    : r.verdict === 'mid' ? ['y', `Passou nos 4 critérios, mas rende só ${pp(Math.max(0, r.dyR - r.regua))} acima da régua de ${pct(r.regua)}.`]
+    : ['r', `Não passou em ${listaE(falhas)}: ${falhas.length > 1 ? 'esses pontos pesam' : 'esse ponto pesa'} contra.`]);
+  L.push([r.dyR >= r.regua ? 'g' : 'r', r.dyR == null ? 'Sem histórico suficiente de rendimentos para medir.' : `Rendimento real de ${pct(r.dyR)} ao ano${r.vpv < 0 ? ` (paga ${pct(q.dy)}, mas o patrimônio caiu ${pct(-r.vpv)} no ano)` : ', já descontada a variação do patrimônio'}.`]);
+  L.push([r.kp === 'c' ? 'r' : r.kp === 'b' ? 'g' : 'y', q.pvp > 0 ? `Você paga ${brl(q.pvp)} por cada R$ 1,00 de imóveis ou títulos do fundo (P/VP ${x(q.pvp, 2)})${q.pvp < 0.7 ? ': desconto grande, veja o motivo' : q.pvp > 1.05 ? ': está pagando ágio' : ''}.` : 'Sem valor patrimonial para comparar o preço.']);
+  const est = r.estavel && r.preserva;
+  L.push([est && q.liq >= 5e5 ? 'g' : 'y', `${r.estavel ? 'Pagamentos estáveis nos últimos meses' : 'Pagamentos oscilaram nos últimos meses'}${r.preserva ? '' : ' e o patrimônio vem encolhendo'}; negocia ${brlK(q.liq)} por dia${q.liq >= 5e5 ? ', fácil de vender' : ', pode demorar para vender'}.`]);
+  return L;
+}
+const porqueHTML = L => L && L.length ? `<ul class="pq">${L.map(([c, t]) => `<li class="${c}">${t}</li>`).join('')}</ul>` : '';
 /* ---------- OUTROS MÉTODOS DE PREÇO JUSTO ---------- */
 const CICLICOS = /Petróleo|Extração Mineral|Metalurgia|Siderurgia|Papel e Celulose|Petroquímicos|Agricultura/;
 const juroLongoBR = () => S.settings.selic;
@@ -1360,6 +1392,7 @@ function resultHTML(a) {
       <div class="ret"><p class="tiny muted">retorno/ano ${iB('ret')}</p><b class="num ${r.ret > r.regua ? 'g' : 'r'}">${pct(r.ret)}</b></div></div>
     <div class="gauge"><u></u><i style="left:${pos}%"></i></div>
     <div class="row between tiny dim"><span>DY ${pct(r.dyU)}${r.dyCort ? '*' : ''} ${iB('dy')} + cresc. ${pct(r.cres)} ${iB('cres')}</span><span>régua ${pct(r.regua)} ${iB('regua')}</span></div>
+    ${porqueHTML(porqueAcao(a, r, v => brl(v), '(Selic + risco da bolsa)'))}
   </section>
   ${alertasHTML(a, r)}
   ${precoHTML(a, r)}
@@ -1442,6 +1475,7 @@ function vereditoCard(o) {
     <div class="row" style="gap:12px"><img class="reac r${n}" src="img/reacao${n}.webp" alt="" width="60" height="90"><div style="flex:1;min-width:0"><p class="tiny muted">${esc(o.titulo)}</p><b class="vt">${V[0]}</b><p class="tiny muted">${o.okN} de 4 critérios</p></div>
       <div class="ret"><p class="tiny muted">${o.retLbl} ${o.retI ? iB(o.retI) : ''}</p><b class="num ${o.retOk ? 'g' : 'r'}">${o.ret}</b></div></div>
     ${o.linha ? `<p class="tiny dim" style="margin-top:10px">${o.linha}</p>` : ''}
+    ${porqueHTML(o.porque)}
   </section>`;
 }
 const critHTML = c => `<div class="critgrid">${c.map(k => `<div class="cg ${k.ok ? 'ok' : 'no'}">${iB(k.k)}<span>${k.ok ? '✓' : '✕'}</span><div><p class="tiny">${k.n}</p><b class="num">${k.v}</b></div></div>`).join('')}</div>`;
@@ -1514,7 +1548,7 @@ function fiiResult(c, q) {
   if (q.vacancia > 0.15 && q.vacancia <= 0.5) al.push(['Vacância alta', `${pct(q.vacancia, 0)} da área dos imóveis está vazia (último informe trimestral). Imóvel vazio não paga aluguel.`]);
   return `${resTabs('fii:' + c)}
   <div class="stack" data-rp="analise"${resTab === 'analise' ? '' : ' hidden'}>
-  ${vereditoCard({ titulo: c + ' · ' + q.nome.split(' ').slice(0, 4).join(' '), verdict: r.verdict, okN: r.okN, retLbl: 'rendimento real', retI: 'fdy', ret: r.dyR != null ? pct(r.dyR) : '—', retOk: r.dyR >= r.regua,
+  ${vereditoCard({ titulo: c + ' · ' + q.nome.split(' ').slice(0, 4).join(' '), verdict: r.verdict, okN: r.okN, retLbl: 'rendimento real', retI: 'fdy', ret: r.dyR != null ? pct(r.dyR) : '—', retOk: r.dyR >= r.regua, porque: porqueFII(q, r),
     linha: mes > 0 && !r.susp ? `No ritmo dos últimos 6 meses, R$ 1.000 nele rendem cerca de <b class="o">${brl(1000 * mes / q.preco)}</b> por mês, isentos de IR. Para receber R$ 100 por mês: ${cotas100} cotas (≈ ${brl(cotas100 * q.preco, 0)}).` : '' })}
   ${r.susp ? '' : fiiBalHTML(q, r)}
   ${al.map(([t, d]) => `<div class="alerta"><b>* ${t}</b><p>${d}</p></div>`).join('')}
@@ -1733,7 +1767,7 @@ function euaResult(c, q) {
   const vezes = q.preco / r.graham;
   return `${resTabs('eua:' + c)}
   <div class="stack" data-rp="analise"${resTab === 'analise' ? '' : ' hidden'}>
-  ${vereditoCard({ titulo: c + ' · ' + q.nome, verdict: r.verdict, okN: r.okN, retLbl: 'retorno/ano', retI: 'ret', ret: pct(r.ret), retOk: r.ret > r.regua,
+  ${vereditoCard({ titulo: c + ' · ' + q.nome, verdict: r.verdict, okN: r.okN, retLbl: 'retorno/ano', retI: 'ret', ret: pct(r.ret), retOk: r.ret > r.regua, porque: porqueAcao({ roe: q.roe, div: q.div_ebitda, fin: q.financeira, nodiv: !q.financeira && q.div_ebitda == null }, r, v => usd(v), '(título americano + risco)'),
     linha: `DY ${pct(r.dyU)} + crescimento ${pct(r.cres)} · régua ${pct(r.regua)} (título americano de 10 anos + prêmio de ${pct(S.settings.premio)})` })}
   ${r.dyCort ? `<div class="alerta"><b>* Dividendos acima do lucro</b><p>Pagou ${pct(r.dyB)} em dividendos, mais do que lucrou. Na conta usamos no máximo o lucro: ${pct(r.dyU)}.</p></div>` : ''}
   ${isFinite(r.graham) ? barraPreco({ k: r.kp, titulo: 'Cara ou barata?', i: 'margem', tag: KP_T[r.kp], l1: 'Preço hoje', v1: usd(q.preco), l2: 'Preço justo', v2: usd(r.graham),
