@@ -292,7 +292,7 @@ section[id]{scroll-margin-top:60px}
 .dverd .t b{display:block;font:900 24px/1.1 var(--display)}
 .dverd .r{text-align:right}.dverd .r small{display:block;color:var(--muted);font-size:12px}.dverd .r b{font:900 24px var(--display)}
 .dcrit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.dcrit div{display:flex;gap:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--linha)}
+.dcrit>div{display:flex;gap:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--linha)}
 .dcrit span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px}
 .dcrit .ok span{background:rgba(34,214,138,.2);color:var(--verde)}.dcrit .no span{background:rgba(255,77,109,.2);color:var(--vermelho)}
 .dcrit p{margin:0;font-size:13px;color:var(--muted);line-height:1.3}.dcrit b{display:block;color:var(--txt);font:900 18px var(--display);margin-top:2px}
@@ -312,8 +312,46 @@ section[id]{scroll-margin-top:60px}
 .dlock .micro{justify-content:center;margin-top:0}
 .dlock .back{background:none;border:0;color:var(--ouro2);font:700 14px Inter,sans-serif;cursor:pointer;text-decoration:underline}
 .demo .g{color:var(--verde)}.demo .r b.r,.demo b.r{color:var(--vermelho)}
-@media(max-width:480px){.dmet{grid-template-columns:1fr 1fr}.dcrit div{padding:10px}.demo{padding:16px;border-radius:22px}.dverd .t b,.dverd .r b{font-size:20px}.dverd{gap:10px;padding:12px}}
+@media(max-width:480px){.dmet{grid-template-columns:1fr 1fr}.dcrit>div{padding:10px}.demo{padding:16px;border-radius:22px}.dverd .t b,.dverd .r b{font-size:20px}.dverd{gap:10px;padding:12px}}
 
+
+/* teste: cartão do veredito (03/12/2026) */
+.dcard{display:grid;gap:14px;padding:16px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--linha);position:relative;overflow:hidden}
+.dcard.ok{border-color:rgba(34,214,138,.45);background:radial-gradient(120% 80% at 0 0,rgba(34,214,138,.16),transparent 60%),rgba(255,255,255,.03)}
+.dcard.mid{border-color:rgba(245,193,61,.45);background:radial-gradient(120% 80% at 0 0,rgba(245,193,61,.14),transparent 60%),rgba(255,255,255,.03)}
+.dcard.no{border-color:rgba(255,77,109,.45);background:radial-gradient(120% 80% at 0 0,rgba(255,77,109,.14),transparent 60%),rgba(255,255,255,.03)}
+.dcard-top{display:flex;align-items:center;gap:8px;min-width:0}
+.dcard-top .tk{font:900 13px var(--display);letter-spacing:.05em;padding:5px 10px;border-radius:999px;background:rgba(245,193,61,.16);color:var(--ouro2)}
+.dcard-top .nm{flex:1;min-width:0;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard-top .pz{font:800 16px var(--display);font-variant-numeric:tabular-nums}
+.dverd2{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.dverd2 img{width:64px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.dverd2 .t b{display:block;font:900 26px/1.05 var(--display);letter-spacing:-.02em}
+.dverd2 .t small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.dverd2 .dots{display:flex;gap:5px;margin-top:8px}.dverd2 .dots i{width:22px;height:6px;border-radius:6px;background:rgba(255,77,109,.7)}.dverd2 .dots i.ok{background:var(--verde)}
+.dverd2 .r{text-align:right}.dverd2 .r small{display:block;color:var(--muted);font-size:12px}.dverd2 .r b{font:900 30px var(--display);letter-spacing:-.02em}
+.dreg{display:grid;gap:8px}
+.dreg-bar{position:relative;height:12px;border-radius:12px;background:rgba(255,255,255,.08);overflow:visible}
+.dreg-bar i{position:absolute;top:0;bottom:0;left:0;border-radius:12px}
+.dreg-bar i.dy{background:linear-gradient(90deg,#1FB877,#5BF0B0)}.dreg-bar i.cr{background:linear-gradient(90deg,#E9A91E,#FFDA6B);border-radius:0 12px 12px 0}
+.dreg-bar em{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:3px;background:#fff;box-shadow:0 0 0 3px rgba(10,14,36,.8)}
+.dreg-leg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:11.5px;white-space:nowrap;color:var(--muted)}
+.dreg-leg span{display:inline-flex;align-items:center;gap:6px}.dreg-leg i{width:10px;height:10px;border-radius:3px}
+.dreg-leg i.dy{background:#2BD68F}.dreg-leg i.cr{background:#F5C13D}.dreg-leg i.rg{width:3px;height:12px;background:#fff;border-radius:2px}
+.dpq{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.08);display:grid;gap:8px}
+.dpq li{position:relative;padding-left:18px;font-size:14px;line-height:1.45;color:var(--txt)}
+.dpq li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dpq li.pg::before{background:var(--verde)}.dpq li.py::before{background:var(--ouro)}.dpq li.pr::before{background:var(--vermelho)}
+.dcrit>div{display:grid;gap:4px;align-content:start}
+.dcrit .h{display:flex;align-items:center;gap:8px}.dcrit .h small{font-size:13px;color:var(--muted);font-weight:600}
+.dcrit>div>b{font:900 22px var(--display);letter-spacing:-.01em}
+.dcrit>div>em{font-style:normal;font-size:12px;color:var(--dim);line-height:1.35}
+.dcrit .ok{border-color:rgba(34,214,138,.25)}.dcrit .no{border-color:rgba(255,77,109,.3)}
+.dmet.dmet2{grid-template-columns:1fr 1fr}.dmet2 b{white-space:nowrap}
+.dmet b span{font-size:12px;font-weight:700;color:var(--muted)}
+.dspark-p,.dspark-d{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dspark-p{margin-top:6px}.dspark-d{margin-top:4px;color:var(--dim)}
+@media(max-width:480px){.dmet.dmet2{grid-template-columns:1fr 1fr}.dverd2 .t b{font-size:22px}.dverd2 .r b{font-size:24px}.dverd2 img{width:54px;height:80px}.dcard{padding:14px}}
 /* teste: cara ou barata */
 .dpz{--pc:var(--ouro);--pb:rgba(245,193,61,.12);display:grid;gap:12px;padding:16px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid color-mix(in srgb,var(--pc) 35%,transparent)}
 .dpz-b{--pc:var(--verde);--pb:rgba(43,217,143,.12)}.dpz-c{--pc:var(--vermelho);--pb:rgba(255,90,116,.12)}
@@ -787,13 +825,13 @@ section[id]{scroll-margin-top:60px}
     const cres = Math.max(0, Math.min((q.roe || 0) * (1 - Math.min(1, q.payout || 0)), ST.cresMax)), ey = q.lpa > 0 ? q.lpa / q.preco : 0, ret = Math.min(q.dy || 0, ey) + cres, regua = selic + ST.premio;
     const nodiv = !q.financeira && q.div_ebitda == null;
     const c = [
-      { n: 'ROE ≥ ' + pc(ST.roeMin, 0), d: 'Lucra bem sobre o próprio capital', ok: q.roe >= ST.roeMin, v: pc(q.roe) },
-      q.financeira ? { n: 'Dívida: n/a', d: 'Bancos não usam EBITDA', ok: true, v: 'n/a' } : nodiv ? { n: 'Dívida/EBITDA', d: 'EBITDA negativo', ok: false, v: 'n/d' } : { n: 'Dívida ≤ ' + xx(ST.dividaMax) + ' EBITDA', d: 'A dívida cabe no caixa que ela gera', ok: q.div_ebitda <= ST.dividaMax, v: xx(q.div_ebitda) },
-      { n: 'P/L 3 a ' + ST.plMax, d: 'Nem cara, nem lucro pontual', ok: isFinite(pl) && pl >= 3 && pl <= ST.plMax, v: xx(pl) },
-      { n: 'Retorno > ' + pc(regua), d: 'Rende mais que Selic + risco da bolsa', ok: ret > regua, v: pc(ret) }
+      { n: 'Lucro (ROE)', m: 'mín. ' + pc(ST.roeMin, 0), d: 'Lucra bem sobre o próprio capital', ok: q.roe >= ST.roeMin, v: pc(q.roe) },
+      q.financeira ? { n: 'Dívida', m: 'banco', d: 'Bancos não usam EBITDA', ok: true, v: 'n/a' } : nodiv ? { n: 'Dívida', m: 'EBITDA negativo', d: 'Não gera caixa para pagar', ok: false, v: 'n/d' } : { n: 'Dívida/EBITDA', m: 'máx. ' + xx(ST.dividaMax), d: 'Cabe no caixa que ela gera', ok: q.div_ebitda <= ST.dividaMax, v: xx(q.div_ebitda) },
+      { n: 'P/L', m: '3 a ' + ST.plMax, d: 'Nem cara, nem lucro pontual', ok: isFinite(pl) && pl >= 3 && pl <= ST.plMax, v: xx(pl) },
+      { n: 'Retorno/ano', m: 'mín. ' + pc(regua), d: 'Mais que Selic + risco da bolsa', ok: ret > regua, v: pc(ret) }
     ];
     const okN = c.filter(k => k.ok).length, folga = ret - regua;
-    return { pl, pvp, graham, margem, ret, regua, c, okN, verdict: okN === 4 ? (folga >= 0.01 ? 'ok' : 'mid') : 'no' };
+    return { pl, pvp, graham, margem, ret, regua, c, okN, dyU: Math.min(q.dy || 0, ey), cres, folga, verdict: okN === 4 ? (folga >= 0.01 ? 'ok' : 'mid') : 'no' };
   }
   function dpreco(q, r) {
     if (!isFinite(r.graham)) return '';
@@ -806,14 +844,30 @@ section[id]{scroll-margin-top:60px}
       <div class="dpz-bar"><i style="left:${pos}%"></i></div><div class="dpz-leg"><span>cara</span><span>justa</span><span>barata</span></div>
       <p>${nota}</p></div>`;
   }
+  function porque(q, r) {
+    const L = [], pp = v => nf(Math.abs(v) * 100, 1) + ' p.p.';
+    const falhas = r.c.filter(c => !c.ok).map(c => c.n.replace(/ \(.*\)/, ''));
+    L.push(r.verdict === 'ok' ? ['g', `Passou nos 4 critérios, com folga de ${pp(r.folga)} acima da régua.`] : r.verdict === 'mid' ? ['y', `Passou nos 4, mas com pouca folga: ${pp(r.folga)} acima da régua.`] : ['r', `Não passou em: ${falhas.join(', ').toLowerCase()}.`]);
+    const dv = q.financeira ? 'banco não se mede por EBITDA' : q.div_ebitda == null ? 'sem EBITDA para medir a dívida' : `dívida de ${xx(q.div_ebitda)} o caixa gerado${q.div_ebitda <= ST.dividaMax ? ', sob controle' : ', acima do limite'}`;
+    L.push([q.roe >= ST.roeMin ? 'g' : 'r', `Lucra ${rs(q.roe * 100)} para cada R$ 100 do próprio capital; ${dv}.`]);
+    L.push([r.ret > r.regua ? 'g' : 'r', `Retorno estimado de ${pc(r.ret)} ao ano (dividendos ${pc(r.dyU)} + crescimento ${pc(r.cres)}) contra ${pc(r.regua)} da Selic + risco da bolsa.`]);
+    if (isFinite(r.margem)) L.push([r.margem >= 0.2 ? 'g' : r.margem <= -0.1 ? 'r' : 'y', r.margem >= 0 ? `Custa ${pc(r.margem, 0)} abaixo do preço justo (${rs(r.graham)}): margem de segurança.` : `Custa ${pc(-r.margem, 0)} acima do preço justo (${rs(r.graham)}): sem margem de segurança.`]);
+    return `<ul class="dpq">${L.map(([c, t]) => `<li class="p${c}">${esc(t)}</li>`).join('')}</ul>`;
+  }
+  function regua(r) {
+    const mx = Math.max(r.ret, r.regua) * 1.35 || 1, P = v => Math.max(2, Math.min(98, v / mx * 100));
+    return `<div class="dreg"><div class="dreg-bar"><i class="dy" style="width:${P(r.dyU)}%"></i><i class="cr" style="left:${P(r.dyU)}%;width:${Math.max(0, P(r.ret) - P(r.dyU))}%"></i><em style="left:${P(r.regua)}%"></em></div>
+      <div class="dreg-leg"><span><i class="dy"></i>dividendos ${pc(r.dyU)}</span><span><i class="cr"></i>cresc. ${pc(r.cres)}</span><span><i class="rg"></i>régua ${pc(r.regua)}</span></div></div>`;
+  }
   function spark(h) {
     if (!h || h.length < 2) return '';
     const ps = h.map(x => x[1]), mn = Math.min(...ps), mx = Math.max(...ps), W = 300, H = 70, p = 8;
     const X = i => p + i * (W - 2 * p) / (h.length - 1), Y = v => mx === mn ? H / 2 : p + (mx - v) / (mx - mn) * (H - 2 * p);
     const ch = ps[ps.length - 1] / ps[0] - 1, cor = ch >= 0 ? '#22D68A' : '#FF4D6D';
     const line = h.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x[1]).toFixed(1)).join(' ');
-    return `<div class="dspark"><div class="h"><span>Últimos ${h.length} pregões</span><b class="${ch >= 0 ? 'g' : 'r'}">${ch >= 0 ? '▲' : '▼'} ${pc(Math.abs(ch))}</b></div>
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Preço de fechamento nos últimos ${h.length} pregões"><path d="${line} L${X(h.length - 1).toFixed(1)} ${H} L${X(0).toFixed(1)} ${H} Z" fill="${cor}" fill-opacity=".14"/><path d="${line}" fill="none" stroke="${cor}" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>`;
+    const dd = x => x[0].slice(8, 10) + '/' + x[0].slice(5, 7), pts = h.map((x, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(x[1]).toFixed(1)}" r="3" fill="${cor}" vector-effect="non-scaling-stroke"/>`).join('');
+    return `<div class="dspark"><div class="h"><span>Últimos ${h.length} pregões</span><b class="${ch >= 0 ? 'g' : 'r'}">${ch >= 0 ? '▲' : '▼'} ${pc(Math.abs(ch))}</b></div><div class="dspark-p"><span>${rs(ps[0])}</span><span>máx. ${rs(mx)}</span><span>${rs(ps[ps.length - 1])}</span></div>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Preço de fechamento nos últimos ${h.length} pregões"><path d="${line} L${X(h.length - 1).toFixed(1)} ${H} L${X(0).toFixed(1)} ${H} Z" fill="${cor}" fill-opacity=".14"/><path d="${line}" fill="none" stroke="${cor}" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="dspark-d"><span>${dd(h[0])}</span><span>${dd(h[h.length - 1])}</span></div></div>`;
   }
   const dres = $('dres'), dcode = $('dcode');
   const marcaChip = c => document.querySelectorAll('#dchips button').forEach(b => b.classList.toggle('on', b.dataset.d === c));
@@ -848,14 +902,19 @@ section[id]{scroll-margin-top:60px}
     const dc = d.data_cotacao ? d.data_cotacao.slice(8, 10) + '/' + d.data_cotacao.slice(5, 7) : '';
     const resto = Math.max(0, Object.keys(d.nomes || d.acoes).length - 1);
     dres.innerHTML = `
-      <div class="dverd ${r.verdict}"><img src="/img/reacao${lv}.webp?v=prem1" alt="" width="56" height="84"><div class="t"><small>PETR4 · ${esc(q.nome || 'Petrobras')} · ${rs(q.preco)}</small><b>${V}</b><small>${r.okN} de 4 critérios</small></div><div class="r"><small>retorno/ano</small><b class="${r.ret > r.regua ? 'g' : 'r'}">${pc(r.ret)}</b></div></div>
+      <div class="dcard ${r.verdict}">
+        <div class="dcard-top"><span class="tk">PETR4</span><span class="nm">${esc(q.nome || 'Petrobras')}</span><span class="pz">${rs(q.preco)}</span></div>
+        <div class="dverd2"><img src="/img/reacao${lv}.webp?v=prem1" alt="" width="64" height="96"><div class="t"><b>${V}</b><small>${r.okN} de 4 critérios</small><div class="dots">${r.c.map(c => `<i class="${c.ok ? 'ok' : 'no'}"></i>`).join('')}</div></div><div class="r"><small>retorno/ano</small><b class="${r.ret > r.regua ? 'g' : 'r'}">${pc(r.ret)}</b></div></div>
+        ${regua(r)}
+        ${porque(q, r)}
+      </div>
       ${dpreco(q, r)}
-      <div class="dcrit">${r.c.map(c => `<div class="${c.ok ? 'ok' : 'no'}"><span>${c.ok ? '✓' : '✕'}</span><p>${esc(c.n)}<b>${c.v}</b><em>${esc(c.d)}</em></p></div>`).join('')}</div>
-      <div class="dmet"><div><small>P/L</small><b>${xx(r.pl)}</b></div><div><small>P/VP</small><b>${xx(r.pvp)}</b></div><div><small>Preço justo (Graham)</small><b>${rs(r.graham)}</b></div><div><small>Margem de segurança</small><b class="${r.margem >= 0 ? 'g' : 'r'}">${pc(r.margem, 0)}</b></div></div>
+      <div class="dcrit">${r.c.map(c => `<div class="${c.ok ? 'ok' : 'no'}"><div class="h"><span>${c.ok ? '✓' : '✕'}</span><small>${esc(c.n)}</small></div><b>${c.v}</b><em>${esc(c.m)} · ${esc(c.d)}</em></div>`).join('')}</div>
+      <div class="dmet dmet2"><div><small>Dividendos nos últimos 12 meses</small><b>${pc(q.dy)}</b></div><div><small>R$ 1.000 nela pagariam</small><b class="g">${rs(1000 * (q.dy || 0) / 12)}<span>/mês</span></b></div></div>
       ${spark(q.hist)}
       <p class="dsrc">CVM balanço ${esc(q.periodo || '')} · B3 fechamento ${dc} · Selic ${pc(sel.valor, 2)} · Banco Central</p>
       <div class="dlock"><h3>Gostou? Faltam outras ${resto} ações.</h3>
-        <p>No app você analisa qualquer uma delas, monta sua lista ordenada por retorno, acompanha a carteira e vê em que mês vive de renda.</p>
+        <p>No app você analisa qualquer uma delas, simula quanto os dividendos viram em 5, 10 ou 20 anos contra o CDI, monta sua lista ordenada por retorno e vê em que mês vive de renda.</p>
         <a class="btn" href="${LINK}" rel="noopener" data-buy2>Quero analisar todas</a>
         <div class="micro"><span>Mensal ou vitalício</span><span>Cancele quando quiser</span><span>Garantia de 7 dias</span></div></div>
       <p class="dsrc">Ferramenta educativa. Não é recomendação de compra ou venda.</p>`;
