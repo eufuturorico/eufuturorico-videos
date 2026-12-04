@@ -7,7 +7,7 @@
   "outra": 18,
   "preco": 33,
   "teste": 87,
-  "visita": 120,
+  "visita": 121,
   "checkout": 26,
   "venda": 2
  },
@@ -261,6 +261,11 @@
     "preco": 4,
     "teste": 8,
     "visita": 8
+   }
+  },
+  "2026-12-04": {
+   "instagram.dm.autodm_filtro": {
+    "visita": 1
    }
   }
  }
