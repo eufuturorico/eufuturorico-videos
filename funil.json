@@ -1,0 +1,264 @@
+{
+ "ok": true,
+ "dias": 30,
+ "desde": "2026-11-05",
+ "nota": "Só visitas e cliques da página de vendas (sem vendas). Origem = utm_source.utm_medium.utm_campaign.",
+ "total": {
+  "outra": 18,
+  "preco": 33,
+  "teste": 87,
+  "visita": 120,
+  "checkout": 26
+ },
+ "porDiaOrigem": {
+  "2026-11-19": {
+   "direto": {
+    "outra": 1,
+    "preco": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "ig": {
+    "outra": 1,
+    "preco": 1,
+    "teste": 2,
+    "visita": 2
+   },
+   "instagram": {
+    "visita": 1
+   }
+  },
+  "2026-11-20": {
+   "ig": {
+    "checkout": 2,
+    "preco": 1,
+    "visita": 3
+   },
+   "instagram": {
+    "checkout": 3,
+    "preco": 1,
+    "teste": 1,
+    "visita": 3
+   },
+   "direto": {
+    "outra": 1,
+    "preco": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "youtube": {
+    "preco": 2,
+    "teste": 4,
+    "visita": 4
+   }
+  },
+  "2026-11-21": {
+   "tiktok": {
+    "checkout": 2,
+    "outra": 2,
+    "preco": 1,
+    "teste": 13,
+    "visita": 13
+   },
+   "direto": {
+    "preco": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "ig": {
+    "teste": 1,
+    "visita": 1
+   },
+   "instagram": {
+    "visita": 6
+   }
+  },
+  "2026-11-22": {
+   "ig": {
+    "checkout": 1,
+    "teste": 1,
+    "visita": 5
+   },
+   "instagram": {
+    "checkout": 2,
+    "outra": 1,
+    "preco": 2,
+    "teste": 7,
+    "visita": 8
+   },
+   "stories": {
+    "checkout": 1,
+    "outra": 3,
+    "preco": 2,
+    "teste": 8,
+    "visita": 8
+   },
+   "tiktok": {
+    "outra": 1,
+    "teste": 2,
+    "visita": 2
+   },
+   "direto": {
+    "teste": 1,
+    "visita": 2
+   }
+  },
+  "2026-11-23": {
+   "instagram": {
+    "checkout": 1,
+    "outra": 1,
+    "preco": 1,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube": {
+    "outra": 1,
+    "teste": 2,
+    "visita": 2
+   },
+   "direto": {
+    "teste": 1,
+    "visita": 2
+   },
+   "ig": {
+    "teste": 1,
+    "visita": 2
+   },
+   "stories": {
+    "teste": 1,
+    "visita": 1
+   }
+  },
+  "2026-11-24": {
+   "app": {
+    "checkout": 1,
+    "preco": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "instagram": {
+    "checkout": 4,
+    "outra": 1,
+    "preco": 2,
+    "teste": 5,
+    "visita": 6
+   },
+   "ig": {
+    "preco": 1,
+    "visita": 4
+   },
+   "tiktok": {
+    "teste": 1,
+    "visita": 1
+   }
+  },
+  "2026-11-25": {
+   "instagram": {
+    "checkout": 2,
+    "preco": 3,
+    "teste": 5,
+    "visita": 5
+   },
+   "ig": {
+    "visita": 1
+   }
+  },
+  "2026-11-26": {
+   "ig": {
+    "checkout": 1,
+    "outra": 1,
+    "teste": 2,
+    "visita": 3
+   },
+   "instagram": {
+    "preco": 1,
+    "teste": 2,
+    "visita": 2
+   },
+   "tiktok": {
+    "teste": 2,
+    "visita": 2
+   }
+  },
+  "2026-11-27": {
+   "ig": {
+    "checkout": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "instagram": {
+    "checkout": 1,
+    "teste": 2,
+    "visita": 2
+   },
+   "direto": {
+    "outra": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "tiktok": {
+    "visita": 1
+   }
+  },
+  "2026-11-28": {
+   "instagram": {
+    "checkout": 1,
+    "preco": 1,
+    "visita": 1
+   },
+   "ig": {
+    "outra": 1,
+    "preco": 1,
+    "visita": 2
+   }
+  },
+  "2026-11-29": {
+   "instagram": {
+    "preco": 1,
+    "teste": 2,
+    "visita": 2
+   },
+   "ig": {
+    "visita": 1
+   }
+  },
+  "2026-11-30": {
+   "instagram": {
+    "checkout": 1,
+    "preco": 1,
+    "teste": 1,
+    "visita": 1
+   }
+  },
+  "2026-12-01": {
+   "ig": {
+    "checkout": 1,
+    "outra": 1,
+    "preco": 1,
+    "teste": 1,
+    "visita": 2
+   }
+  },
+  "2026-12-02": {
+   "instagram": {
+    "outra": 1,
+    "preco": 1,
+    "teste": 2,
+    "visita": 2
+   }
+  },
+  "2026-12-03": {
+   "instagram": {
+    "checkout": 1,
+    "preco": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "youtube": {
+    "preco": 4,
+    "teste": 8,
+    "visita": 8
+   }
+  }
+ }
+}
