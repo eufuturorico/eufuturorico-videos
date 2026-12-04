@@ -1,4 +1,4 @@
-name: Métricas do funil (para o laboratório de vídeos)
+name: Métricas do funil (laboratório de vídeos e metas de venda)
 on:
   schedule:
     - cron: '41 */3 * * *'
