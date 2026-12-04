@@ -1,0 +1,26 @@
+name: Métricas do funil (para o laboratório de vídeos)
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  funil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Baixar e salvar no ramo metricas
+        run: |
+          set -e
+          curl -sf --retry 3 "https://eufuturorico.netlify.app/api/funil-publico?dias=30" -o /tmp/funil.json
+          python3 -c "import json;d=json.load(open('/tmp/funil.json'));assert d.get('ok')"
+          git init -q m && cd m
+          git config user.name eufuturorico
+          git config user.email eufuturorico@users.noreply.github.com
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin metricas; then git checkout -q -b metricas FETCH_HEAD; else git checkout -q --orphan metricas; fi
+          cp /tmp/funil.json funil.json
+          date -u +%Y-%m-%dT%H:%MZ > atualizado.txt
+          git add funil.json atualizado.txt
+          git diff --cached --quiet || (git commit -qm "métricas: funil" && git push -q origin HEAD:metricas)
