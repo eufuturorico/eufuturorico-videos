@@ -1608,7 +1608,7 @@ async function loadExtra(k) {
   try { const r = await fetch('data/' + k + '.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); EXTRA[k] = await r.json(); try { localStorage.setItem(KEY + '.' + k, JSON.stringify(EXTRA[k])); } catch (e) { } }
   catch (e) { EXTRA_LOAD[k] = 0; }
   if (k === 'fiis' && precosFII()) save();
-  if (route === 'analisar' || route === 'carteira' || route === 'inicio') agendaRender();
+  if (['analisar', 'carteira', 'inicio', 'mais', 'plano'].includes(route)) agendaRender();
 }
 function precosFII() { const F = EXTRA.fiis && EXTRA.fiis.fiis; if (!F) return false; let ch = false; for (const a of S.assets) { const q = F[(a.code || '').toUpperCase()]; if (q && q.preco && a.price !== q.preco) { a.price = q.preco; ch = true; } } return ch; }
 const QF = c => EXTRA.fiis && EXTRA.fiis.fiis ? EXTRA.fiis.fiis[(c || '').toUpperCase().trim()] : null;
@@ -2479,7 +2479,7 @@ function pmtPrazo(r, anos) { const c = metaCalc(), i = Math.pow(1 + r, 1 / 12) -
 function prazoFx(anos) { return anos <= 2 ? { vf: 0.45, ac: 10, fi: 10, pre: 15, ip: 25, pos: 90, min: 0 } : anos <= 5 ? { vf: 0.75, ac: 30, fi: 20, pre: 30, ip: 35, pos: 80, min: 5 } : anos <= 10 ? { vf: 0.9, ac: 40, fi: 30, pre: 35, ip: 40, pos: 75, min: 5 } : { vf: Math.min(1.2, 1 + (anos - 10) * 0.02), ac: 45, fi: 30, pre: 35, ip: 40, pos: 75, min: 5 }; }
 const PB = { snap: null, delArm: false };
 const prazoTxt = a => a + (a === 1 ? ' ano' : ' anos');
-function pbAbrir() { const st = S.settings; PB.snap = { meta: st.meta, aporte: st.aporte, yieldMeta: st.yieldMeta, taxaAcum: st.taxaAcum, prazo: st.prazo }; if (st.aporte == null) st.aporte = metaCalc().pmt; if (!(st.prazo > 0)) st.prazo = prazoAnos(); PL.a = null; PL.edit = false; PL.custom = !!(S.plano && S.plano.custom); PL.perfil = S.plano ? S.plano.perfil || 'm' : PL.perfil; go('plano'); }
+function pbAbrir() { const st = S.settings; PB.snap = { meta: st.meta, aporte: st.aporte, yieldMeta: st.yieldMeta, taxaAcum: st.taxaAcum, prazo: st.prazo }; if (st.aporte == null) st.aporte = metaCalc().pmt; if (!(st.prazo > 0)) st.prazo = prazoAnos(); PL.a = null; PL.edit = false; PT = 'meta'; PL.custom = !!(S.plano && S.plano.custom); PL.perfil = S.plano ? S.plano.perfil || 'm' : PL.perfil; go('plano'); }
 function pbRestore() { if (!PB.snap) return; Object.assign(S.settings, PB.snap); if (PB.snap.taxaAcum === undefined) delete S.settings.taxaAcum; if (PB.snap.prazo === undefined) delete S.settings.prazo; PB.snap = null; PL.a = null; save(); }
 function metaRefresh() {
   if (PL.a && !PL.custom && PL.perfil) { const o = planoOtimo(PL.perfil, planoTaxas().r); if (o) PL.a = o.a.slice(); }
@@ -2626,11 +2626,11 @@ function viewPlano() {
   const a = planoAtual(), T = planoTaxas();
   return `
   <section class="card plano" id="plano">
-    <div class="row between"><div><p class="label">2 · Carteira</p><h3>🧭 Plano para chegar mais rápido</h3></div><span class="tiny muted">taxas de hoje</span></div>
+    <div class="row between"><div><p class="label">Escolha o perfil</p><h3>🧭 Plano para chegar mais rápido</h3></div><span class="tiny muted">taxas de hoje</span></div>
     <p class="small muted" style="margin:6px 0 12px">Cada perfil é calculado para o seu prazo de <b id="pzt">${prazoTxt(prazoAnos())}</b>: quanto mais curto o prazo, menos oscilação o app aceita (menos ações e prefixado, mais reserva). Toque para escolher.</p>
     <div class="pperf3" id="pperf3">${perfCardsHTML()}</div>
     <div id="pbarw">${planoBarHTML(a)}</div>
-    <div class="pleg" id="pleg"><div class="ph"><i></i><span>Classe</span><b class="ph">Parte</b><em>Rende/ano</em></div>${PCL.map((c, i) => `<div><i style="background:${c.c}"></i><span>${c.n}<small>${c.d}</small></span><b class="num">${pct(a[i], 0)}</b><em class="num">${pct(T.r[i], 1)}</em></div>`).join('')}</div>
+    <div class="pleg" id="pleg"><div class="ph"><i></i><span>Classe</span><b class="ph">Parte</b><em>Ao ano</em></div>${PCL.map((c, i) => `<div><i style="background:${c.c}"></i><span>${c.n}<small>${c.d}</small></span><b class="num">${pct(a[i], 0)}</b><em class="num">${pct(T.r[i], 1)}</em></div>`).join('')}</div>
     <div id="pstats">${planoStatsHTML(a)}</div>
     <div class="pedit" ${PL.edit ? '' : 'hidden'} id="pedit">${PCL.map((c, i) => `<div class="sl"><label for="pa_${i}">${c.n}<b id="pav_${i}">${pct(a[i], 0)}</b></label><input type="range" id="pa_${i}" data-pa="${i}" min="0" max="100" step="5" value="${Math.round(a[i] * 100)}"></div>`).join('')}</div>
     <button class="btn ghost sm" id="pedt" style="margin-top:14px;width:100%">${PL.edit ? 'Fechar ajuste' : 'Ajustar % de cada classe'}</button>
@@ -2654,6 +2654,7 @@ function bindPlano() {
   on('pcriar', pbAbrir); on('ptedit', pbAbrir); on('ptlanc', lanc); on('ptcart', () => go('carteira'));
   on('pdel', () => { const b = document.getElementById('pdel'); if (!PB.delArm) { PB.delArm = true; b.textContent = 'Toque de novo para remover'; b.classList.add('r'); setTimeout(() => { PB.delArm = false; if (b.isConnected) { b.textContent = 'Remover plano salvo'; b.classList.remove('r'); } }, 3500); return; } PB.delArm = false; if (PB.snap) { Object.assign(S.settings, PB.snap); PB.snap = null; } S.plano = null; delete S.settings.taxaAcum; PL.a = null; save(); go('mais'); toast('Plano removido'); });
   on('pbvoltar', () => go('mais'));
+  document.querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { if (route === 'plano') PT = b.dataset.mt; else MT = b.dataset.mt; render(); const t = document.querySelector('.mtabs'); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: 'start' }); });
   on('psave', () => { const st = planoStats(PL.a, planoTaxas().r), ss = S.settings; S.plano = { a: PL.a.slice(), perfil: PL.perfil, r: st.r, vol: st.vol, data: today(), meta: ss.meta, aporte: metaCalc().pmt, yieldMeta: ss.yieldMeta, prazo: prazoAnos(), custom: !!PL.custom }; ss.prazo = prazoAnos(); ss.taxaAcum = st.r; PB.snap = null; PL.a = null; save(); go('mais'); confetti && confetti(); toast('Plano salvo ✔ Rende ' + pct(st.r, 1) + ' ao ano'); });
   if (!document.getElementById('plano')) return;
   bindPerf();
@@ -2673,24 +2674,91 @@ function bindPlano() {
   });
 }
 function sliderFill(inp) { inp.style.setProperty('--v', ((inp.value - inp.min) / (inp.max - inp.min) * 100).toFixed(1) + '%'); }
+let MT = 'sug', PT = 'meta';
+const mtabs = (cur, L) => `<div class="mtabs" role="tablist">${L.map(([k, l, ic]) => `<button role="tab" data-mt="${k}" class="${cur === k ? 'on' : ''}" aria-selected="${cur === k}"><span aria-hidden="true">${ic}</span>${l}</button>`).join('')}</div>`;
+function planoDetalheHTML(a) {
+  const T = planoTaxas();
+  return `<section class="card plano">
+    <div class="row between"><div><p class="label">Como o dinheiro se divide</p><h3>📊 Detalhes do plano</h3></div><span class="tiny muted">taxas de hoje</span></div>
+    <div style="margin-top:12px">${planoBarHTML(a)}</div>
+    <div class="pleg"><div class="ph"><i></i><span>Classe</span><b class="ph">Parte</b><em>Ao ano</em></div>${PCL.map((c, i) => `<div><i style="background:${c.c}"></i><span>${c.n}<small>${c.d}</small></span><b class="num">${pct(a[i], 0)}</b><em class="num">${pct(T.r[i], 1)}</em></div>`).join('')}</div>
+    <div>${planoStatsHTML(a)}</div>
+  </section>`;
+}
 function viewMais() {
+  if (S.plano) { if (!EXTRA.rf) loadExtra('rf'); if (!EXTRA.fiis) loadExtra('fiis'); if (!EXTRA.eua) loadExtra('eua'); }
+  const P = S.plano;
+  const corpo = !P ? '' : MT === 'det' ? planoDetalheHTML(P.a) : MT === 'cart' ? `<section class="card">${planoCarteiraHTML().replace('class="pcmp"', 'class="pcmp" style="margin:0;padding:0;border:0"')}<button class="btn ghost sm" id="ptcart" style="margin-top:14px;width:100%">Abrir minha carteira</button></section>` : sugHTML(P.a, perfilDe(P.a, P.perfil, P.custom), metaCalc().pmt);
   return `
-  <header class="page row between"><div><h1>Meta de liberdade</h1><p class="small muted">${S.plano ? 'Seu plano salvo' : 'Quando você vive de renda?'}</p></div>${GEAR()}</header>
-  ${S.plano ? planoSalvoHTML() : planoVazioHTML()}
+  <header class="page row between"><div><h1>Meta de liberdade</h1><p class="small muted">${P ? 'Seu plano salvo' : 'Quando você vive de renda?'}</p></div>${GEAR()}</header>
+  ${P ? planoSalvoHTML() : planoVazioHTML()}
+  ${P ? mtabs(MT, [['sug', 'Sugestões', '💡'], ['det', 'Detalhes', '📊'], ['cart', 'Minha carteira', '💼']]) + `<div class="mtbody">${corpo}</div>` : ''}
   <p class="disc">Carteira Inteligente · @eu.futuro.rico · Ferramenta educativa, não é recomendação.</p>`;
+}
+/* ---------- SUGESTÕES DO RANKING POR PERFIL ---------- */
+function perfilDe(a, perfil, custom) { if (perfil && !custom && PERF[perfil]) return perfil; const v = planoStats(a, planoTaxas().r).vol; return v <= 0.045 ? 'c' : v <= 0.09 ? 'm' : 'a'; }
+const SUG_N = { c: { ac: 2, eua: 1, fii: 3 }, m: { ac: 3, eua: 2, fii: 3 }, a: { ac: 4, eua: 3, fii: 2 } };
+const SUG_EUA = { c: 0.2, m: 0.3, a: 0.4 };
+const SUG_POR = { c: 'Empresas lucrativas que pagam mais dividendos, de preferência abaixo do preço justo, e fundos de tipos diferentes para dividir o risco.', m: 'Equilíbrio entre dividendos e crescimento: as que passam nos 4 critérios com maior retorno esperado, as baratas primeiro.', a: 'Foco em crescimento: maior retorno esperado no Brasil e nos EUA, aceitando mais sobe e desce no caminho.' };
+const uniq4 = arr => arr.filter((k, i, A) => A.findIndex(z => z.c.slice(0, 4) === k.c.slice(0, 4)) === i);
+function sugOrdem(base, p) { const dv = k => k.r.dyU || 0; return p === 'c' ? base.sort((x, y) => (y.r.kp === 'b') - (x.r.kp === 'b') || dv(y) - dv(x)) : p === 'm' ? base.sort((x, y) => (y.r.kp === 'b') - (x.r.kp === 'b') || y.r.ret - x.r.ret) : base.sort((x, y) => y.r.ret - x.r.ret); }
+function sugAcoes(p, n) { return uniq4(sugOrdem(rankingDados().filter(k => k.r.okN === 4 && (p === 'a' || !(k.r.pontual || k.r.dyCort))), p)).slice(0, n); }
+function sugEUA(p, n) { return sugOrdem(euaTodos().filter(k => k.r.okN === 4 && (p === 'a' || !(k.r.pontual || k.r.dyCort))), p).slice(0, n); }
+function sugFII(p, n) {
+  const b = fiiTodos().filter(k => k.r.okN === 4);
+  if (p === 'a') return b.sort((x, y) => (y.r.dyR || 0) - (x.r.dyR || 0)).slice(0, n);
+  const s = b.sort((x, y) => y.r.nota - x.r.nota), out = [];
+  for (const k of s) { if (out.length >= n) break; if (!out.some(o => o.q.tipo === k.q.tipo)) out.push(k); }
+  for (const k of s) { if (out.length >= n) break; if (!out.includes(k)) out.push(k); }
+  return out;
+}
+function sugRF(a, anos) {
+  const R = EXTRA.rf; if (!R) return [];
+  const hj = today(), fut = R.titulos.filter(k => k.vencimento > hj), alvo = new Date().getFullYear() + anos;
+  const perto = (tp, maxA) => { const xs = fut.filter(k => k.tipo === tp); if (!xs.length) return null; const lim = Math.min(alvo, new Date().getFullYear() + maxA); return xs.slice().sort((u, v) => Math.abs(+u.vencimento.slice(0, 4) - lim) - Math.abs(+v.vencimento.slice(0, 4) - lim) || v.taxa - u.taxa)[0]; };
+  const out = [];
+  if (a[0] > 0) { const k = perto('LFT', 3); if (k) out.push(['TS', k, 'Selic', 'Tesouro ' + k.vencimento.slice(0, 4), 'Selic + ' + pct(k.taxa, 2), 'reserva', a[0]]); }
+  if (a[1] > 0) { const k = perto('NTN-B', 40); if (k) out.push(['TI', k, 'IPCA+', 'Tesouro ' + k.vencimento.slice(0, 4), 'IPCA + ' + pct(k.taxa, 2), 'protege da inflação', a[1]]); }
+  if (a[2] > 0) { const k = perto('LTN', 6); if (k) out.push(['TP', k, 'Pré', 'Tesouro ' + k.vencimento.slice(0, 4), pct(k.taxa, 2), 'trava a taxa', a[2]]); }
+  return out;
+}
+function sugHTML(a, p, pmt) {
+  const N = SUG_N[p], anos = (S.plano && S.plano.prazo) || prazoAnos(), ld = (DATA && DATA.acoes) && EXTRA.fiis && EXTRA.eua && EXTRA.rf;
+  const fe = SUG_EUA[p], gAc = a[4] * (1 - fe), gEua = a[4] * fe, gRf = a[0] + a[1] + a[2], gFii = a[3];
+  const din = (sh, n) => pmt > 0 && sh > 0 ? `${brl(Math.round(pmt * sh / 10) * 10, 0)}/mês${n > 1 ? ` · ≈ ${brl(Math.round(pmt * sh / n / 10) * 10, 0)} em cada` : ''}` : '';
+  const head = (cor, nome, sh, n, ic) => `<div class="sgh" style="--c:${cor}"><span class="sgi" aria-hidden="true">${ic}</span><div><b>${nome}</b><small>${pct(sh, 0)} do plano${din(sh, n) ? ' · ' + din(sh, n) : ''}</small></div></div>`;
+  const row = (attr, c, nome, v, sub, k) => `<button class="op-r" ${attr}><span class="op-c">${c}</span><span class="op-n"><b>${esc(nome)}</b><small>${sub}</small></span>${k ? `<span class="kp kp-${k}">${KP_T[k].replace('Sem preço justo', 'n/d').replace('Preço justo', 'Justa')}</span>` : '<span></span>'}<b class="num g">${v}</b></button>`;
+  const nm = q => { const w = (q.nome || '').replace(/[,.]/g, '').split(' ').filter(Boolean), o = []; for (const t of w) { o.push(t); if (o.join(' ').length >= 10 || o.length >= 3) break; } while (o.length > 1 && /^(of|&|de|do|da|and|the|inc|corp|sa|s\/a)$/i.test(o[o.length - 1])) o.pop(); return o.join(' '); };
+  const vazio = t => `<p class="small muted sgv">${t}</p>`;
+  const grupos = [];
+  if (gRf > 0) { const L = sugRF(a, anos); grupos.push(head('#F5C13D', 'Renda fixa', gRf, 1, '🏦') + `<div class="list">${L.length ? L.map(([rt, k, cd, n, v, sub, sh]) => row(`data-hrf="${rt}|${k.vencimento}|${k.taxa}"`, cd, n, v, pct(sh, 0) + ' · ' + sub + (pmt > 0 ? ' · ' + brl(Math.round(pmt * sh / 10) * 10, 0) + '/mês' : ''), null)).join('') : vazio(EXTRA.rf ? 'Sem títulos disponíveis hoje.' : 'Carregando…')}</div>`); }
+  if (gFii > 0) { const L = sugFII(p, N.fii); grupos.push(head('#22D68A', 'FIIs · renda mensal', gFii, L.length, '🏢') + `<div class="list">${L.length ? L.map(k => row(`data-hop="fiis|${k.c}"`, k.c, k.q.tipo + ' · P/VP ' + x(k.q.pvp, 2), pct(k.r.dyR != null ? k.r.dyR : k.q.dy), 'rende/ano, isento de IR', null)).join('') : vazio(EXTRA.fiis ? 'Nenhum FII passa nos 4 critérios hoje.' : 'Carregando…')}</div>`); }
+  if (gAc > 0) { const L = sugAcoes(p, N.ac); grupos.push(head('#5B7CFF', 'Ações Brasil', gAc, L.length, '🇧🇷') + `<div class="list">${L.length ? L.map(k => row(`data-hop="acoes|${k.c}"`, k.c, nm(k.q), pct(p === 'c' ? k.r.dyU : k.r.ret), p === 'c' ? 'dividendos ao ano' : 'retorno ao ano', k.r.kp)).join('') : vazio(DATA && DATA.acoes ? 'Nenhuma ação passa nos 4 critérios hoje.' : 'Carregando…')}</div>`); }
+  if (gEua > 0) { const L = sugEUA(p, N.eua); grupos.push(head('#A78BFA', 'Ações EUA', gEua, L.length, '🇺🇸') + `<div class="list">${L.length ? L.map(k => row(`data-hop="eua|${k.c}"`, k.c, nm(k.q), pct(p === 'c' ? k.r.dyU : k.r.ret), p === 'c' ? 'dividendos, em dólar' : 'retorno ao ano', k.r.kp)).join('') : vazio(EXTRA.eua ? 'Nenhuma empresa passa nos 4 critérios hoje.' : 'Carregando…')}</div>`); }
+  return `<section class="card sug">
+    <div class="row between"><div><p class="label">Do ranking do filtro</p><h3>💡 Ideias para o seu perfil</h3></div><span class="sgp sgp-${p}">${PERF[p].n}</span></div>
+    <p class="small muted sgpor">${SUG_POR[p]}</p>
+    ${grupos.map(g => `<div class="sgg">${g}</div>`).join('')}
+    ${!ld ? '<p class="tiny muted">Atualizando os rankings…</p>' : ''}
+    <p class="tiny dim" style="margin-top:12px">Toque em um nome para ver a análise completa. São ativos que passam nos critérios do app hoje, separados pela parte de cada classe no seu plano. Ferramenta educativa: não é recomendação de compra, estude antes de investir.</p>
+  </section>`;
 }
 function viewCriarPlano() {
   const st = S.settings, c = metaCalc();
   const val = { meta: st.meta, aporte: c.pmt, yieldMeta: st.yieldMeta * 100 };
-  return `
-  <header class="page row" style="gap:10px"><button class="iconbtn" id="pbvoltar" aria-label="Voltar">${ICON.left}</button><div><h1>${S.plano ? 'Editar plano' : 'Criar plano'}</h1><p class="small muted">Arraste as barras ou digite o valor</p></div></header>
+  if (!EXTRA.eua) loadExtra('eua');
+  const corpo = PT === 'cart' ? viewPlano() + '<button class="btn ghost sm mtnext" data-mt="sug">Próximo: ver ideias do ranking ›</button>' : PT === 'sug' ? sugHTML(planoAtual(), perfilDe(planoAtual(), PL.perfil, PL.custom), c.pmt) : `
   <section class="card sliders">
-    <p class="label">1 · Sua meta</p>
+    <p class="label">Sua meta</p>
     ${SLD.map(d => { const v = Math.min(d.max, Math.max(d.min, val[d.k])); return `<div class="sl"><div class="slh"><label for="sl_${d.k}">${d.l}</label><div class="slin">${d.pre ? `<span>${d.pre}</span>` : ''}<input id="sli_${d.k}" data-sli="${d.k}" inputmode="decimal" autocomplete="off" value="${nf(val[d.k], d.dec)}" aria-label="${d.l}">${d.suf ? `<span>${d.suf}</span>` : ''}</div></div><input type="range" id="sl_${d.k}" data-sl="${d.k}" min="${d.min}" max="${d.max}" step="${d.step}" value="${v}" aria-label="${d.l}"></div>`; }).join('')}
     <p class="tiny dim" id="mNeed">Para viver de ${brl(st.meta, 0)} por mês com ${pct(st.yieldMeta, 1)} ao ano, você precisa juntar ${brl(c.need, 0)}.</p>
   </section>
+  <button class="btn ghost sm mtnext" data-mt="cart">Próximo: escolher o perfil ›</button>`;
+  return `
+  <header class="page row" style="gap:10px"><button class="iconbtn" id="pbvoltar" aria-label="Voltar">${ICON.left}</button><div><h1>${S.plano ? 'Editar plano' : 'Criar plano'}</h1><p class="small muted">3 passos: meta, perfil e ideias</p></div></header>
   <section class="card gold goalcard" id="pbres">${pbResHTML()}</section>
-  ${viewPlano()}
+  ${mtabs(PT, [['meta', 'Meta', '🎯'], ['cart', 'Perfil', '🧭'], ['sug', 'Ideias', '💡']])}
+  <div class="mtbody">${corpo}</div>
   <div class="pbfoot"><button class="btn" id="psave">${S.plano ? 'Salvar alterações' : 'Salvar plano'}</button></div>
   ${S.plano ? '<div style="text-align:center;margin-top:14px"><button class="link tiny dim" id="pdel">Remover plano salvo</button></div>' : ''}
   <p class="disc">Carteira Inteligente · @eu.futuro.rico · Ferramenta educativa, não é recomendação.</p>`;
