@@ -6,8 +6,8 @@
  "total": {
   "outra": 18,
   "preco": 37,
-  "teste": 95,
-  "visita": 129,
+  "teste": 96,
+  "visita": 130,
   "checkout": 26,
   "venda": 2
  },
@@ -283,6 +283,10 @@
     "preco": 1,
     "teste": 2,
     "visita": 2
+   },
+   "tiktok.dm": {
+    "teste": 1,
+    "visita": 1
    },
    "instagram.dm.autodm_filtro": {
     "visita": 1
