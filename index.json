@@ -214,6 +214,10 @@
     {
      "data": "2026-11-30",
      "video": "2026-11-30_manha"
+    },
+    {
+     "data": "2026-12-05",
+     "video": "2026-12-05_manha"
     }
    ]
   },
@@ -433,6 +437,10 @@
     {
      "data": "2026-11-30",
      "video": "2026-11-30_noite"
+    },
+    {
+     "data": "2026-12-05",
+     "video": "2026-12-05_manha"
     }
    ]
   },
@@ -736,6 +744,10 @@
     {
      "data": "2026-12-01",
      "video": "2026-12-01_noite"
+    },
+    {
+     "data": "2026-12-05",
+     "video": "2026-12-05_manha"
     }
    ]
   },
@@ -809,6 +821,10 @@
     {
      "data": "2026-12-01",
      "video": "2026-12-01_noite"
+    },
+    {
+     "data": "2026-12-05",
+     "video": "2026-12-05_manha"
     }
    ]
   },
@@ -1834,6 +1850,83 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_noite"
+    }
+   ]
+  },
+  {
+   "id": "b16d848894",
+   "arquivo": "img/b16d848894.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "cobertura de luxo à noite",
+    "árvore de Natal dourada",
+    "caixa de presente gigante com moedas de ouro e notas de real",
+    "Rio de Janeiro",
+    "plataforma de petróleo no mar",
+    "alegria",
+    "surpresa",
+    "dividendos de Natal",
+    "Petrobras"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jumping with arms wide open in exaggerated joyful surprise, mouth open, next to a GIANT golden Christmas gift box bursting open with a fountain of gold coins and Brazilian real banknotes flying out, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, luxury penthouse terrace at night with a tall decorated Christmas tree full of warm golden lights, a glowing city skyline of Rio de Janeiro at night behind, an offshore oil platform with lights far on the dark sea horizon, Brazilian family celebrating in the background, warm golden light with sparkles, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-05",
+   "usos": [
+    {
+     "data": "2026-12-05",
+     "video": "2026-12-05_manha"
+    }
+   ]
+  },
+  {
+   "id": "fe7cd99862",
+   "arquivo": "img/fe7cd99862.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "escritório executivo de luxo",
+    "pôr do sol dourado",
+    "ampulheta dourada gigante",
+    "prazo",
+    "último dia",
+    "calendário",
+    "gráficos verdes",
+    "data com",
+    "urgência"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, pointing urgently at a GIANT golden hourglass taller than him with the last golden sand grains falling, serious focused expression, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, luxury executive office at golden sunset with dark wood and marble, big windows over the city, a wall of screens with green rising charts without numbers, a big wall calendar with one blank day circled in red, small Christmas decorations on the desk, warm golden sunset light, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-05",
+   "usos": [
+    {
+     "data": "2026-12-05",
+     "video": "2026-12-05_manha"
+    }
+   ]
+  },
+  {
+   "id": "baa03fdc07",
+   "arquivo": "img/baa03fdc07.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "avenida à noite com chuva",
+    "prédio da bolsa com colunas",
+    "balança dourada",
+    "carteira com moedas",
+    "certificados",
+    "luz azul fria",
+    "preocupação",
+    "pegadinha",
+    "data ex",
+    "preço cai",
+    "empate"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, looking worried with one hand on his hat, standing next to a big golden balance scale placed on the ground beside him, one pan holds a small stack of paper certificates and the other pan holds his leather wallet with gold coins, both pans level, single continuous scene, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, rainy cold night on a wet city avenue in front of a grand stock exchange building with columns, cold bluish light, reflections on wet marble ground, ordinary Brazilian people with umbrellas passing by, heavy rain streaks, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-05",
+   "usos": [
+    {
+     "data": "2026-12-05",
+     "video": "2026-12-05_manha"
     }
    ]
   }
