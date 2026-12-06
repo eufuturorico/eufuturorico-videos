@@ -1,13 +1,13 @@
 {
  "ok": true,
  "dias": 30,
- "desde": "2026-11-06",
+ "desde": "2026-11-07",
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign.",
  "total": {
-  "outra": 19,
+  "outra": 20,
   "preco": 43,
-  "teste": 105,
-  "visita": 140,
+  "teste": 107,
+  "visita": 143,
   "checkout": 28,
   "venda": 2
  },
@@ -319,6 +319,16 @@
     "preco": 1,
     "teste": 2,
     "visita": 2
+   }
+  },
+  "2026-12-06": {
+   "instagram.dm.autodm_filtro": {
+    "outra": 1,
+    "teste": 2,
+    "visita": 2
+   },
+   "ig.social": {
+    "visita": 1
    }
   }
  }
