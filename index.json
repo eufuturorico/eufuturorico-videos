@@ -802,6 +802,10 @@
     {
      "data": "2026-12-01",
      "video": "2026-12-01_noite"
+    },
+    {
+     "data": "2026-12-06",
+     "video": "2026-12-06_noite"
     }
    ]
   },
@@ -1341,6 +1345,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_manha"
+    },
+    {
+     "data": "2026-12-06",
+     "video": "2026-12-06_noite"
     }
    ]
   },
@@ -2235,6 +2243,147 @@
     {
      "data": "2026-12-06",
      "video": "2026-12-06_manha"
+    }
+   ]
+  },
+  {
+   "id": "d0a480c894",
+   "arquivo": "img/d0a480c894.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "shopping de luxo",
+    "Natal",
+    "árvore de Natal dourada",
+    "presente com moedas de ouro",
+    "sacola vazia",
+    "susto",
+    "surpresa",
+    "noite",
+    "varejo",
+    "compras de Natal",
+    "dividendos",
+    "lojas"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jumping with an exaggerated shocked amazed face, mouth wide open, holding in one hand a tiny almost empty paper shopping bag with a single coin and in the other hand a huge overflowing luxury gift box spilling bright gold coins, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, inside a grand luxury Brazilian shopping mall at Christmas night, giant decorated Christmas tree with golden lights, glass balconies with many store fronts, ordinary Brazilian families carrying shopping bags in the background, golden sparkles in the air, low heroic camera angle, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-06",
+   "usos": [
+    {
+     "data": "2026-12-06",
+     "video": "2026-12-06_noite"
+    }
+   ]
+  },
+  {
+   "id": "1f10c665f0",
+   "arquivo": "img/1f10c665f0.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "loja de roupas",
+    "shopping",
+    "Natal",
+    "cabides",
+    "araras",
+    "varejo",
+    "moda",
+    "C&A",
+    "Renner",
+    "compras",
+    "moedas de ouro",
+    "confiança",
+    "fim de tarde"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, walking confidently and pointing at clothing racks, holding a small stack of gold coins, EXTREME WIDE ESTABLISHING SHOT from far away, the camera is far from the character, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, inside a big bright fashion clothing store in a Brazilian mall at Christmas, long racks of colorful shirts and dresses on hangers, mannequins with festive outfits, Christmas garlands and red ornaments, ordinary Brazilian shoppers and a cashier counter in the background, warm evening golden light, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-06",
+   "usos": [
+    {
+     "data": "2026-12-06",
+     "video": "2026-12-06_noite"
+    }
+   ]
+  },
+  {
+   "id": "556f84c6ef",
+   "arquivo": "img/556f84c6ef.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "joalheria de luxo",
+    "joias",
+    "ouro",
+    "vitrine",
+    "colar",
+    "Natal",
+    "Vivara",
+    "varejo",
+    "ganho",
+    "orgulho",
+    "noite",
+    "luz dourada"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling proudly with arms open, a small velvet jewelry box with a shining gold necklace in the foreground, EXTREME WIDE ESTABLISHING SHOT from far away, the camera is far from the character, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, inside an elegant luxury jewelry store at night, glass display cases full of sparkling gold rings necklaces and watches, marble floor, warm golden spotlights, couple of ordinary Brazilian customers choosing a gift with a saleswoman, Christmas decorations, gold glow everywhere, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-06",
+   "usos": [
+    {
+     "data": "2026-12-06",
+     "video": "2026-12-06_noite"
+    }
+   ]
+  },
+  {
+   "id": "9293eefe1a",
+   "arquivo": "img/9293eefe1a.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "fábrica de tênis",
+    "calçados",
+    "noite",
+    "chuva",
+    "luz azul fria",
+    "lupa",
+    "cofrinho rachado",
+    "pilha de moedas",
+    "pegadinha",
+    "alerta",
+    "dividendo maior que o lucro",
+    "Vulcabras",
+    "Olympikus"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, looking worried and holding up a magnifying glass, standing next to a giant pile of gold coins that is much bigger than a small cracked piggy bank beside it, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, inside a sneaker factory at night with a cold rainy atmosphere, conveyor belts with plain unbranded running shoes, rain streaming down large industrial windows, bluish cold light, warning feeling, ordinary Brazilian factory workers in the background, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-06",
+   "usos": [
+    {
+     "data": "2026-12-06",
+     "video": "2026-12-06_noite"
+    }
+   ]
+  },
+  {
+   "id": "68610f6b25",
+   "arquivo": "img/68610f6b25.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "loja de roupas barata",
+    "corredor",
+    "pôr do sol dourado",
+    "sacola dourada",
+    "moedas no chão",
+    "pechincha",
+    "ação barata",
+    "C&A",
+    "varejo",
+    "alegria",
+    "apontando para cima"
+   ],
+   "prompt": "one single continuous seamless image, full body wide shot from a distance: an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, small in the frame, happy, holding a small golden shopping bag and pointing one finger up, standing in the middle of the aisle of a bright affordable fashion clothing store at golden sunset, long racks of colorful clothes and shelves of folded shirts on both sides receding into the distance, big windows with warm golden hour light, ordinary Brazilian families shopping around him, golden coins scattered on the floor, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names, no symbols",
+   "criada": "2026-12-06",
+   "usos": [
+    {
+     "data": "2026-12-06",
+     "video": "2026-12-06_noite"
     }
    ]
   }
