@@ -5,10 +5,10 @@
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign.",
  "total": {
   "outra": 20,
-  "preco": 43,
-  "teste": 107,
-  "visita": 143,
-  "checkout": 28,
+  "preco": 47,
+  "teste": 113,
+  "visita": 149,
+  "checkout": 30,
   "venda": 2
  },
  "porDiaOrigem": {
@@ -322,13 +322,28 @@
    }
   },
   "2026-12-06": {
+   "ig.social": {
+    "checkout": 1,
+    "preco": 1,
+    "teste": 1,
+    "visita": 2
+   },
    "instagram.dm.autodm_filtro": {
+    "checkout": 1,
     "outra": 1,
+    "preco": 1,
+    "teste": 3,
+    "visita": 3
+   },
+   "youtube.comentario.2026-12-06_manha": {
+    "preco": 1,
     "teste": 2,
     "visita": 2
    },
-   "ig.social": {
-    "visita": 1
+   "youtube.descricao.2026-12-06_manha": {
+    "preco": 1,
+    "teste": 2,
+    "visita": 2
    }
   }
  }
