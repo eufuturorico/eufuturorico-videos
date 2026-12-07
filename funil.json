@@ -1,13 +1,13 @@
 {
  "ok": true,
  "dias": 30,
- "desde": "2026-11-07",
+ "desde": "2026-11-08",
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign.",
  "total": {
   "outra": 20,
   "preco": 53,
   "teste": 120,
-  "visita": 185,
+  "visita": 186,
   "checkout": 31,
   "venda": 2
  },
@@ -362,6 +362,11 @@
    },
    "ig.paid.120251290883790207": {
     "visita": 24
+   }
+  },
+  "2026-12-07": {
+   "instagram.dm.autodm_filtro": {
+    "visita": 1
    }
   }
  }
