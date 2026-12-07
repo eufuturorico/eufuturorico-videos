@@ -123,6 +123,10 @@
     {
      "data": "2026-11-30",
      "video": "2026-11-30_manha"
+    },
+    {
+     "data": "2026-12-07",
+     "video": "2026-12-07_noite"
     }
    ]
   },
@@ -242,6 +246,10 @@
     {
      "data": "2026-11-30",
      "video": "2026-11-30_noite"
+    },
+    {
+     "data": "2026-12-07",
+     "video": "2026-12-07_noite"
     }
    ]
   },
@@ -445,6 +453,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_manha"
+    },
+    {
+     "data": "2026-12-07",
+     "video": "2026-12-07_noite"
     }
    ]
   },
@@ -2513,6 +2525,108 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_manha"
+    }
+   ]
+  },
+  {
+   "id": "8be02c7531",
+   "arquivo": "img/8be02c7531.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "shopping de luxo",
+    "átrio",
+    "cúpula de vidro",
+    "árvore de Natal",
+    "chave dourada gigante",
+    "comemoração",
+    "noite dourada",
+    "dono de shopping",
+    "fundo imobiliário",
+    "aluguel",
+    "ganho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jumping with joy and exaggerated amazed open-mouth smile, arms up, holding a giant shiny golden key above his head, standing on the polished marble floor at the entrance of an enormous luxurious multi-level shopping mall atrium at night, glass dome ceiling, glowing golden shop windows, escalators, Christmas lights and a tall decorated tree, ordinary Brazilian families with shopping bags walking around, golden coins raining softly from above like rent payments, warm golden glow, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-07",
+   "usos": [
+    {
+     "data": "2026-12-07",
+     "video": "2026-12-07_noite"
+    }
+   ]
+  },
+  {
+   "id": "73a63e3d03",
+   "arquivo": "img/73a63e3d03.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "prédio de escritórios",
+    "torre de vidro",
+    "lobby corporativo",
+    "maleta",
+    "fim de tarde",
+    "fundo imobiliário de escritórios",
+    "aluguel",
+    "lajes corporativas"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, standing proudly with a leather briefcase in the grand lobby of a modern glass corporate office tower at dusk, tall glass facade showing many office floors with people working at desks, reception desk of dark wood and marble, office workers walking with coffee, small golden coins on the floor in front of him, calm blue-golden twilight light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-07",
+   "usos": [
+    {
+     "data": "2026-12-07",
+     "video": "2026-12-07_noite"
+    }
+   ]
+  },
+  {
+   "id": "fbfe947007",
+   "arquivo": "img/fbfe947007.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "galpão logístico",
+    "caminhões",
+    "empilhadeira",
+    "caixas de entrega",
+    "pôr do sol dourado",
+    "fundo imobiliário de galpões",
+    "logística",
+    "aluguel",
+    "ganho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling and giving thumbs up next to a forklift inside a huge modern logistics warehouse at golden sunset, tall shelves full of cardboard delivery boxes, delivery trucks backing into loading docks, Brazilian workers in safety vests moving packages, conveyor belts, warm golden sunset light pouring through the big open doors, small pile of gold coins on a pallet in the foreground, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-07",
+   "usos": [
+    {
+     "data": "2026-12-07",
+     "video": "2026-12-07_noite"
+    }
+   ]
+  },
+  {
+   "id": "17cdc15612",
+   "arquivo": "img/17cdc15612.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "shopping de luxo",
+    "praça de alimentação",
+    "pódio dourado",
+    "troféu",
+    "fonte de moedas de ouro",
+    "vitória",
+    "número 1",
+    "fundo imobiliário de shopping",
+    "aluguel",
+    "ganho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, triumphant on a golden winner podium holding a shiny gold trophy, in the middle of a luxurious bright shopping mall food court and corridor, glamorous shop windows, escalators, Brazilian shoppers with bags, a small fountain made of golden coins flowing in front of him like monthly rent, warm golden light and sparkles, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-07",
+   "usos": [
+    {
+     "data": "2026-12-07",
+     "video": "2026-12-07_noite"
     }
    ]
   }
