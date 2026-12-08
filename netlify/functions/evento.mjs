@@ -1,6 +1,6 @@
 import { registrar } from '../lib/funil.mjs';
 
-const PUBLICOS = ['visita', 'teste', 'outra', 'preco', 'checkout'];
+const PUBLICOS = ['visita', 'rolou', 'teste', 'outra', 'preco', 'checkout'];
 
 export default async (req) => {
   if (req.method !== 'POST') return new Response(null, { status: 405 });
