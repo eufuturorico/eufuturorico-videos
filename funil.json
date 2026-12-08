@@ -7,7 +7,7 @@
   "outra": 20,
   "preco": 62,
   "teste": 133,
-  "visita": 561,
+  "visita": 630,
   "checkout": 31,
   "venda": 2
  },
@@ -411,7 +411,7 @@
   "2026-12-08": {
    "ig.paid.120251290883790207": {
     "preco": 1,
-    "visita": 68
+    "visita": 137
    }
   }
  }
