@@ -6,11 +6,11 @@
  "total": {
   "outra": 20,
   "preco": 64,
-  "teste": 137,
-  "visita": 637,
+  "teste": 139,
+  "visita": 638,
   "checkout": 31,
   "venda": 2,
-  "rolou": 5
+  "rolou": 6
  },
  "porDiaOrigem": {
   "2026-11-19": {
@@ -428,6 +428,12 @@
    },
    "instagram.dm.autodm_filtro": {
     "rolou": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "tiktok.dm": {
+    "rolou": 1,
+    "teste": 1,
     "visita": 1
    },
    "ig.social": {
