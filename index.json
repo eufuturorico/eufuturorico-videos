@@ -298,6 +298,10 @@
     {
      "data": "2026-11-30",
      "video": "2026-11-30_noite"
+    },
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_noite"
     }
    ]
   },
@@ -1559,6 +1563,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_noite"
+    },
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_noite"
     }
    ]
   },
@@ -1656,6 +1664,10 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_manha"
+    },
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_noite"
     }
    ]
   },
@@ -3019,6 +3031,113 @@
     {
      "data": "2026-12-08",
      "video": "2026-12-08_manha"
+    }
+   ]
+  },
+  {
+   "id": "c1c313eff0",
+   "arquivo": "img/c1c313eff0.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "avenida de cidade à noite",
+    "chuva fria",
+    "luz azul",
+    "susto",
+    "pote de vidro com duas moedas",
+    "baú de ouro",
+    "dinheiro rendendo pouco",
+    "caixinha errada",
+    "caixinha que mais rende",
+    "renda fixa",
+    "perda"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, with an exaggerated shocked face, white round face with no nose, wide open mouth, holding a tiny cracked glass coin jar with only two small coins inside, while next to him on a marble pedestal a huge glowing golden treasure chest overflows with gold coins and Brazilian real banknotes; he stands on a wet luxury city avenue at night in cold blue rain, blank glass tower facades with warm windows and no signs or storefront lettering, ordinary Brazilian people with umbrellas in the background, puddles reflecting gold light. WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, slightly low camera angle. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-08",
+   "usos": [
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_noite"
+    }
+   ]
+  },
+  {
+   "id": "a3a3ebb738",
+   "arquivo": "img/a3a3ebb738.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "saguão de banco de luxo à noite",
+    "cofre",
+    "chuva na janela",
+    "luz azul fria",
+    "cofrinho dourado na ratoeira",
+    "armadilha",
+    "alerta",
+    "desconfiança",
+    "cofrinho",
+    "caixinha",
+    "letra miúda"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, looking suspicious and raising one gloved hand in a warning gesture, standing beside a giant shiny golden piggy bank placed as bait on a huge old metal mousetrap on a dark marble floor, inside a luxurious dim bank vault lobby at night with cold blue light, rain on tall windows, velvet ropes, brass details, a few worried ordinary Brazilian clients in the background. WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, slightly low camera angle. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-08",
+   "usos": [
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_noite"
+    }
+   ]
+  },
+  {
+   "id": "8a10392894",
+   "arquivo": "img/8a10392894.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "terraço de cobertura",
+    "pôr do sol dourado",
+    "cofres dourados em fila",
+    "ranking",
+    "vitória",
+    "comemoração",
+    "moedas caindo",
+    "pessoas aplaudindo",
+    "ganho",
+    "caixinha turbo",
+    "renda fixa"
+   ],
+   "prompt": "single continuous scene, one image, an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling proudly with one arm raised in victory, standing next to a row of three glowing golden coin safes of increasing size on black marble pedestals, the biggest one has small chrome turbo jets with soft golden sparkles, on a luxury penthouse terrace at golden sunset with the city skyline, gold coins raining softly, ordinary Brazilian people applauding in the background. WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, slightly low camera angle. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-08",
+   "usos": [
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_noite"
+    }
+   ]
+  },
+  {
+   "id": "3e168118cb",
+   "arquivo": "img/3e168118cb.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "escritório executivo",
+    "golden hour",
+    "pilhas de moedas em ordem crescente",
+    "ranking",
+    "monitores com gráfico verde",
+    "caderno dourado",
+    "resumo",
+    "confiança",
+    "planejamento",
+    "ganho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling confidently and holding a small golden notebook, standing at the bottom of a luxurious executive office at golden hour, tall window wall with city skyline, a large dark wood desk with neat stacks of gold coins of increasing height lined up like a ranking, several monitors with glowing green rising charts without numbers, marble floor, leather chairs. WIDE SHOT, the character is seen full body and VERY SMALL, standing at the bottom of the frame (occupying less than one third of the image height), the upper two thirds show the very detailed environment with clear storytelling details, slightly low camera angle. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-08",
+   "usos": [
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_noite"
     }
    ]
   }
