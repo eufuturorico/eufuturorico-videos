@@ -533,6 +533,10 @@
     {
      "data": "2026-12-01",
      "video": "2026-12-01_manha"
+    },
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_manha"
     }
    ]
   },
@@ -614,6 +618,10 @@
     {
      "data": "2026-12-02",
      "video": "2026-12-02_noite"
+    },
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_manha"
     }
    ]
   },
@@ -740,6 +748,10 @@
     {
      "data": "2026-12-01",
      "video": "2026-12-01_noite"
+    },
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_manha"
     }
    ]
   },
@@ -2529,6 +2541,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_manha"
+    },
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_manha"
     }
    ]
   },
@@ -2893,6 +2909,116 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_ranking"
+    }
+   ]
+  },
+  {
+   "id": "a06f39095a",
+   "arquivo": "img/a06f39095a.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "galeria de shopping de luxo",
+    "noite",
+    "etiqueta de preço dourada gigante",
+    "tesoura dourada",
+    "metade do preço",
+    "liquidação",
+    "susto",
+    "euforia",
+    "moedas de ouro",
+    "ações baratas",
+    "preço justo"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jumping with an exaggerated shocked and excited face, arms wide open, in front of a GIANT golden price tag cut exactly in half by huge golden scissors floating in the air, luxury shopping gallery at night with marble floor, glowing shop windows, golden lights and ordinary Brazilian shoppers with bags in the background, gold coins bouncing on the floor, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, low angle, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-08",
+   "usos": [
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_manha"
+    }
+   ]
+  },
+  {
+   "id": "394e3d7867",
+   "arquivo": "img/394e3d7867.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "loja de roupas elegante",
+    "noite",
+    "chuva",
+    "armadilha de urso",
+    "etiqueta dourada como isca",
+    "camisetas",
+    "manequim",
+    "perigo",
+    "cuidado",
+    "armadilha",
+    "ação que só caiu",
+    "varejo",
+    "moda"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, stopping suddenly with a worried face and one hand raised, about to step on a hidden steel bear trap with a big blank golden price tag (completely plain, no marks) lying on top of it as bait on the floor, inside an elegant clothing store at night with stacks of folded colorful t-shirts and basic cotton clothes on dark wood shelves, mannequins, rain streaming on the big glass storefront, cold bluish light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-08",
+   "usos": [
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_manha"
+    }
+   ]
+  },
+  {
+   "id": "4a34128315",
+   "arquivo": "img/4a34128315.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "loja de roupas",
+    "noite",
+    "chuva",
+    "armadilha com etiqueta dourada",
+    "personagem pequeno embaixo desconfiado",
+    "espaço vazio em cima",
+    "fundo para tela do app",
+    "varejo",
+    "moda",
+    "armadilha"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, very small full body figure standing at the very bottom of the frame looking up suspiciously with a hand on the chin, next to a steel bear trap with a blank golden price tag as bait, inside an elegant clothing store at night with stacks of folded colorful t-shirts on dark wood shelves, rain on the glass storefront, cold bluish light, the character occupies only the bottom quarter of the image, the upper two thirds is the dark empty store ceiling and soft blurred background, WIDE SHOT, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-08",
+   "usos": [
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_manha"
+    }
+   ]
+  },
+  {
+   "id": "39c3c11c39",
+   "arquivo": "img/39c3c11c39.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "refinaria de petróleo",
+    "pôr do sol dourado",
+    "torres",
+    "chama",
+    "trabalhadores",
+    "troféu dourado",
+    "moedas de ouro",
+    "vitória",
+    "ganho",
+    "Petrobras",
+    "petróleo",
+    "número 1"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, proudly holding a big golden trophy and smiling, standing on a viewpoint in front of a huge oil refinery at golden sunset with tall distillation towers, pipes, storage tanks and a flare glowing, workers in orange uniforms and helmets in the background, gold coins sparkling around his feet, warm golden light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, low angle, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-08",
+   "usos": [
+    {
+     "data": "2026-12-08",
+     "video": "2026-12-08_manha"
     }
    ]
   }
