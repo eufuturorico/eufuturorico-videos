@@ -512,6 +512,10 @@
     {
      "data": "2026-12-01",
      "video": "2026-12-01_manha"
+    },
+    {
+     "data": "2026-12-09",
+     "video": "2026-12-09_manha"
     }
    ]
   },
@@ -919,6 +923,10 @@
     {
      "data": "2026-12-02",
      "video": "2026-12-02_manha"
+    },
+    {
+     "data": "2026-12-09",
+     "video": "2026-12-09_manha_tiktok"
     }
    ]
   },
@@ -969,6 +977,10 @@
     {
      "data": "2026-12-02",
      "video": "2026-12-02_manha"
+    },
+    {
+     "data": "2026-12-09",
+     "video": "2026-12-09_manha"
     }
    ]
   },
@@ -995,6 +1007,10 @@
     {
      "data": "2026-12-02",
      "video": "2026-12-02_manha"
+    },
+    {
+     "data": "2026-12-09",
+     "video": "2026-12-09_manha"
     }
    ]
   },
@@ -1177,6 +1193,10 @@
     {
      "data": "2026-12-02",
      "video": "2026-12-02_noite"
+    },
+    {
+     "data": "2026-12-09",
+     "video": "2026-12-09_manha"
     }
    ]
   },
@@ -1713,6 +1733,10 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_manha"
+    },
+    {
+     "data": "2026-12-09",
+     "video": "2026-12-09_manha"
     }
    ]
   },
@@ -3138,6 +3162,33 @@
     {
      "data": "2026-12-08",
      "video": "2026-12-08_noite"
+    }
+   ]
+  },
+  {
+   "id": "2224c1f3d6",
+   "arquivo": "img/2224c1f3d6.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "posto de gasolina",
+    "noite com chuva",
+    "bomba de combustível despejando moedas de ouro",
+    "carro preto de luxo",
+    "surpresa",
+    "espanto",
+    "tanque cheio",
+    "gasolina",
+    "Petrobras",
+    "ações",
+    "frentista"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, with an exaggerated shocked and amazed expression, mouth wide open, holding a big gasoline pump nozzle that pours a thick shiny stream of gold coins instead of fuel into the open fuel tank of a black luxury car, gold coins overflowing and bouncing on the wet ground in the foreground, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, at a Brazilian gas station at night with light rain, glowing canopy lights, fuel pumps without any text, ordinary Brazilian people and a gas station attendant in uniform watching surprised, neon reflections in puddles, low camera angle, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-09",
+   "usos": [
+    {
+     "data": "2026-12-09",
+     "video": "2026-12-09_manha"
     }
    ]
   }
