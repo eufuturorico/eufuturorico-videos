@@ -1,7 +1,7 @@
 {
  "ok": true,
  "dias": 30,
- "desde": "2026-11-09",
+ "desde": "2026-11-10",
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign.",
  "total": {
   "outra": 20,
