@@ -473,6 +473,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_noite"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_manha"
     }
    ]
   },
@@ -1267,6 +1271,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_manha"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_manha"
     }
    ]
   },
@@ -1367,6 +1375,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_manha"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_manha"
     }
    ]
   },
@@ -1418,6 +1430,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_manha"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_manha"
     }
    ]
   },
@@ -1602,6 +1618,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_noite"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_manha"
     }
    ]
   },
@@ -2629,6 +2649,10 @@
     {
      "data": "2026-12-08",
      "video": "2026-12-08_manha"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_manha"
     }
    ]
   },
@@ -3488,6 +3512,67 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_ranking"
+    }
+   ]
+  },
+  {
+   "id": "83b1a07175",
+   "arquivo": "img/83b1a07175.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "calçadão de praia brasileira",
+    "pôr do sol dourado",
+    "chinelos de dedo dourados gigantes",
+    "moedas de ouro",
+    "palmeiras",
+    "quiosques",
+    "famílias",
+    "euforia",
+    "ganho",
+    "sócio",
+    "verão",
+    "Havaianas",
+    "Alpargatas",
+    "varejo",
+    "calçados"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, super excited with mouth wide open, holding up with both hands a giant pair of plain colorful rubber flip-flop sandals made of shiny gold, a single small gold coin glowing in front of him, on a luxurious Brazilian beach promenade with black and white wave pattern mosaic sidewalk, palm trees, golden sunset over the ocean, ordinary Brazilian families in swimwear walking, beach kiosks, gold coins sparkling on the sand, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-10",
+   "usos": [
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_manha"
+    }
+   ]
+  },
+  {
+   "id": "ea1806fea1",
+   "arquivo": "img/ea1806fea1.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "fábrica de chinelos",
+    "esteiras",
+    "montanha de chinelos coloridos",
+    "operários",
+    "prancheta",
+    "espanto",
+    "produção",
+    "indústria",
+    "galpão",
+    "luz dourada",
+    "Havaianas",
+    "Alpargatas",
+    "calçados",
+    "varejo"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, amazed and pointing up, holding a clipboard, inside a huge bright modern flip-flop sandal factory, long conveyor belts carrying thousands of plain colorful rubber flip-flops, giant mountains of colorful sandals stacked to the ceiling, ordinary Brazilian factory workers in uniforms and caps, warm golden light from high windows, gold coins on a marble table in the foreground, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-10",
+   "usos": [
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_manha"
     }
    ]
   }
