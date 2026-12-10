@@ -226,6 +226,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_manha"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_noite"
     }
    ]
   },
@@ -618,6 +622,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_noite"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_noite"
     }
    ]
   },
@@ -1101,6 +1109,10 @@
     {
      "data": "2026-12-06",
      "video": "2026-12-06_manha"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_noite"
     }
    ]
   },
@@ -1350,6 +1362,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_manha"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_noite_tiktok"
     }
    ]
   },
@@ -1568,6 +1584,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_noite"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_noite"
     }
    ]
   },
@@ -1776,6 +1796,10 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_manha"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_noite"
     }
    ]
   },
@@ -2407,6 +2431,10 @@
     {
      "data": "2026-12-06",
      "video": "2026-12-06_noite"
+    },
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_noite"
     }
    ]
   },
@@ -3573,6 +3601,87 @@
     {
      "data": "2026-12-10",
      "video": "2026-12-10_manha"
+    }
+   ]
+  },
+  {
+   "id": "40b0677417",
+   "arquivo": "img/40b0677417.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "salão de mármore de luxo",
+    "quatro fontes douradas de moedas",
+    "calendário dourado gigante",
+    "moedinha na mão",
+    "susto",
+    "surpresa",
+    "noite",
+    "lustres",
+    "dividendos todo mês",
+    "renda mensal",
+    "ações que pagam todo mês"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jaw dropped with extreme shock, holding up one single tiny gold coin in his glove, standing in front of a huge luxurious marble hall with four giant golden fountains pouring gold coins, a big golden wall calendar with twelve month pages and a gold coin falling from each page, night with warm golden chandeliers, ordinary Brazilian people amazed in the background, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, dramatic low angle, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-10",
+   "usos": [
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_noite"
+    }
+   ]
+  },
+  {
+   "id": "89ebfeeb14",
+   "arquivo": "img/89ebfeeb14.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "agência bancária",
+    "noite",
+    "chuva fria",
+    "torneira dourada pingando uma moeda",
+    "pote de vidro vazio",
+    "decepção",
+    "luz azul",
+    "banco",
+    "Itaú",
+    "armadilha",
+    "pouco dividendo",
+    "JCP mensal"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, disappointed and frustrated, holding an empty glass jar under a giant golden faucet that drips only one tiny gold coin, in front of a premium Brazilian bank branch facade at night with marble columns and glass doors, cold rain, wet street reflections, bluish cold light, ordinary Brazilian people with umbrellas walking by, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-10",
+   "usos": [
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_noite"
+    }
+   ]
+  },
+  {
+   "id": "7cc1e56ba1",
+   "arquivo": "img/7cc1e56ba1.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "fábrica de biscoitos",
+    "esteira de biscoitos",
+    "indústria de alimentos",
+    "operários de touca",
+    "pilha de moedas",
+    "alegria",
+    "pôr do sol dourado",
+    "M. Dias Branco",
+    "alimentos",
+    "ganho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling and pointing up proudly, standing in a huge bright premium biscuit and cookie factory, long stainless steel conveyor belts full of golden round cookies and crackers, giant mixers and ovens, workers in white uniforms and hairnets, a small pile of gold coins next to a stack of cookie packages without labels, warm golden sunset light through tall windows, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-10",
+   "usos": [
+    {
+     "data": "2026-12-10",
+     "video": "2026-12-10_noite"
     }
    ]
   }
