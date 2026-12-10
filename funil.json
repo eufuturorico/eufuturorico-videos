@@ -5,12 +5,12 @@
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign.",
  "total": {
   "outra": 20,
-  "preco": 66,
-  "teste": 143,
-  "visita": 642,
+  "preco": 73,
+  "teste": 155,
+  "visita": 655,
   "checkout": 31,
   "venda": 2,
-  "rolou": 10
+  "rolou": 23
  },
  "porDiaOrigem": {
   "2026-11-19": {
@@ -450,6 +450,49 @@
    },
    "ig.social": {
     "visita": 1
+   }
+  },
+  "2026-12-09": {
+   "ig.social": {
+    "preco": 1,
+    "rolou": 1,
+    "visita": 1
+   },
+   "youtube.comentario.2026-12-09_manha": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.comentario.2026-12-09_noite": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.comentario.2026-12-09_ranking": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-09_manha": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-09_noite": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-09_ranking": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
    }
   }
  }
