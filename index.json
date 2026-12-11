@@ -658,6 +658,10 @@
     {
      "data": "2026-12-08",
      "video": "2026-12-08_manha"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -1422,6 +1426,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_manha"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -1559,6 +1567,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_noite"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -1696,6 +1708,10 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_manha"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -1860,6 +1876,10 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_noite"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -1936,6 +1956,10 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_noite"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -1989,6 +2013,10 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_noite"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -3852,6 +3880,34 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_manha"
+    }
+   ]
+  },
+  {
+   "id": "c2175d38a4",
+   "arquivo": "img/c2175d38a4.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "refinaria de petróleo",
+    "pôr do sol dourado",
+    "maleta de couro com moedas e notas",
+    "seta dourada subindo",
+    "euforia",
+    "pulando de alegria",
+    "trabalhadores comemorando",
+    "navio petroleiro",
+    "Petrobras",
+    "ações que mais subiram",
+    "ganho",
+    "gancho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jumping with joy and arms wide open, mouth open in a huge excited smile, holding an open leather briefcase overflowing with gold coins and Brazilian real banknotes, a huge glowing golden arrow rising from the ground into the sky behind him, standing on a polished marble pier in front of a gigantic detailed oil refinery with towers, pipes and flare flames at golden sunset, a big tanker ship in the bay, Brazilian workers in orange uniforms cheering, gold coins raining, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, low camera angle, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-11",
+   "usos": [
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   }
