@@ -1,6 +1,9 @@
 import { registrar } from '../lib/funil.mjs';
 
 const PUBLICOS = ['visita', 'rolou', 'teste', 'outra', 'preco', 'checkout'];
+// Robôs e prévias de link (YouTube, Google, redes, ferramentas) abrem a página e rodam o JS: não entram no funil.
+const ROBO = /bot|crawl|spider|slurp|preview|headless|lighthouse|phantom|puppeteer|playwright|facebookexternalhit|meta-externalagent|whatsapp|telegram|discord|skype|slack|google-|googleother|apis-google|mediapartners|feedfetcher|python|curl|wget|httpclient|okhttp|axios|node-fetch|go-http/i;
+export const ehRobo = (ua) => !ua || ua.length < 20 || ROBO.test(ua);
 
 export default async (req) => {
   if (req.method !== 'POST') return new Response(null, { status: 405 });
@@ -8,6 +11,7 @@ export default async (req) => {
   if (raw.length > 400) return new Response(null, { status: 413 });
   let b; try { b = JSON.parse(raw); } catch { return new Response(null, { status: 400 }); }
   if (!PUBLICOS.includes(b.e) || !b.v) return new Response(null, { status: 400 });
+  if (ehRobo(req.headers.get('user-agent') || '')) return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
   try { await registrar(b.e, b.s, b.v); } catch (e) { console.warn('evento falhou', e.message); }
   return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
 };
