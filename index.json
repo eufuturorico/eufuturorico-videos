@@ -1516,6 +1516,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_noite"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -2312,6 +2316,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_noite"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -2443,6 +2451,10 @@
     {
      "data": "2026-12-06",
      "video": "2026-12-06_manha"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -3454,6 +3466,10 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_noite"
+    },
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
     }
    ]
   },
@@ -3903,6 +3919,110 @@
     "gancho"
    ],
    "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jumping with joy and arms wide open, mouth open in a huge excited smile, holding an open leather briefcase overflowing with gold coins and Brazilian real banknotes, a huge glowing golden arrow rising from the ground into the sky behind him, standing on a polished marble pier in front of a gigantic detailed oil refinery with towers, pipes and flare flames at golden sunset, a big tanker ship in the bay, Brazilian workers in orange uniforms cheering, gold coins raining, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, low camera angle, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-11",
+   "usos": [
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
+    }
+   ]
+  },
+  {
+   "id": "62bcbbf413",
+   "arquivo": "img/62bcbbf413.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "hangar de avião à noite",
+    "chuva fria",
+    "luz azul",
+    "jato de passageiros",
+    "etiqueta de preço dourada gigante",
+    "armadilha de urso dourada",
+    "susto",
+    "Embraer",
+    "aviação",
+    "ação cara",
+    "armadilha"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shocked with hands on his head, standing in front of a giant steel bear trap made of gold on the floor, inside a huge modern aircraft hangar at night with cold rain falling outside the open gates and cold blue light, a sleek white passenger jet airplane towering behind him with a giant oversized golden price tag hanging from its nose, mechanics in overalls in the background, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-11",
+   "usos": [
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
+    }
+   ]
+  },
+  {
+   "id": "ea70e87d1b",
+   "arquivo": "img/ea70e87d1b.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "academia de ginástica de luxo",
+    "esteiras",
+    "pessoas treinando",
+    "cofrinho rachado vazio",
+    "fim de tarde",
+    "Smart Fit",
+    "sem dividendo",
+    "dar de ombros"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shrugging with an empty cracked piggy bank in his gloved hand, inside a modern luxury gym with rows of treadmills and weight machines, ordinary Brazilian people exercising in the background, warm evening light through big windows, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-11",
+   "usos": [
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
+    }
+   ]
+  },
+  {
+   "id": "70874b0942",
+   "arquivo": "img/70874b0942.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "praça de pedágio em rodovia",
+    "carros e caminhões",
+    "pôr do sol dourado",
+    "moedas de ouro saindo da cabine",
+    "balança dourada",
+    "Motiva",
+    "CCR",
+    "concessão",
+    "ação barata",
+    "ganho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling and pointing to a stream of gold coins flowing from a toll booth, standing beside a modern Brazilian highway toll plaza with cars and trucks passing through the booths, golden sunset, green hills, a giant golden scale tilting to his side, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-11",
+   "usos": [
+    {
+     "data": "2026-12-11",
+     "video": "2026-12-11_noite"
+    }
+   ]
+  },
+  {
+   "id": "7bcfcfb567",
+   "arquivo": "img/7bcfcfb567.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "agência bancária premium",
+    "piso de mármore",
+    "luzes laranja e douradas",
+    "troféu número um",
+    "maleta com moedas e notas de real",
+    "confete dourado",
+    "Itaú",
+    "banco",
+    "vitória",
+    "dividendos",
+    "ganho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, triumphant holding a golden number one trophy, inside a grand premium bank branch hall with marble floor, warm orange and gold lights, wooden counters, ordinary Brazilian clients waiting, a leather briefcase overflowing with gold coins and Brazilian real banknotes at his feet, golden confetti, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
    "criada": "2026-12-11",
    "usos": [
     {
