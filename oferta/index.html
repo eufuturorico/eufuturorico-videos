@@ -572,7 +572,7 @@ footer{border-top:1px solid var(--linha)}
 /* calma: sem brilhos nem animações em loop */
 .price{background:none}
 .offer{background:var(--surface)!important;border:1px solid var(--linha2)!important}
-.stage::before,.btn::after{display:none!important}
+.stage::before,.btn::after,.offer::before{display:none!important}
 .stage .phone,.btn .ico,.pane .vis,.grad,.hero::before{animation:none!important}
 .btn{overflow:visible}
 .pl-v .btn,.btn{background:var(--ouro)}
@@ -580,6 +580,33 @@ footer{border-top:1px solid var(--linha)}
 .pl-n{letter-spacing:.14em}
 .offer .passo,.offer p,.offer ul{max-width:none}
 .pay span{padding:4px 12px;border-radius:999px}
+/* premium: tipografia leve e botões discretos */
+h1,h2,h3,.hl-v b,.hl-k b,.pl-p,.logo,.seal b,.dcard h3,.dverd b,.dverd2 b{font-family:Inter,system-ui,sans-serif!important;font-weight:600!important}
+h1{font-size:clamp(34px,6.4vw,58px);letter-spacing:-.035em;line-height:1.05}
+h2{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.03em;line-height:1.12}
+h3{font-size:17px;letter-spacing:-.01em}
+.lead{font-size:clamp(15px,1.7vw,17px);line-height:1.65}
+.kicker{font-size:11px;font-weight:500}
+.btn{min-height:46px;padding:0 22px;border-radius:999px;font-size:14.5px;font-weight:600;letter-spacing:0;gap:8px}
+.btn svg,.btn .ico{width:15px;height:15px}
+.top .btn{min-height:34px;padding:0 15px;font-size:13px}
+.top nav{font-size:13.5px;gap:28px}
+.logo{font-size:15px}
+.tlink{font-size:14px}
+.hl-v b{font-size:17px}
+.hl-k b{font-size:15px}
+.pl-p{font-size:44px!important;letter-spacing:-.03em}
+.pl-p sup{font-size:15px!important}
+.pl-n{font-size:11.5px;font-weight:500}
+.dsearch .btn{min-height:40px}
+.dtabs button,.tabs button{font-weight:500;font-size:14px}
+.faq summary{font-weight:500;font-size:16px}
+.offer li,.pts li{font-size:15px}
+.offer li b,.pts li b{font-weight:500}
+.sticky .btn{min-height:40px}
+.sticky .p b{font-weight:600}
+.micro{font-size:13px}
+@media(max-width:700px){h1{font-size:clamp(34px,10vw,44px)}.btn{min-height:48px}}
 @media(max-width:700px){section{padding:80px 0}.hero{padding:36px 0 8px}.final{padding:96px 0}}
 </style>
 </head>
