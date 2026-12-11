@@ -1993,8 +1993,8 @@ function saudeHTML(code) {
   if (L.length >= 3) { const n = L.length, k = L.filter(z => z[1] > 0).length, c = cagr(L); S.push(['Lucro', `Positivo em ${k} de ${n} anos${c != null ? ` · ${c >= 0 ? '+' : ''}${pct(c, 1)}/ano` : ''}`, k === n && (c == null || c >= 0) ? 'ok' : k >= n - 1 ? 'mid' : 'no', 'Lucro constante mostra um negócio previsível.']); }
   const cr = cagr(R); if (cr != null) S.push(['Receita', `${cr >= 0 ? '+' : ''}${pct(cr, 1)} ao ano em ${R[R.length - 1][0] - R[0][0]} anos`, cr >= 0.05 ? 'ok' : cr >= 0 ? 'mid' : 'no', 'Vender mais a cada ano é o motor do crescimento.']);
   if (isFinite(q.payout) && q.payout != null) S.push(['Payout', `${pct(q.payout, 0)} do lucro vira provento`, q.payout <= 0.8 ? 'ok' : q.payout <= 1 ? 'mid' : 'no', q.payout > 1 ? 'Pagou mais do que lucrou: difícil manter esse nível.' : 'Sobra lucro para a empresa crescer e manter os dividendos.']);
-  if (!q.financeira && q.roic != null) S.push(['ROIC', `R$ ${nf(q.roic * 100, 0)} para cada R$ 100 investidos`, q.roic >= 0.12 ? 'ok' : q.roic >= 0.08 ? 'mid' : 'no', 'Lucro operacional sobre todo o dinheiro investido, próprio e emprestado.']);
-  if (!q.financeira && q.liq_corr != null) S.push(['Liquidez', `R$ ${nf(q.liq_corr, 2)} para cada R$ 1 a pagar no ano`, q.liq_corr >= 1.2 ? 'ok' : q.liq_corr >= 1 ? 'mid' : 'no', 'Dinheiro e recebíveis de curto prazo contra as contas de curto prazo.']);
+  if (!q.financeira && q.roic != null) S.push(['ROIC', `R$ ${nf(q.roic * 100, 0)} por R$ 100 investidos`, q.roic >= 0.12 ? 'ok' : q.roic >= 0.08 ? 'mid' : 'no', 'Lucro operacional sobre todo o dinheiro investido, próprio e emprestado.']);
+  if (!q.financeira && q.liq_corr != null) S.push(['Liquidez', `R$ ${nf(q.liq_corr, 2)} por R$ 1 a pagar`, q.liq_corr >= 1.2 ? 'ok' : q.liq_corr >= 1 ? 'mid' : 'no', 'Dinheiro e recebíveis de curto prazo contra as contas de curto prazo.']);
   if (!S.length) return g === undefined ? '<section class="card saude"><p class="small muted">Carregando a saúde da empresa…</p></section>' : '';
   const ok = S.filter(z => z[2] === 'ok').length;
   return `<section class="card saude">
