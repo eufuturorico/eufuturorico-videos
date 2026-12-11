@@ -1205,3 +1205,49 @@ body::before{will-change:transform;transform:translateZ(0)}
 .pleg .ph em{font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
 @media (max-width:360px){.mtabs button{font-size:12.5px;gap:4px}.sgg{padding:10px 10px 2px}}
 @media (prefers-reduced-motion:reduce){.mtbody{animation:none}}
+/* ---------- ANÁLISE PREMIUM (11/12/2026): menos cor, menos peso, mais respiro ---------- */
+#ares .card{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);box-shadow:none;border-radius:20px;padding:18px}
+#ares>.stack{gap:12px}
+#ares h3{font-family:var(--body,Inter),system-ui,sans-serif;font-weight:600;font-size:15.5px;letter-spacing:-.01em}
+#ares .num,#ares b{font-weight:600}
+.verdict2.ok,.verdict2.mid,.verdict2.no{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.07)}
+.verdict2{position:relative}
+.verdict2::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:0 0 2px 2px;background:var(--vc,var(--muted));opacity:.9}
+.verdict2.ok{--vc:var(--verde)}.verdict2.mid{--vc:var(--ouro)}.verdict2.no{--vc:var(--vermelho)}
+.verdict2 img.reac{height:64px;filter:none}
+.verdict2 .vt{font-family:var(--body,Inter),system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em;color:var(--vc)}
+.verdict2 .ret b{font-family:var(--body,Inter),system-ui,sans-serif;font-weight:600;font-size:22px;letter-spacing:-.02em}
+.verdict2 .gauge{height:4px;margin:18px 0 8px;filter:saturate(.55) brightness(.9)}
+.verdict2 .gauge i{width:14px;height:14px;border-width:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.verdict2 .gauge u{opacity:.5;width:1px}
+.pq{border-top-color:rgba(255,255,255,.06);gap:9px;padding-top:14px}
+.pq li,.pq li.g,.pq li.y,.pq li.r{color:var(--muted);font-size:13px;line-height:1.5}
+.pq li::before{width:6px;height:6px;top:7px}
+#ares .ib{width:14px;height:14px;font-size:9px;opacity:.45;border-color:rgba(255,255,255,.22)}
+#ares .pz{border-color:rgba(255,255,255,.07)}
+#ares .pz-tag{font:600 11px var(--body,Inter),sans-serif;letter-spacing:.08em;background:transparent;box-shadow:inset 0 0 0 1px currentColor;opacity:.9}
+#ares .mt-r>b{font-family:var(--body,Inter),sans-serif;font-weight:600;font-size:15px}
+#ares .mt-r em{font-weight:500}
+#ares .mt-c,#ares .mt-av{background:transparent!important;border:0!important;border-top:1px solid rgba(255,255,255,.06)!important;border-radius:0!important;padding:12px 0 0!important;font-weight:400}
+.critgrid{gap:0;border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02)}
+.critgrid .cg{background:transparent;border:0;border-radius:0;padding:14px 26px 14px 14px}
+.critgrid .cg:nth-child(2n){border-left:1px solid rgba(255,255,255,.07)}
+.critgrid .cg:nth-child(n+3){border-top:1px solid rgba(255,255,255,.07)}
+.cg>span{width:18px;height:18px;font-size:10px;background:transparent!important;box-shadow:inset 0 0 0 1.5px currentColor}
+.cg b{font-size:15px}.cg.ok b{color:var(--txt)}
+.cg p{font-size:12px}
+#asave{min-height:48px;font-size:15px;font-weight:600;border-radius:14px;box-shadow:none}
+#ares .btn.ghost.sm{min-height:44px;font-weight:500;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.metrics4{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.07);border-radius:16px}
+.metrics4>div{padding:12px 6px;gap:4px}
+.metrics4>div+div{border-left-color:rgba(255,255,255,.06)}
+.metrics4 b{font-size:14px;font-weight:600}
+.metrics4 b.g{color:var(--txt)}
+.metrics4 span.tiny{font-size:11.5px}
+.restabs{background:transparent;border:1px solid rgba(255,255,255,.07);box-shadow:none}
+.restabs button{font-weight:500}
+.restabs button.on{background:rgba(255,255,255,.07);color:var(--txt);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ani .cg,.ani .metrics4>div,.ani .cg>span,.ani .pz-tag{animation-duration:.35s;animation-timing-function:ease-out}
+#ares .pz-bar{height:4px;filter:saturate(.55) brightness(.9)}
+#ares .pz-bar i{width:14px;height:14px;border-width:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+#ares .pz-nums b,#ares .pz-col div:last-child{font-weight:600}
