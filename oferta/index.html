@@ -498,6 +498,89 @@ section[id]{scroll-margin-top:60px}
 .passo{margin:14px 0 0;text-align:center;font-size:13.5px;color:var(--muted)}.passo a{color:var(--ouro)}
 @media(max-width:700px){.assina{display:none}.hero{padding-top:28px}.hero h1{margin:10px 0 12px}.hero .lead{margin-bottom:18px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.hl-tag i,.hl-sk{animation:none}}
+
+/* ===== Minimalista (11/12/2026): grafite neutro, um acento, linhas finas, sem brilhos ===== */
+:root{--bg:#0A0B0E;--bg2:#0A0B0E;--surface:#111217;--surface2:#16181E;--linha:rgba(255,255,255,.07);--linha2:rgba(255,255,255,.12);
+  --txt:#F3F3F5;--muted:#9A9CA6;--dim:#6C6F7A;--ouro:#E8B64A;--ouro2:#F0C468;--verde:#34C88A;--vermelho:#F0647A;--card:#111217;--card2:#16181E;--r:18px}
+body{background:var(--bg);font-size:16px;line-height:1.6}
+section{padding:112px 0;border-top:1px solid var(--linha)}
+.hero{border-top:0}
+section::before,.hero::before{display:none!important}
+h1{font-size:clamp(40px,8.6vw,76px);letter-spacing:-.045em;line-height:1}
+h2{font-size:clamp(30px,5.6vw,46px);letter-spacing:-.035em}
+h3{font-size:19px}
+.lead{font-size:clamp(16px,2vw,18px);color:var(--muted)}
+.grad{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ouro)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.18em;color:var(--dim)}
+.kicker i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ouro);font-weight:700}
+.kicker i::after{content:"";display:inline-block;width:22px;height:1px;background:var(--linha2);margin-left:10px;vertical-align:middle}
+.kicker b{color:var(--muted);font-weight:600}
+.sh{gap:14px;margin-bottom:44px}
+.btn{min-height:54px;border-radius:12px;box-shadow:none;font-weight:600;font-size:16px;padding:0 26px}
+.btn.ghost{box-shadow:inset 0 0 0 1px var(--linha2)}
+.top{background:rgba(10,11,14,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+.logo img{box-shadow:none}
+.top .btn{min-height:36px;font-size:13.5px}
+.micro{gap:6px 20px;font-size:13.5px}
+.micro span::before{width:12px;height:12px;background-size:12px}
+.hero{padding:64px 0 24px}
+.hero .wrap{gap:56px}
+.hero h1{margin:18px 0 20px}
+.cta{gap:16px 26px}
+.tlink{font-size:15px;color:var(--muted)}
+.tlink:hover{color:var(--txt)}
+.tlink svg{stroke:var(--muted)}
+.fontes{border-top:1px solid var(--linha);margin-top:34px;font-size:12.5px}
+.stage .phone{transform:none}
+.phone{width:min(290px,72vw);border:1px solid var(--linha2);background:#000;padding:8px;border-radius:46px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.phone img{border-radius:38px}
+.phone::before{display:none}
+.phone::after{top:17px;height:20px}
+.hero .fade{display:none}
+.hlive{background:var(--surface);border:1px solid var(--linha);box-shadow:none;border-radius:16px;margin-bottom:28px}
+.hlive:hover{border-color:var(--linha2)}
+.hl-tag{color:var(--muted);letter-spacing:.14em;font-size:11px}
+.hl-v{background:transparent;border:0;border-bottom:1px solid var(--linha);border-radius:0;padding:4px 0 12px}
+.hl-v.hl-mid,.hl-v.hl-no{background:transparent;border-color:var(--linha)}
+.hl-k{background:transparent;padding:6px 0}
+.hl-go{color:var(--txt);font-weight:600;font-size:13.5px}
+.demo,.offer,.pane,.dres .dcard{background:var(--surface)!important;border:1px solid var(--linha)!important;box-shadow:none!important}
+.demo{border-radius:20px}
+.dtabs,.tabs{background:transparent;border:1px solid var(--linha);border-radius:12px;padding:4px;box-shadow:none}
+.dtabs button,.tabs button{border-radius:9px;box-shadow:none}
+.dtabs button.on,.tabs [aria-selected=true]{background:var(--surface2)!important;color:var(--txt)!important;box-shadow:inset 0 0 0 1px var(--linha2)!important}
+.dsearch{background:var(--bg);border:1px solid var(--linha2);box-shadow:none}
+.dchips button{background:transparent;border:1px solid var(--linha);box-shadow:none}
+.dchips button.on{border-color:var(--ouro);color:var(--ouro)}
+.pane{border-radius:20px}
+.pts li .ico,.offer li .ico{color:var(--ouro)}
+.offer{border-radius:22px;max-width:720px;margin:0 auto}
+.pl{background:var(--bg)!important;border:1px solid var(--linha)!important;box-shadow:none!important}
+.pl-v{border-color:rgba(232,182,74,.45)!important}
+.pl-badge{background:var(--ouro);color:#1a1300;box-shadow:none}
+.pay span{background:transparent;border:1px solid var(--linha)}
+.guar{background:transparent;border:0;border-top:1px solid var(--linha);border-radius:0;max-width:720px;margin:36px auto 0;padding:28px 0 0;box-shadow:none}
+.seal{background:transparent!important;border:1px solid var(--linha2)!important;box-shadow:none!important}
+.faq details{background:transparent;border:0;border-bottom:1px solid var(--linha);border-radius:0}
+.faq summary{padding-left:0;padding-right:0}
+.final{text-align:center;padding:128px 0}
+.final .wrap{display:grid;justify-items:center;gap:18px}
+.final .micro{justify-content:center}
+.sticky{background:rgba(10,11,14,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--linha);box-shadow:none}
+.pmod-box{background:var(--surface);border:1px solid var(--linha2);box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+footer{border-top:1px solid var(--linha)}
+/* calma: sem brilhos nem animações em loop */
+.price{background:none}
+.offer{background:var(--surface)!important;border:1px solid var(--linha2)!important}
+.stage::before,.btn::after{display:none!important}
+.stage .phone,.btn .ico,.pane .vis,.grad,.hero::before{animation:none!important}
+.btn{overflow:visible}
+.pl-v .btn,.btn{background:var(--ouro)}
+.btn.ghost{background:transparent}
+.pl-n{letter-spacing:.14em}
+.offer .passo,.offer p,.offer ul{max-width:none}
+.pay span{padding:4px 12px;border-radius:999px}
+@media(max-width:700px){section{padding:80px 0}.hero{padding:36px 0 8px}.final{padding:96px 0}}
 </style>
 </head>
 <body>
@@ -523,7 +606,7 @@ section[id]{scroll-margin-top:60px}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#topo"><img src="/img/icon.webp?v=prem1" alt="" width="30" height="30">Eu Futuro Rico</a>
-    <nav><a href="#teste" class="navt">▶ Teste o app</a><a href="#funcoes">Funções</a><a href="#preco">Preço</a><a href="#faq">Dúvidas</a></nav>
+    <nav><a href="#teste">Teste</a><a href="#funcoes">Funções</a><a href="#preco">Preço</a><a href="#faq">Dúvidas</a></nav>
     <a class="btn" href="#preco" data-buy>Quero o app</a>
   </div>
 </header>
@@ -533,25 +616,23 @@ section[id]{scroll-margin-top:60px}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="kicker"><b>App Carteira Inteligente</b></span>
-      <h1>Antes de comprar uma ação, <span class="grad">confira se ela passa</span> no filtro.</h1>
-      <p class="lead">Digite o código e veja em instantes, com os números oficiais de hoje, se a empresa lucra bem, se está cara ou barata e quanto paga de dividendos. Ações, FIIs, EUA e renda fixa.</p>
+      <span class="kicker"><b>Carteira Inteligente</b></span>
+      <h1>Confira o número <span class="grad">antes de comprar.</span></h1>
+      <p class="lead">Digite o código e veja em instantes se a ação lucra bem, se está cara ou barata e quanto paga. Com dados oficiais de hoje.</p>
       <a class="hlive" href="#teste" id="hlive" aria-label="Ver a análise completa da Petrobras">
         <span class="hl-tag"><i aria-hidden="true"></i>Exemplo ao vivo · Petrobras hoje</span>
         <span class="hl-row" id="hlrow"><span class="hl-sk"></span></span>
         <span class="hl-go">Ver a análise completa e testar ›</span>
       </a>
       <div class="cta">
-        <a class="btn" href="#preco" data-buy><span class="bt2"><b>Quero o app</b><small>a partir de R$ 9,90/mês</small></span> <svg class="ico"><use href="#i-seta"/></svg></a>
-        <a class="tbtn" href="#teste"><span class="tplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ttx"><b>Testar o app agora</b><small>Veja a análise da Petrobras ao vivo</small></span></a>
+        <a class="btn" href="#preco" data-buy>Quero o app <svg class="ico"><use href="#i-seta"/></svg></a>
+        <a class="tlink" href="#teste">Testar com a Petrobras <svg class="ico"><use href="#i-baixo"/></svg></a>
       </div>
-      <div class="micro"><span>Mensal ou vitalício</span><span>Cancele quando quiser</span><span>Garantia de 7 dias</span></div>
-      <div class="assina"><img src="/img/icon.webp?v=prem1" alt="" width="44" height="44"><p><b>“Rico não chuta. Rico confere o número.”</b>O Chefe, do Eu Futuro Rico</p></div>
-      <div class="fontes">Dados oficiais <b>Banco Central</b><i></i><b>CVM</b><i></i><b>B3</b><i></i><b>SEC</b><i></i><b>ANBIMA</b></div>
+      <div class="micro"><span>A partir de R$ 9,90/mês</span><span>Garantia de 7 dias</span></div>
+      <div class="fontes">Dados de <b>Banco Central</b><i></i><b>CVM</b><i></i><b>B3</b><i></i><b>SEC</b><i></i><b>ANBIMA</b></div>
     </div>
     <div class="stage" aria-hidden="true">
       <div class="phone"><img src="/oferta/img/home.webp?v=3c98d999" alt="" width="585" height="996" fetchpriority="high"></div>
-      <div class="badge-f"><span class="ok"><svg class="ico"><use href="#i-check"/></svg></span><div>Análise em instantes<b>4 de 4 critérios</b></div></div>
     </div>
   </div>
   <div class="fade"></div>
@@ -560,9 +641,9 @@ section[id]{scroll-margin-top:60px}
 <section id="teste" class="demo-s">
   <div class="wrap">
     <div class="sh c rv">
-      <span class="kicker"><b>Teste antes de comprar</b></span>
-      <h2>Teste o app agora: ações, EUA, FIIs e renda fixa.</h2>
-      <p class="lead">Escolha o tipo de investimento e veja a análise com números reais de hoje (CVM, B3, SEC, ANBIMA e Banco Central). No teste você analisa um ativo de cada tipo; no app são <b id="dn">quase 300</b> ações, mais de 250 FIIs e 90 empresas americanas.</p>
+      <span class="kicker"><i>01</i><b>Teste</b></span>
+      <h2>Teste antes de comprar.</h2>
+      <p class="lead">Um ativo de cada tipo, com os números de hoje. No app são <b id="dn">quase 300</b> ações, mais de 250 FIIs e 90 empresas americanas.</p>
     </div>
     <div class="demo rv">
       <div class="dtabs" id="dtipo" role="tablist" aria-label="Tipo de investimento"><button type="button" data-m="acoes" class="on">Ações</button><button type="button" data-m="eua">EUA</button><button type="button" data-m="fiis">FIIs</button><button type="button" data-m="rf">Renda fixa</button></div>
@@ -579,23 +660,11 @@ section[id]{scroll-margin-top:60px}
   </div>
 </section>
 
-<div class="bordao" aria-label="Rico não chuta. Rico confere o número."><div class="trk" aria-hidden="true"><span>Rico não chuta. <em>Rico confere o número.</em></span><span>Antes de comprar, <em>passa no filtro.</em></span><span>Verde passa. <em>Vermelho fica de fora.</em></span><span>Número não mente. <em>Palpite custa caro.</em></span><span>Dinheiro parado <em>perde para a inflação.</em></span><span>Cada real <em>com uma missão.</em></span><span>Não é sorte. <em>É filtro.</em></span><span>O chefe do seu dinheiro <em>é você.</em></span><span>Rico não chuta. <em>Rico confere o número.</em></span><span>Antes de comprar, <em>passa no filtro.</em></span><span>Verde passa. <em>Vermelho fica de fora.</em></span><span>Número não mente. <em>Palpite custa caro.</em></span><span>Dinheiro parado <em>perde para a inflação.</em></span><span>Cada real <em>com uma missão.</em></span><span>Não é sorte. <em>É filtro.</em></span><span>O chefe do seu dinheiro <em>é você.</em></span></div></div>
 
-<section class="pain">
-  <div class="wrap">
-    <div class="sh rv"><span class="kicker"><b>Seja sincero</b></span><h2>Já aconteceu com você?</h2></div>
-    <div class="list rv">
-      <div class="it"><svg class="ico"><use href="#i-x"/></svg><p><b>O salário cai e some.</b> E você não sabe quanto dava para investir.</p></div>
-      <div class="it"><svg class="ico"><use href="#i-x"/></svg><p><b>Comprou pela dica de alguém</b> sem saber se estava cara ou barata.</p></div>
-      <div class="it"><svg class="ico"><use href="#i-x"/></svg><p><b>P/L, ROE, Dividend Yield…</b> você ouve, mas não sabe se o número é bom.</p></div>
-    </div>
-    <p class="turn rv"><span>Não é falta de disciplina.</span> Faltava uma ferramenta que faz as contas por você. <span class="ouro">Não é sorte. É filtro.</span></p>
-  </div>
-</section>
 
 <section id="funcoes">
   <div class="wrap">
-    <div class="sh rv"><span class="kicker"><b>Tudo em um app</b></span><h2>Um app no lugar de cinco.</h2><p class="lead">Análise, orçamento, carteira, ranking e meta de renda. Toque e veja cada tela.</p></div>
+    <div class="sh rv"><span class="kicker"><i>02</i><b>Funções</b></span><h2>Um app no lugar de cinco.</h2><p class="lead">Análise, orçamento, carteira, ranking e meta de renda, no mesmo lugar.</p></div>
     <div class="tabs rv" role="tablist" aria-label="Funções do app">
       <button role="tab" aria-selected="true" aria-controls="p1" id="t1"><svg class="ico"><use href="#i-busca"/></svg>Analisar</button>
       <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1"><svg class="ico"><use href="#i-recibo"/></svg>Despesas</button>
@@ -682,48 +751,16 @@ section[id]{scroll-margin-top:60px}
       </div>
       <div class="vis"><div class="phone"><img src="/oferta/img/meta.webp?v=b70057b0" alt="Tela da meta de liberdade financeira" loading="lazy" width="585" height="996"></div></div>
     </div>
-    <div class="mcta rv"><p>Tudo isso por <b>R$ 47, uma vez só</b>, ou a partir de <b>R$ 9,90 por mês</b>.</p><a class="btn" href="#preco" data-buy>Quero o app <svg class="ico"><use href="#i-seta"/></svg></a><small>Vitalício ou mensal · Garantia de 7 dias</small></div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="sh rv"><span class="kicker"><b>Comparação honesta</b></span><h2>Por que não só uma planilha?</h2></div>
-    <div class="cmpw rv">
-      <table class="cmp">
-        <thead><tr><th></th><th><span class="lg">Planilha</span><span class="sh2">Planilha</span></th><th><span class="lg">App de banco</span><span class="sh2">Banco</span></th><th class="me"><span class="lg">Carteira Inteligente</span><span class="sh2">Carteira</span></th></tr></thead>
-        <tbody>
-          <tr><td>Lança um gasto em 5 segundos</td><td class="n">✕</td><td class="y">✓</td><td class="me y">✓</td></tr>
-          <tr><td>Analisa se uma ação está barata</td><td class="m">manual</td><td class="n">✕</td><td class="me y">✓</td></tr>
-          <tr><td>Selic e balanços atualizados sozinhos</td><td class="n">✕</td><td class="m">parcial</td><td class="me y">✓</td></tr>
-          <tr><td>Carteira de todas as corretoras</td><td class="m">manual</td><td class="n">✕</td><td class="me y">✓</td></tr>
-          <tr><td>Ensina cada indicador na hora</td><td class="n">✕</td><td class="n">✕</td><td class="me y">✓</td></tr>
-          <tr><td>Não empurra produto de banco</td><td class="y">✓</td><td class="n">✕</td><td class="me y">✓</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="mcta rv"><p>A planilha dá trabalho. O banco empurra produto. <b>O filtro confere o número.</b></p><a class="btn" href="#preco" data-buy>Quero a Carteira Inteligente <svg class="ico"><use href="#i-seta"/></svg></a><small>Vitalício ou mensal · Garantia de 7 dias</small></div>
-  </div>
-</section>
 
-<section class="prova">
-  <div class="wrap">
-    <div class="sh c rv"><span class="kicker"><b>Quem já confere o número</b></span><h2>O filtro roda todo dia no @eu.futuro.rico</h2></div>
-    <div class="pnums rv">
-      <div><b>+1.500</b><span>seguidores no Instagram</span></div>
-      <div><b>+2.400</b><span>vídeos salvos no último mês</span></div>
-      <div><b>2x</b><span>por dia, vídeo novo com o filtro</span></div>
-    </div>
-    <p class="pnota rv">Os vídeos mostram o mesmo filtro do app aplicado a Petrobras, Itaú, Vale e FIIs, com os números do dia. <a href="https://instagram.com/eu.futuro.rico" target="_blank" rel="noopener">Veja no Instagram</a>.</p>
-  </div>
-</section>
 
 <section id="preco" class="price">
   <div class="wrap">
-    <div class="sh c rv"><span class="kicker"><b>Mensal ou vitalício</b></span><h2>Quanto custa continuar <span class="verm">no escuro</span>?</h2><p class="lead">Uma ação comprada cara pode custar centenas de reais. O app custa menos que um lanche por mês, ou R$ 47 uma vez só.</p></div>
+    <div class="sh c rv"><span class="kicker"><i>03</i><b>Preço</b></span><h2>Um preço simples.</h2><p class="lead">Mensal ou vitalício. Os dois com garantia de 7 dias.</p></div>
     <div class="offer rv">
-      <span class="tag">Escolha seu plano</span>
-      <div class="planos">
+            <div class="planos">
         <div class="pl pl-m"><span class="pl-n">Mensal</span><p class="pl-p"><sup>R$</sup>9,90<small>/mês</small></p><p class="pl-d">Uns 33 centavos por dia · cancele quando quiser</p><a class="btn ghost full" href="#" data-plano="mensal" rel="noopener">Assinar mensal</a></div>
         <div class="pl pl-v"><span class="pl-badge">Mais vantajoso</span><span class="pl-n">Vitalício</span><p class="pl-p"><sup>R$</sup>47<small>uma vez</small></p><p class="pl-d">Menos que 5 meses do mensal, e é seu para sempre</p><a class="btn full" href="#" data-plano="vitalicio" rel="noopener">Quero o vitalício</a></div>
       </div>
@@ -733,10 +770,8 @@ section[id]{scroll-margin-top:60px}
       <ul>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Análise de ações, FIIs, EUA e renda fixa</b> com dados oficiais de hoje</span></li>
         <li><svg class="ico"><use href="#i-check"/></svg><span><b>Ranking diário do filtro</b>, comparador e ações que cabem no bolso</span></li>
-        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Orçamento do mês</b> com categorias e gastos fixos</span></li>
-        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Carteira, dividendos</b> e as contas que eles já pagam</span></li>
-        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Meta de viver de renda</b>, missões e lição do dia</span></li>
-        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Todas as atualizações</b> enquanto o plano estiver ativo (no vitalício, para sempre)</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Orçamento, carteira e meta</b> de viver de renda</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span><b>Atualizações</b> enquanto o plano estiver ativo (no vitalício, para sempre)</span></li>
       </ul>
     </div>
     <div class="guar rv">
@@ -748,7 +783,7 @@ section[id]{scroll-margin-top:60px}
 
 <section id="faq">
   <div class="wrap">
-    <div class="sh rv"><span class="kicker"><b>Dúvidas</b></span><h2>Perguntas frequentes</h2></div>
+    <div class="sh rv"><span class="kicker"><i>04</i><b>Dúvidas</b></span><h2>Perguntas frequentes</h2></div>
     <div class="faq">
       <details class="rv"><summary>É assinatura? Vou pagar todo mês?</summary><p>Você escolhe: R$ 47 uma vez, com acesso vitalício e todas as atualizações, ou R$ 9,90 por mês, cancelando quando quiser. Os dois têm 7 dias de garantia.</p></details>
       <details class="rv"><summary>Como funciona o cancelamento do mensal?</summary><p>Você cancela quando quiser pela Kiwify, sem multa. O acesso continua até o fim do mês que já foi pago.</p></details>
@@ -762,12 +797,10 @@ section[id]{scroll-margin-top:60px}
 
 <section class="final">
   <div class="wrap">
-    <figure class="cena rv"><img src="/oferta/img/final.webp?v=8f4016e3?v=prem1" alt="O personagem do Eu Futuro Rico acenando num cofre cheio de dinheiro e moedas de ouro" loading="lazy" width="880" height="880"></figure>
-    <p class="assin rv">Rico não chuta. Rico confere.</p>
-    <h2 class="rv">Seu eu do futuro agradece a decisão de hoje.</h2>
-    <p class="lead rv">Comece agora a saber para onde vai seu dinheiro e onde ele rende mais.</p>
-    <a class="btn rv" href="#preco" data-buy>Quero minha Carteira Inteligente</a>
-    <div class="micro"><span>Mensal ou vitalício</span><span>Cancele quando quiser</span><span>Garantia de 7 dias</span></div>
+    <h2 class="rv">Rico não chuta. <span class="grad">Rico confere.</span></h2>
+    <p class="lead rv">Comece hoje a saber onde seu dinheiro rende mais.</p>
+    <a class="btn rv" href="#preco" data-buy>Quero o app</a>
+    <div class="micro"><span>Mensal ou vitalício</span><span>Garantia de 7 dias</span></div>
   </div>
 </section>
 
@@ -781,7 +814,7 @@ section[id]{scroll-margin-top:60px}
   </div>
 </footer>
 
-<div class="pmod" id="pmod" hidden role="dialog" aria-modal="true" aria-labelledby="pmodt"><div class="pmod-bg" data-fecha></div><div class="pmod-box"><button class="pmod-x" data-fecha aria-label="Fechar">×</button><span class="kicker"><b>Carteira Inteligente</b></span><h3 id="pmodt">Escolha seu plano</h3><p class="pmod-g">🛡️ Garantia de 7 dias nos dois planos · Pix ou cartão · Compra segura Kiwify</p><div class="planos">
+<div class="pmod" id="pmod" hidden role="dialog" aria-modal="true" aria-labelledby="pmodt"><div class="pmod-bg" data-fecha></div><div class="pmod-box"><button class="pmod-x" data-fecha aria-label="Fechar">×</button><span class="kicker"><b>Carteira Inteligente</b></span><h3 id="pmodt">Escolha seu plano</h3><p class="pmod-g">Garantia de 7 dias nos dois planos · Pix ou cartão · Kiwify</p><div class="planos">
         <div class="pl pl-m"><span class="pl-n">Mensal</span><p class="pl-p"><sup>R$</sup>9,90<small>/mês</small></p><p class="pl-d">Uns 33 centavos por dia · cancele quando quiser</p><a class="btn ghost full" href="#" data-plano="mensal" rel="noopener">Assinar mensal</a></div>
         <div class="pl pl-v"><span class="pl-badge">Mais vantajoso</span><span class="pl-n">Vitalício</span><p class="pl-p"><sup>R$</sup>47<small>uma vez</small></p><p class="pl-d">Menos que 5 meses do mensal, e é seu para sempre</p><a class="btn full" href="#" data-plano="vitalicio" rel="noopener">Quero o vitalício</a></div>
       </div><p class="passo">Na próxima tela: nome, e-mail e Pix ou cartão. O acesso chega no seu e-mail em instantes.</p><p class="passo"><a href="https://ig.me/m/eu.futuro.rico" target="_blank" rel="noopener">Dúvida antes de comprar? Fale comigo no direct</a></p></div></div>
