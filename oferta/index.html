@@ -580,6 +580,24 @@ footer{border-top:1px solid var(--linha)}
 .pl-n{letter-spacing:.14em}
 .offer .passo,.offer p,.offer ul{max-width:none}
 .pay span{padding:4px 12px;border-radius:999px}
+/* passos e para quem é */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--linha)}
+.steps li{padding:28px 28px 8px 0;display:grid;gap:10px;align-content:start}
+.steps li+li{padding-left:28px;border-left:1px solid var(--linha)}
+.steps span{font:600 12px Inter,sans-serif;color:var(--ouro);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.steps span::before{content:"0"}
+.steps p{color:var(--muted);font-size:15px}
+.pq2{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--linha)}
+.pq2>div{padding:28px 28px 8px 0}
+.pq2>div+div{padding-left:28px;border-left:1px solid var(--linha)}
+.pq2 h3{margin-bottom:16px}
+.pq2 ul{list-style:none;display:grid;gap:12px}
+.pq2 li{position:relative;padding-left:26px;color:var(--muted);font-size:15px}
+.pq2 li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;background:no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8B64A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E")}
+.pq2 .nao li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236C6F7A' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")}
+.mcta2{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:44px}
+.mcta2 span{color:var(--dim);font-size:13px}
+@media(max-width:760px){.steps,.pq2{grid-template-columns:1fr}.steps li,.steps li+li,.pq2>div,.pq2>div+div{padding:22px 0;border-left:0;border-top:1px solid var(--linha)}.steps li:first-child,.pq2>div:first-child{border-top:0}}
 /* premium: tipografia leve e botões discretos */
 h1,h2,h3,.hl-v b,.hl-k b,.pl-p,.logo,.seal b,.dcard h3,.dverd b,.dverd2 b{font-family:Inter,system-ui,sans-serif!important;font-weight:600!important}
 h1{font-size:clamp(34px,6.4vw,58px);letter-spacing:-.035em;line-height:1.05}
@@ -633,7 +651,7 @@ h3{font-size:17px;letter-spacing:-.01em}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#topo"><img src="/img/icon.webp?v=prem1" alt="" width="30" height="30">Eu Futuro Rico</a>
-    <nav><a href="#teste">Teste</a><a href="#funcoes">Funções</a><a href="#preco">Preço</a><a href="#faq">Dúvidas</a></nav>
+    <nav><a href="#como">Como funciona</a><a href="#teste">Teste</a><a href="#funcoes">Funções</a><a href="#preco">Preço</a></nav>
     <a class="btn" href="#preco" data-buy>Quero o app</a>
   </div>
 </header>
@@ -665,10 +683,21 @@ h3{font-size:17px;letter-spacing:-.01em}
   <div class="fade"></div>
 </section>
 
+<section class="passos" id="como">
+  <div class="wrap">
+    <div class="sh rv"><span class="kicker"><i>01</i><b>Como funciona</b></span><h2>Três passos, poucos segundos.</h2></div>
+    <ol class="steps rv">
+      <li><span>1</span><h3>Digite o código</h3><p>PETR4, MXRF11, AAPL ou um título do Tesouro. O app reconhece o tipo sozinho.</p></li>
+      <li><span>2</span><h3>O app confere 4 critérios</h3><p>Lucro, dívida, preço e retorno acima da Selic, com os números oficiais de hoje.</p></li>
+      <li><span>3</span><h3>Veja o resultado</h3><p>Verde passa, vermelho fica de fora. E o porquê de cada critério em uma linha.</p></li>
+    </ol>
+  </div>
+</section>
+
 <section id="teste" class="demo-s">
   <div class="wrap">
     <div class="sh c rv">
-      <span class="kicker"><i>01</i><b>Teste</b></span>
+      <span class="kicker"><i>02</i><b>Teste</b></span>
       <h2>Teste antes de comprar.</h2>
       <p class="lead">Um ativo de cada tipo, com os números de hoje. No app são <b id="dn">quase 300</b> ações, mais de 250 FIIs e 90 empresas americanas.</p>
     </div>
@@ -691,7 +720,7 @@ h3{font-size:17px;letter-spacing:-.01em}
 
 <section id="funcoes">
   <div class="wrap">
-    <div class="sh rv"><span class="kicker"><i>02</i><b>Funções</b></span><h2>Um app no lugar de cinco.</h2><p class="lead">Análise, orçamento, carteira, ranking e meta de renda, no mesmo lugar.</p></div>
+    <div class="sh rv"><span class="kicker"><i>03</i><b>Funções</b></span><h2>Um app no lugar de cinco.</h2><p class="lead">Análise, orçamento, carteira, ranking e meta de renda, no mesmo lugar.</p></div>
     <div class="tabs rv" role="tablist" aria-label="Funções do app">
       <button role="tab" aria-selected="true" aria-controls="p1" id="t1"><svg class="ico"><use href="#i-busca"/></svg>Analisar</button>
       <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1"><svg class="ico"><use href="#i-recibo"/></svg>Despesas</button>
@@ -783,9 +812,29 @@ h3{font-size:17px;letter-spacing:-.01em}
 
 
 
+<section class="pq-s">
+  <div class="wrap">
+    <div class="sh rv"><span class="kicker"><i>04</i><b>Para quem é</b></span><h2>Feito para quem quer decidir com número, não com palpite.</h2></div>
+    <div class="pq2 rv">
+      <div class="sim"><h3>É para você se</h3><ul>
+        <li>Está começando a investir e quer entender o que compra</li>
+        <li>Já investe, mas compra pela dica de alguém</li>
+        <li>Quer ver ações, FIIs, EUA e renda fixa no mesmo lugar</li>
+        <li>Quer saber quanto sobra do salário e quando vive de renda</li>
+      </ul></div>
+      <div class="nao"><h3>Não é para você se</h3><ul>
+        <li>Procura alguém que diga o que comprar</li>
+        <li>Quer promessa de ganho rápido</li>
+        <li>Faz day trade e precisa de gráfico em tempo real</li>
+      </ul></div>
+    </div>
+    <div class="mcta2 rv"><a class="btn" href="#preco" data-buy>Quero o app</a><span>A partir de R$ 9,90/mês · Garantia de 7 dias</span></div>
+  </div>
+</section>
+
 <section id="preco" class="price">
   <div class="wrap">
-    <div class="sh c rv"><span class="kicker"><i>03</i><b>Preço</b></span><h2>Um preço simples.</h2><p class="lead">Mensal ou vitalício. Os dois com garantia de 7 dias.</p></div>
+    <div class="sh c rv"><span class="kicker"><i>05</i><b>Preço</b></span><h2>Um preço simples.</h2><p class="lead">Mensal ou vitalício. Os dois com garantia de 7 dias.</p></div>
     <div class="offer rv">
             <div class="planos">
         <div class="pl pl-m"><span class="pl-n">Mensal</span><p class="pl-p"><sup>R$</sup>9,90<small>/mês</small></p><p class="pl-d">Uns 33 centavos por dia · cancele quando quiser</p><a class="btn ghost full" href="#" data-plano="mensal" rel="noopener">Assinar mensal</a></div>
@@ -810,7 +859,7 @@ h3{font-size:17px;letter-spacing:-.01em}
 
 <section id="faq">
   <div class="wrap">
-    <div class="sh rv"><span class="kicker"><i>04</i><b>Dúvidas</b></span><h2>Perguntas frequentes</h2></div>
+    <div class="sh rv"><span class="kicker"><i>06</i><b>Dúvidas</b></span><h2>Perguntas frequentes</h2></div>
     <div class="faq">
       <details class="rv"><summary>É assinatura? Vou pagar todo mês?</summary><p>Você escolhe: R$ 47 uma vez, com acesso vitalício e todas as atualizações, ou R$ 9,90 por mês, cancelando quando quiser. Os dois têm 7 dias de garantia.</p></details>
       <details class="rv"><summary>Como funciona o cancelamento do mensal?</summary><p>Você cancela quando quiser pela Kiwify, sem multa. O acesso continua até o fim do mês que já foi pago.</p></details>
