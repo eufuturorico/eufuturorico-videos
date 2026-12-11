@@ -206,7 +206,9 @@ def stocks(doc, cnpj, refer):
         pl -= nc
     divida = find(bpp, o, ds=r'^empr[ée]stimos e financiamentos$', d=3) or 0.0
     caixa = (find(bpa, o, code='1.01.01') or 0.0) + (find(bpa, o, ds=r'^aplica[çc][õo]es financeiras', prefix='1.01', d=3) or 0.0)
-    return {'pl': pl, 'divida': divida, 'caixa': caixa}
+    ac = find(bpa, o, code='1.01')
+    pc = find(bpp, o, code='2.01')
+    return {'pl': pl, 'divida': divida, 'caixa': caixa, 'ac': ac, 'pc': pc}
 
 
 def add(a, b, c):
@@ -386,6 +388,12 @@ def main():
             'div_ebitda': None if fin or not ebitda or ebitda <= 0 else round((s['divida'] - s['caixa']) / ebitda, 2),
             'lucro_12m': round(f['lucro']), 'pl': round(s['pl']), 'valor_mercado': round(mcap), 'acoes': round(shares),
         }
+        # saúde da empresa (só não financeiras): liquidez corrente e ROIC (EBIT 12m x 66% / capital investido)
+        cap_inv = s['pl'] + s['divida'] - s['caixa']
+        base['liq_corr'] = round(s['ac'] / s['pc'], 2) if not fin and s.get('ac') and s.get('pc') and s['pc'] > 0 else None
+        base['roic'] = round(f['ebit'] * 0.66 / cap_inv, 4) if not fin and f.get('ebit') is not None and cap_inv > 0 else None
+        if base['roic'] is not None and abs(base['roic']) > 2:
+            base['roic'] = None
         for c, k, comp in tl:
             if c not in P:
                 continue

@@ -1548,6 +1548,7 @@ function resultHTML(a) {
   ${precoHTML(a, r)}
   ${isFinite(a.price) && a.price > 0 && (a.lpa > 0) ? metodosHTML(a.price, a, r, { fmt: v => brl(v), y: juroLongoBR(), bazin: true, setor: draft.src && draft.src.setor }) : ''}
   <div class="critgrid">${r.c.map(c => `<div class="cg ${c.ok ? 'ok' : 'no'}">${iB(c.k)}<span>${c.ok ? '✓' : '✕'}</span><div><p class="tiny">${c.n.replace('ROE de pelo menos', 'ROE ≥').replace('Dívida até', 'Dívida ≤').replace(' o EBITDA', '').replace('P/L entre 3 e', 'P/L 3 a').replace('Retorno acima de', 'Retorno >').replace('Dívida: não se aplica', 'Dívida: n/a')}</p><b class="num">${c.v}</b></div></div>`).join('')}</div>
+  ${saudeHTML(a.code)}
   <button class="btn" id="asave">Salvar na minha lista</button>
   <div class="grid2"><button class="btn ghost sm" id="acmp">Comparar com outra</button><button class="btn ghost sm" id="ashare">Compartilhar imagem</button></div>
   </div>
@@ -1980,6 +1981,27 @@ function grafBarras(titulo, series, nota, fmt = v => usdK(v).replace('US$ ', '')
   return `<section class="card gr"><div class="row between"><h3>${titulo}</h3><span class="gr-leg">${series.map(s => `<span><i style="background:${s.cor}"></i>${s.nome}</span>`).join('')}</span></div>
     <div class="gr-b">${anos.map(a => `<div class="gr-c"><div class="gr-bars">${series.map(s => { const p = s.d.find(z => z[0] === a); const v = p ? p[1] : null; return `<div class="gr-bw"><small>${v == null ? '' : fmt(v)}</small><i style="height:${v == null ? 0 : Math.max(3, Math.abs(v) / mx * 92).toFixed(1)}px;background:${v < 0 ? 'var(--vermelho)' : s.cor}"></i></div>`; }).join('')}</div><span>${a}</span></div>`).join('')}</div>
     ${nota ? `<p class="tiny dim" style="margin-top:8px">${nota}</p>` : ''}</section>`;
+}
+/* ---------- SAÚDE DA EMPRESA (sinais extras, fora do filtro) ---------- */
+function saudeHTML(code) {
+  const q = code && Q(code); if (!q) return '';
+  if (GRF[code] === undefined) loadG(code);
+  const g = GRF[code], A = (g && g.anos) || {}, S = [];
+  const cagr = arr => { if (!arr || arr.length < 3) return null; const a0 = arr[0], a1 = arr[arr.length - 1], n = a1[0] - a0[0]; return a0[1] > 0 && a1[1] > 0 && n > 0 ? Math.pow(a1[1] / a0[1], 1 / n) - 1 : null; };
+  const P = A.proventos || [], L = A.lucro || [], R = A.receita || [];
+  if (P.length >= 3) { const n = P.length, k = P.filter(z => z[1] > 0).length; S.push(['Dividendos', `Pagou em ${k} de ${n} anos`, k === n ? 'ok' : k >= n - 1 ? 'mid' : 'no', 'Quem paga todo ano, inclusive em ano ruim, tende a continuar pagando.']); }
+  if (L.length >= 3) { const n = L.length, k = L.filter(z => z[1] > 0).length, c = cagr(L); S.push(['Lucro', `Positivo em ${k} de ${n} anos${c != null ? ` · ${c >= 0 ? '+' : ''}${pct(c, 1)}/ano` : ''}`, k === n && (c == null || c >= 0) ? 'ok' : k >= n - 1 ? 'mid' : 'no', 'Lucro constante mostra um negócio previsível.']); }
+  const cr = cagr(R); if (cr != null) S.push(['Receita', `${cr >= 0 ? '+' : ''}${pct(cr, 1)} ao ano em ${R[R.length - 1][0] - R[0][0]} anos`, cr >= 0.05 ? 'ok' : cr >= 0 ? 'mid' : 'no', 'Vender mais a cada ano é o motor do crescimento.']);
+  if (isFinite(q.payout) && q.payout != null) S.push(['Payout', `${pct(q.payout, 0)} do lucro vira provento`, q.payout <= 0.8 ? 'ok' : q.payout <= 1 ? 'mid' : 'no', q.payout > 1 ? 'Pagou mais do que lucrou: difícil manter esse nível.' : 'Sobra lucro para a empresa crescer e manter os dividendos.']);
+  if (!q.financeira && q.roic != null) S.push(['ROIC', `R$ ${nf(q.roic * 100, 0)} para cada R$ 100 investidos`, q.roic >= 0.12 ? 'ok' : q.roic >= 0.08 ? 'mid' : 'no', 'Lucro operacional sobre todo o dinheiro investido, próprio e emprestado.']);
+  if (!q.financeira && q.liq_corr != null) S.push(['Liquidez', `R$ ${nf(q.liq_corr, 2)} para cada R$ 1 a pagar no ano`, q.liq_corr >= 1.2 ? 'ok' : q.liq_corr >= 1 ? 'mid' : 'no', 'Dinheiro e recebíveis de curto prazo contra as contas de curto prazo.']);
+  if (!S.length) return g === undefined ? '<section class="card saude"><p class="small muted">Carregando a saúde da empresa…</p></section>' : '';
+  const ok = S.filter(z => z[2] === 'ok').length;
+  return `<section class="card saude">
+    <div class="row between"><h3>Saúde da empresa</h3><span class="sd-n">${ok} de ${S.length} sinais bons</span></div>
+    <div class="sd-l">${S.map(([n, v, st, d]) => `<div class="sd-r"><i class="sd-${st}" aria-label="${st === 'ok' ? 'bom' : st === 'mid' ? 'atenção' : 'fraco'}"></i><div><p><b>${n}</b><span>${v}</span></p><small>${d}</small></div></div>`).join('')}</div>
+    <p class="tiny dim">${q.financeira ? 'Em bancos e seguradoras, ROIC e liquidez corrente não se aplicam. ' : ''}Sinais extras: não mudam o resultado dos 4 critérios. Balanços anuais e trimestrais da CVM.</p>
+  </section>`;
 }
 const GRF = {}, GRF_LOAD = {};
 function loadG(c) {
