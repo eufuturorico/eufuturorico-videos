@@ -905,6 +905,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_manha"
+    },
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_manha"
     }
    ]
   },
@@ -1489,6 +1493,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_ranking"
+    },
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_manha"
     }
    ]
   },
@@ -1934,6 +1942,10 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_noite"
+    },
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_manha"
     }
    ]
   },
@@ -2104,6 +2116,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_manha"
+    },
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_manha"
     }
    ]
   },
@@ -4028,6 +4044,62 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_noite"
+    }
+   ]
+  },
+  {
+   "id": "3b9fe35ab8",
+   "arquivo": "img/3b9fe35ab8.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "loja de roupas no shopping",
+    "Natal",
+    "árvore de Natal",
+    "sacola dourada com moedas e roupas",
+    "espanto",
+    "surpresa",
+    "ações baratas",
+    "varejo",
+    "moda",
+    "C&A",
+    "Renner",
+    "liquidação"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jaw dropped in exaggerated amazement, arms wide open, holding a GIANT golden shopping bag overflowing with gold coins and folded clothes in the foreground, inside a huge bright luxurious fashion clothing store in a Brazilian shopping mall decorated for Christmas, racks of colorful clothes, mannequins, golden christmas lights, everyday Brazilian shoppers with bags, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, low camera angle, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-12",
+   "usos": [
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_manha"
+    }
+   ]
+  },
+  {
+   "id": "ee902ccc8d",
+   "arquivo": "img/ee902ccc8d.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "rua de lojas à noite",
+    "chuva fria",
+    "luz azul",
+    "lupa dourada",
+    "balão de saco de dinheiro inflado com bomba de ar",
+    "desconfiança",
+    "lucro inflado",
+    "crédito de imposto",
+    "lucro pontual",
+    "armadilha",
+    "balanço",
+    "varejo"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, suspicious frowning expression, holding a big golden magnifying glass examining a GIANT inflated balloon shaped like a money bag of gold coins that is being pumped with air by a hand pump, the balloon is full of air and almost empty inside, in front of a closed fashion clothing store at night in a Brazilian shopping street, cold blue light, heavy rain, wet reflective pavement, umbrellas of everyday people passing, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-12",
+   "usos": [
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_manha"
     }
    ]
   }
