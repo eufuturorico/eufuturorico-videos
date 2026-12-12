@@ -361,6 +361,10 @@
     {
      "data": "2026-11-30",
      "video": "2026-11-30_noite"
+    },
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_noite"
     }
    ]
   },
@@ -2281,6 +2285,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_noite"
+    },
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_noite"
     }
    ]
   },
@@ -3458,6 +3466,10 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_noite"
+    },
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_noite"
     }
    ]
   },
@@ -4100,6 +4112,114 @@
     {
      "data": "2026-12-12",
      "video": "2026-12-12_manha"
+    }
+   ]
+  },
+  {
+   "id": "2ee988582f",
+   "arquivo": "img/2ee988582f.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "avenida noturna de luxo",
+    "neon rosa e azul",
+    "palmeiras",
+    "nota de dez reais gigante",
+    "surpresa",
+    "susto",
+    "ônibus",
+    "lojas",
+    "ações abaixo de 10 reais",
+    "ações baratas",
+    "sócio com pouco dinheiro"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shocked with wide eyes and open mouth, holding up with both hands a GIANT golden-green Brazilian ten real banknote bigger than his body, on a luxurious night avenue of a premium shopping district with palm trees and pink and blue neon glow, blank shop facades without any signs, glowing windows showing perfume bottles and fashion clothes, and a big shiny modern bus parked at the curb, gold coins scattered on the wet marble sidewalk, everyday Brazilian people walking by, low heroic camera angle, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-12",
+   "usos": [
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_noite"
+    }
+   ]
+  },
+  {
+   "id": "8c90990ff0",
+   "arquivo": "img/8c90990ff0.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "loja de perfumes e cosméticos de luxo",
+    "noite",
+    "chuva fria",
+    "luz azul",
+    "frasco de perfume dourado",
+    "armadilha de urso",
+    "alerta",
+    "desconfiança",
+    "Natura",
+    "cosméticos",
+    "ação barata armadilha",
+    "prejuízo"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, cautious and suspicious, leaning back with one gloved hand raised in warning, inside an elegant premium perfume and cosmetics boutique at night with cold rain on the glass storefront and bluish light, a giant golden perfume bottle on a marble pedestal in the foreground sitting on top of a big steel bear trap, shelves of colorful cosmetic bottles behind, a few Brazilian shoppers in the background, cold blue moody lighting, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-12",
+   "usos": [
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_noite"
+    }
+   ]
+  },
+  {
+   "id": "c3e0e5a8b5",
+   "arquivo": "img/c3e0e5a8b5.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "locadora de carros",
+    "estacionamento",
+    "carros de aluguel",
+    "chaveiro dourado de chaves",
+    "pôr do sol dourado",
+    "família",
+    "Movida",
+    "Localiza",
+    "aluguel de carro",
+    "interesse"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, pointing with interest at a row of shiny new rental cars with keys hanging from a golden key rack, in a premium car rental lot at golden sunset, glass office with warm light behind, a Brazilian family picking up a car in the background, gold coins on the asphalt, warm golden hour light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-12",
+   "usos": [
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_noite"
+    }
+   ]
+  },
+  {
+   "id": "83cb6fabed",
+   "arquivo": "img/83cb6fabed.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "loja de roupas em shopping de luxo",
+    "pôr do sol dourado",
+    "araras de roupa",
+    "manequins",
+    "sacola de compras",
+    "etiqueta dourada cortada pela tesoura",
+    "metade do preço",
+    "Renner",
+    "C&A",
+    "varejo",
+    "ação barata"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, curious, holding a shopping bag, inside a premium fashion clothing store in a luxury shopping mall at golden sunset, racks of colorful clothes and mannequins, warm golden lights, marble floor, Brazilian shoppers in the background, a golden price tag hanging in the foreground showing a scissors cutting it in half as a visual metaphor of half price, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-12",
+   "usos": [
+    {
+     "data": "2026-12-12",
+     "video": "2026-12-12_noite"
     }
    ]
   }
