@@ -854,6 +854,10 @@
     {
      "data": "2026-12-01",
      "video": "2026-12-01_noite"
+    },
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_noite"
     }
    ]
   },
@@ -2149,6 +2153,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_manha"
+    },
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_noite"
     }
    ]
   },
@@ -2324,6 +2332,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_noite"
+    },
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_noite"
     }
    ]
   },
@@ -3518,6 +3530,10 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_noite"
+    },
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_noite"
     }
    ]
   },
@@ -4294,6 +4310,116 @@
     {
      "data": "2026-12-13",
      "video": "2026-12-13_manha"
+    }
+   ]
+  },
+  {
+   "id": "bb83bbed2d",
+   "arquivo": "img/bb83bbed2d.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "avenida noturna de luxo",
+    "arranha-céus de bancos",
+    "etiqueta de preço dourada cortada ao meio",
+    "guindaste",
+    "prédio em construção",
+    "pessoas comuns",
+    "moedas de ouro",
+    "susto",
+    "empolgação",
+    "neon",
+    "ações baratas",
+    "metade do preço",
+    "liquidação na bolsa",
+    "lista de ações"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jumping with an exaggerated shocked and excited face, arms wide open, in front of a GIANT golden price tag sliced exactly in half floating in the foreground, at a luxurious night avenue of glass skyscrapers of big banks and an energy company tower, a hydroelectric power tower model and a tall apartment building under construction with a crane glowing with gold light, ordinary Brazilian people looking up amazed, gold coins raining, pink and blue neon reflections on wet marble pavement, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-13",
+   "usos": [
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_noite"
+    }
+   ]
+  },
+  {
+   "id": "659828725e",
+   "arquivo": "img/659828725e.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "siderúrgica",
+    "usina de aço",
+    "aço derretido",
+    "bobinas de aço",
+    "noite",
+    "chuva",
+    "luz azul fria",
+    "armadilha de mandíbula com barras de ouro",
+    "alerta",
+    "pegadinha",
+    "Usiminas",
+    "ação barata que é armadilha"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried and suspicious, standing a few steps away from a big open steel jaw trap in the foreground, the trap holds a shiny gold bar as bait, the character points at it warning, inside a giant steel mill at night with molten orange steel pouring from a huge ladle, rolled steel coils, workers in helmets far away, cold rain falling through open roof, cold bluish light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-13",
+   "usos": [
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_noite"
+    }
+   ]
+  },
+  {
+   "id": "fdbe236993",
+   "arquivo": "img/fdbe236993.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "agência bancária de luxo",
+    "colunas de mármore",
+    "fonte de moedas",
+    "cofre aberto",
+    "clientes",
+    "entardecer",
+    "alerta",
+    "cautela",
+    "banco",
+    "Santander",
+    "dividendo maior que o lucro"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, small in the frame, raising one hand in a cautious stop gesture while looking at a marble fountain that pours gold coins into the hands of ordinary Brazilian clients while the vault behind the fountain is visibly almost empty and draining, inside a grand luxurious bank branch hall with marble columns and red velvet details, dusk light through tall windows, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-13",
+   "usos": [
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_noite"
+    }
+   ]
+  },
+  {
+   "id": "b8168df27f",
+   "arquivo": "img/b8168df27f.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "escritório executivo de luxo",
+    "pôr do sol dourado",
+    "balança dourada",
+    "lupa",
+    "prédio de vidro com moedas de ouro x bobina de aço com poucas moedas",
+    "gráficos verdes",
+    "comparar lucro",
+    "ROE",
+    "dica extra"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, standing between two giant golden balance scales comparing them with a magnifying glass, on the left scale a tall shiny glass apartment tower model with a big pile of gold coins, on the right scale a heavy steel coil with only a few small coins, inside a luxurious executive office at golden sunset with green charts on big screens, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-13",
+   "usos": [
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_noite"
     }
    ]
   }
