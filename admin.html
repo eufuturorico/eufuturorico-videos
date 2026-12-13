@@ -57,6 +57,12 @@ body{padding:20px 16px 60px}
     <div class="fn-wrap"><table class="fn-tab" id="fdia"></table></div>
     <p class="tiny dim">Visitas = pessoas diferentes por dia na página de vendas. Teste = rodou a PETR4. Outra ação = tentou outra ação no teste. Preço = chegou na seção de preço. Checkout = tocou em comprar. Vendas e reembolsos vêm do webhook da Kiwify.</p>
   </section>
+  <section class="card stack" id="boxwh" hidden>
+    <div class="row between"><h3>Webhooks da Kiwify</h3><button class="btn ghost sm" id="bwh">Atualizar</button></div>
+    <p class="small" id="whalerta"></p>
+    <div class="fn-wrap"><table class="fn-tab" id="whtab"></table></div>
+    <p class="tiny dim">Cada aviso que a Kiwify mandou: aprovado, renovado, cancelado, abandonado ou recusado. Linha vermelha = não liberou acesso (assinatura do webhook inválida ou compra paga sem e-mail). Se aparecer, libere à mão e confira o webhook na Kiwify.</p>
+  </section>
   <section class="card stack" id="boxlist" hidden>
     <div class="row between"><h3>Compradores</h3><span class="tiny muted" id="cnt"></span></div>
     <div class="inp"><input id="busca" placeholder="Buscar e-mail"></div>
@@ -88,7 +94,7 @@ body{padding:20px 16px 60px}
     if (r.status === 401) { $('#boxkey').hidden = false; $('#boxadm').hidden = $('#boxlist').hidden = true; alertMsg('Chave incorreta.'); return; }
     if (!r.ok) { alertMsg('Erro ao carregar a lista.'); return; }
     ITENS = r.itens || []; FIXOS = r.fixos || [];
-    $('#boxkey').hidden = true; $('#boxadm').hidden = $('#boxlist').hidden = $('#boxfunil').hidden = false; draw(); funil();
+    $('#boxkey').hidden = true; $('#boxadm').hidden = $('#boxlist').hidden = $('#boxfunil').hidden = $('#boxwh').hidden = false; draw(); funil(); webhooks();
   }
   const COLS = [['visita', 'Visitas'], ['teste', 'Teste'], ['outra', 'Outra ação'], ['preco', 'Preço'], ['checkout', 'Checkout'], ['venda', 'Vitalício'], ['assinatura', 'Assin.'], ['cancelamento', 'Cancel.'], ['reembolso', 'Reemb.']];
   const tx = (a, b) => b ? Math.round(a / b * 1000) / 10 + '%' : '—';
@@ -104,6 +110,15 @@ body{padding:20px 16px 60px}
     $('#forig').innerHTML = tabela(Object.entries(r.porOrigem || {}).sort((a, b) => (b[1].visita || 0) - (a[1].visita || 0)), 'Origem');
     $('#fdia').innerHTML = tabela(Object.entries(r.porDia || {}).sort((a, b) => b[0].localeCompare(a[0])).map(([d, v]) => [d.slice(8, 10) + '/' + d.slice(5, 7), v]), 'Dia');
   }
+  async function webhooks() {
+    const r = await call({ acao: 'webhooks', n: 60 });
+    if (!r.ok) { $('#whtab').innerHTML = '<tr><td class="muted">Erro ao carregar.</td></tr>'; return; }
+    const it = r.itens || [], ruins = it.filter(w => w.alerta && Date.parse(w.quando) > Date.now() - 7 * 864e5);
+    $('#whalerta').textContent = ruins.length ? '⚠️ ' + ruins.length + ' aviso(s) com problema nos últimos 7 dias.' : it.length ? '✓ Nenhum problema nos últimos 7 dias.' : 'Nenhum webhook registrado ainda (o diário começou em 13/12/2026).';
+    const dt = q => { const d = new Date(q); return isNaN(d) ? '' : d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); };
+    $('#whtab').innerHTML = '<tr><th>Quando</th><th>Evento</th><th>Produto</th><th>E-mail</th><th>Resultado</th></tr>' + (it.length ? it.map(w => `<tr${w.alerta ? ' style="color:#ff8a9a"' : ''}><td>${esc(dt(w.quando))}</td><td>${esc(w.evento || w.status || '')}</td><td>${esc(w.produto || '')}</td><td>${esc(w.email || '')}</td><td>${esc(w.resultado || '')}${w.plano ? ' · ' + esc(w.plano) : ''}</td></tr>`).join('') : '<tr><td colspan="5" class="muted">Sem registros.</td></tr>');
+  }
+  $('#bwh').onclick = webhooks;
   $('#fdias').onchange = funil;
   function alertMsg(t) { const m = $('#msg'); if (m) m.textContent = t; if ($('#boxkey').hidden === false) { let p = $('#kmsg'); if (!p) { p = document.createElement('p'); p.id = 'kmsg'; p.className = 'small'; $('#boxkey').appendChild(p); } p.textContent = t; } }
   async function acao(a) {
