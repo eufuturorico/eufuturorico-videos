@@ -2176,6 +2176,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_manha"
+    },
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_manha"
     }
    ]
   },
@@ -2232,6 +2236,10 @@
     {
      "data": "2026-12-05",
      "video": "2026-12-05_noite"
+    },
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_manha"
     }
    ]
   },
@@ -2371,6 +2379,10 @@
     {
      "data": "2026-12-06",
      "video": "2026-12-06_manha"
+    },
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_manha"
     }
    ]
   },
@@ -2423,6 +2435,10 @@
     {
      "data": "2026-12-06",
      "video": "2026-12-06_manha"
+    },
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_manha"
     }
    ]
   },
@@ -2757,6 +2773,10 @@
     {
      "data": "2026-12-10",
      "video": "2026-12-10_manha"
+    },
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_manha"
     }
    ]
   },
@@ -4220,6 +4240,60 @@
     {
      "data": "2026-12-12",
      "video": "2026-12-12_noite"
+    }
+   ]
+  },
+  {
+   "id": "dd7bfa8ce1",
+   "arquivo": "img/dd7bfa8ce1.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "fachada de banco clássico com colunas",
+    "toldos amarelos e azuis",
+    "escadaria",
+    "praça com pessoas",
+    "pôr do sol dourado",
+    "etiqueta de preço dourada partida ao meio",
+    "susto",
+    "surpresa",
+    "metade do preço",
+    "ação barata",
+    "Banco do Brasil"
+   ],
+   "prompt": "Wide view of a grand classic bank building facade with tall marble columns, wide stone steps and yellow and blue awnings, busy plaza with ordinary Brazilian people, golden sunset. At the bottom of the steps stands an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, in huge exaggerated shock, mouth wide open, hands on his cheeks, next to a big shiny golden price tag on the ground that is broken in two halves with a sparkling gap and gold dust. WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-13",
+   "usos": [
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_manha"
+    }
+   ]
+  },
+  {
+   "id": "5f25856db1",
+   "arquivo": "img/5f25856db1.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "salão de agência bancária de luxo",
+    "mármore",
+    "lustre dourado",
+    "balcões com clientes",
+    "luz dourada da manhã",
+    "pilha de moedas na mão",
+    "calma",
+    "banco",
+    "ações de banco",
+    "Banco do Brasil",
+    "raio-x"
+   ],
+   "prompt": "EXTREME WIDE ESTABLISHING SHOT seen from far away, tiny full body figure at the bottom of the frame, huge detailed environment above, an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, standing calmly and holding a small neat stack of gold coins in one hand, inside a grand luxurious bank hall with polished marble floor, golden chandeliers, tall windows, wooden service counters with ordinary Brazilian customers in line and bank tellers, warm golden morning light through the windows, low camera angle, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-13",
+   "usos": [
+    {
+     "data": "2026-12-13",
+     "video": "2026-12-13_manha"
     }
    ]
   }
