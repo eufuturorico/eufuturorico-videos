@@ -1535,15 +1535,13 @@ function resultHTML(a) {
   }
   const r = analyze(a); lastA = a; lastR = r;
   const V = { ok: ['Passou com folga', 'meta'], mid: ['Passou, sem folga', 'analisar'], no: ['Não passou', 'vazio'] }[r.verdict];
-  const pos = Math.max(4, Math.min(96, 50 + (r.folga / 0.10) * 50));
   return `
   ${resTabs('acao:' + a.code)}
   <div class="stack" data-rp="analise"${resTab === 'analise' ? '' : ' hidden'}>
   <section class="card verdict2 ${r.verdict}">
-    <div class="row" style="gap:12px"><img class="reac r${Math.max(1, r.okN)}" src="img/reacao${Math.max(1, r.okN)}.webp" alt="${['', 'Decepcionado', 'Preocupado', 'Quase lá', 'Comemorando'][Math.max(1, r.okN)]}" width="60" height="90"><div style="flex:1;min-width:0"><p class="tiny muted">${esc(a.code || 'Resultado')}${draft.src && draft.src.nome ? ' · ' + esc(draft.src.nome.split(' ').slice(0, 3).join(' ')) : ''}</p><b class="vt">${V[0]}</b><p class="tiny muted">${r.okN} de 4 critérios</p></div>
+    <div class="row" style="gap:12px"><img class="reac r${Math.max(1, r.okN)}" src="img/reacao${Math.max(1, r.okN)}.webp" alt="${['', 'Decepcionado', 'Preocupado', 'Quase lá', 'Comemorando'][Math.max(1, r.okN)]}" width="60" height="90"><div style="flex:1;min-width:0"><p class="tiny muted">${esc(a.code || 'Resultado')}${draft.src && draft.src.nome ? ' · ' + esc(draft.src.nome.split(' ').slice(0, 3).join(' ')) : ''}</p><b class="vt">${V[0]}</b><p class="tiny muted">${r.okN} de 4 critérios</p>${critDots(r.okN)}</div>
       <div class="ret"><p class="tiny muted">retorno/ano ${iB('ret')}</p><b class="num ${r.ret > r.regua ? 'g' : 'r'}">${pct(r.ret)}</b></div></div>
-    <div class="gauge"><u></u><i style="left:${pos}%"></i></div>
-    <div class="row between tiny dim"><span>DY ${pct(r.dyU)}${r.dyCort ? '*' : ''} ${iB('dy')} + cresc. ${pct(r.cres)} ${iB('cres')}</span><span>régua ${pct(r.regua)} ${iB('regua')}</span></div>
+    ${reguaBar(r)}
     ${porqueHTML(porqueAcao(a, r, v => brl(v), '(Selic + risco da bolsa)'))}
   </section>
   ${alertasHTML(a, r)}
@@ -1622,11 +1620,18 @@ const mercadoX = () => Object.assign({}, (DATA && DATA.mercado) || {}, (EXTRA.rf
 const AN_T = [['acoes', 'Ações'], ['eua', 'EUA'], ['fiis', 'FIIs'], ['rf', 'Renda fixa']];
 const anTabs = () => `<div class="seg3 seg4 antabs" id="antipo">${AN_T.map(([k, l]) => `<button data-ant="${k}" data-c="${k}" class="${anTipo === k ? 'on' : ''}"><i class="cdot"></i>${l}</button>`).join('')}</div>`;
 const lupa = '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+const critDots = n => `<div class="cdots" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i < n ? 'ok' : 'no'}"></i>`).join('')}</div>`;
+function reguaBar(r) {
+  const mx = Math.max(r.ret, r.regua) * 1.35 || 1, P = v => Math.max(2, Math.min(98, v / mx * 100));
+  const dy = P(Math.max(0, r.dyU)), rt = P(Math.max(0, r.ret));
+  return `<div class="rgb"><div class="rgb-bar"><i class="dy" style="width:${dy}%"></i><i class="cr" style="left:${dy}%;width:${Math.max(0, rt - dy)}%"></i><em style="left:${P(r.regua)}%"></em></div>
+    <div class="rgb-leg"><span><i class="dy"></i>dividendos ${pct(r.dyU)}${r.dyCort ? '*' : ''} ${iB('dy')}</span><span><i class="cr"></i>cresc. ${pct(r.cres)} ${iB('cres')}</span><span><i class="rg"></i>régua ${pct(r.regua)} ${iB('regua')}</span></div></div>`;
+}
 function vereditoCard(o) {
   const V = { ok: ['Passou com folga', 4], mid: ['Passou, sem folga', 4], no: ['Não passou', Math.max(1, o.okN)] }[o.verdict];
   const n = o.verdict === 'no' ? Math.max(1, o.okN) : 4;
   return `<section class="card verdict2 ${o.verdict}">
-    <div class="row" style="gap:12px"><img class="reac r${n}" src="img/reacao${n}.webp" alt="" width="60" height="90"><div style="flex:1;min-width:0"><p class="tiny muted">${esc(o.titulo)}</p><b class="vt">${V[0]}</b><p class="tiny muted">${o.okN} de 4 critérios</p></div>
+    <div class="row" style="gap:12px"><img class="reac r${n}" src="img/reacao${n}.webp" alt="" width="60" height="90"><div style="flex:1;min-width:0"><p class="tiny muted">${esc(o.titulo)}</p><b class="vt">${V[0]}</b><p class="tiny muted">${o.okN} de 4 critérios</p>${critDots(o.okN)}</div>
       <div class="ret"><p class="tiny muted">${o.retLbl} ${o.retI ? iB(o.retI) : ''}</p><b class="num ${o.retOk ? 'g' : 'r'}">${o.ret}</b></div></div>
     ${o.linha ? `<p class="tiny dim" style="margin-top:10px">${o.linha}</p>` : ''}
     ${porqueHTML(o.porque)}

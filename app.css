@@ -1271,3 +1271,19 @@ body::before{will-change:transform;transform:translateZ(0)}
 html{background:#04060F}
 body::before{background:radial-gradient(120% 60% at 100% -10%,rgba(91,124,255,.13),transparent 60%),radial-gradient(90% 50% at -10% 0%,rgba(245,193,61,.06),transparent 55%)}
 .sheet-card{background:#0B1030}
+
+/* ---------- Barra de critérios igual à da oferta (14/12/2026) ---------- */
+.cdots{display:flex;gap:5px;margin-top:8px}.cdots i{width:22px;height:6px;border-radius:6px;background:rgba(255,77,109,.7)}.cdots i.ok{background:var(--verde)}
+.rgb{display:grid;gap:8px;margin:16px 0 4px}
+.rgb-bar{position:relative;height:12px;border-radius:12px;background:rgba(255,255,255,.08)}
+.rgb-bar i{position:absolute;top:0;bottom:0;left:0;border-radius:12px;transform-origin:left}
+.rgb-bar i.dy{background:linear-gradient(90deg,#1FB877,#5BF0B0)}
+.rgb-bar i.cr{background:linear-gradient(90deg,#E9A91E,#FFDA6B);border-radius:0 12px 12px 0}
+.rgb-bar em{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:3px;background:#fff;box-shadow:0 0 0 3px rgba(5,7,26,.85)}
+.rgb-leg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:11.5px;white-space:nowrap;color:var(--muted)}
+.rgb-leg span{display:inline-flex;align-items:center;gap:6px}.rgb-leg>span>i{width:10px;height:10px;border-radius:3px}
+.rgb-leg>span>i.dy{background:#2BD68F}.rgb-leg>span>i.cr{background:#F5C13D}.rgb-leg>span>i.rg{width:3px;height:12px;background:#fff;border-radius:2px}
+@keyframes rgbIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ani .rgb-bar i.dy{animation:rgbIn .7s cubic-bezier(.2,.8,.2,1) both}
+.ani .rgb-bar i.cr{animation:rgbIn .6s cubic-bezier(.2,.8,.2,1) .55s both}
+@media (prefers-reduced-motion:reduce){.ani .rgb-bar i{animation:none}}
