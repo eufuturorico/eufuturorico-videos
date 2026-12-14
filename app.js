@@ -1572,6 +1572,7 @@ function resultHTML(a) {
   ${alertasHTML(a, r)}
   ${isFinite(a.price) && a.price > 0 && (a.lpa > 0) ? metodosHTML(a.price, a, r, { fmt: v => brl(v), y: juroLongoBR(), bazin: true, setor: draft.src && draft.src.setor, pz: pzAcao(r, a.price) }) : precoHTML(a, r)}
   <div class="critgrid">${r.c.map(c => `<div class="cg ${c.ok ? 'ok' : 'no'}">${iB(c.k)}<span>${c.ok ? '✓' : '✕'}</span><div><p class="tiny">${c.n.replace('ROE de pelo menos', 'ROE ≥').replace('Dívida até', 'Dívida ≤').replace(' o EBITDA', '').replace('P/L entre 3 e', 'P/L 3 a').replace('Retorno acima de', 'Retorno >').replace('Dívida: não se aplica', 'Dívida: n/a')}</p><b class="num">${c.v}</b></div></div>`).join('')}</div>
+  <div class="pq12w">${draft.src && a.code ? (GRF[a.code] === undefined ? (loadG(a.code), '') : porqueMoveu(a.code, GRF[a.code])) : ''}</div>
   ${saudeHTML(a.code)}
   <button class="btn" id="asave">Salvar na minha lista</button>
   <div class="grid2"><button class="btn ghost sm" id="acmp">Comparar com outra</button><button class="btn ghost sm" id="ashare">Compartilhar imagem</button></div>
@@ -2077,7 +2078,7 @@ function acaoGraficos(code) {
   if (!code || !Q(code)) return '';
   if (GRF[code] === undefined) { loadG(code); return gCarregando; }
   const g = GRF[code]; if (!g) return histHTML(code);
-  let out = g.hist ? grafLinha(g.hist, v => brl(v), 'Preço em 12 meses', 'gla') + porqueMoveu(code, g) : histHTML(code);
+  let out = g.hist ? grafLinha(g.hist, v => brl(v), 'Preço em 12 meses', 'gla') : histHTML(code);
   const A = g.anos || {}, R = A.receita || [], L = A.lucro || [], P = A.proventos || [];
   if (R.length >= 2 || L.length >= 2) {
     const ul = L[L.length - 1], ur = ul && R.find(r => r[0] === ul[0]), marg = ur && ur[1] ? ul[1] / ur[1] : null;

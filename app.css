@@ -1344,3 +1344,5 @@ body::before{background:radial-gradient(120% 60% at 100% -10%,rgba(91,124,255,.1
 .pq12-l li b{color:var(--txt);font-weight:600}
 .pq12-l li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
 .pq12-l li.g::before{background:var(--verde)}.pq12-l li.r::before{background:var(--vermelho)}.pq12-l li.y::before{background:var(--ouro)}
+.pq12w{display:contents}
+.ani .pq12w>section{animation:aniUp .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms - var(--el,0ms))}
