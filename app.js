@@ -1353,13 +1353,25 @@ function metodosHTML(price, a, r, o) {
   const cons = !val.length ? '' : abaixo === val.length ? `<p class="mt-c g">✔ ${val.length === 1 ? 'O método diz' : `Os ${val.length} métodos dizem`} que o preço está abaixo do justo.</p>`
     : abaixo === 0 ? `<p class="mt-c r">✕ Nenhum método vê desconto no preço de hoje.</p>`
     : `<p class="mt-c y">◐ ${abaixo} de ${val.length} métodos veem desconto. Quando eles discordam, pese mais os 4 critérios.</p>`;
-  return `<section class="card mts">
-    <div class="row between"><h3 style="font-size:15px">Preço justo por ${M.length} métodos</h3><span class="tiny muted">compare</span></div>
+  const pz = o.pz;
+  return `<section class="card mts${pz ? ' mts-' + pz.k : ''}">
+    ${pz ? `<div class="pz-top"><span class="pz-l">Cara ou barata? ${iB('margem')}</span><span class="mts-tg">${pz.dif ? `<span class="pz-dif">${pz.dif}</span>` : ''}<span class="pz-tag">${KP_T[pz.k]}</span></span></div>
+    <p class="mts-sub">Preço de hoje contra o preço justo de ${M.length} métodos</p>` : `<div class="row between"><h3 style="font-size:15px">Preço justo por ${M.length} métodos</h3><span class="tiny muted">compare</span></div>`}
     ${mbcHTML(price, val, F)}
     ${M.map(([n, k, v, d]) => { const ok = isFinite(v) && v > 0, m = ok ? 1 - price / v : NaN; return `<div class="mt-r"><span><b>${n} ${iB(k)}</b><small>${d}</small></span><b class="num">${ok ? F(v) : '—'}</b><em class="num ${ok ? (m > 0 ? 'g' : 'r') : ''}">${ok ? (m > 0 ? '−' : '+') + pct(Math.abs(m), 0) : 'n/a'}</em></div>`; }).join('')}
     ${cons}
     ${av ? `<div class="mt-av ${av.k}"><b>${av.k === 'fin' ? '✔' : '⚠'} ${av.t}</b><p>${av.d}</p></div>` : ''}
+    ${pz ? `<p class="pz-nota">${pz.nota} <span>Educativo, não é recomendação de compra ou venda.</span></p>` : ''}
   </section>`;
+}
+const pzDif = (preco, r) => { const m = r.margem, vz = preco / r.graham; return Math.abs(m) < 0.005 ? 'igual ao justo' : vz >= 2 ? `${nf(vz, 1)}x o justo` : `${pct(Math.abs(m), 0)} ${m > 0 ? 'abaixo' : 'acima'}`; };
+function pzAcao(r, preco) {
+  if (!isFinite(r.graham)) return { k: 'n', nota: 'O Graham clássico não se aplica: patrimônio negativo. Compare pelos outros métodos e pelos 4 critérios.' };
+  const m = r.margem, k = m >= 0.2 ? 'b' : m <= -0.1 ? 'c' : 'j';
+  const nota = k === 'b' ? (r.okN === 4 ? 'Preço abaixo do justo e passou nos 4 critérios.' : 'Preço baixo, mas não passou em todos os critérios: às vezes está barata por um motivo.')
+    : k === 'c' ? (r.okN === 4 ? 'Boa nos critérios, mas o preço já passou do justo: sem margem de segurança.' : 'Preço acima do justo e não passou em todos os critérios.')
+    : 'Perto do valor justo: sem desconto, mas sem exagero.';
+  return { k, nota, dif: pzDif(preco, r) };
 }
 function precoHTML(a, r) {
   if (!isFinite(r.graham)) return `<section class="card pz pz-n"><div class="pz-top"><span class="pz-l">Cara ou barata? ${iB('graham')}</span><span class="pz-tag">Sem preço justo</span></div><p class="pz-nota">Com prejuízo ou patrimônio negativo, a fórmula de Graham não se aplica. Olhe primeiro os critérios abaixo.</p></section>`;
@@ -1557,8 +1569,7 @@ function resultHTML(a) {
     ${porqueHTML(porqueAcao(a, r, v => brl(v), '(Selic + risco da bolsa)'))}
   </section>
   ${alertasHTML(a, r)}
-  ${precoHTML(a, r)}
-  ${isFinite(a.price) && a.price > 0 && (a.lpa > 0) ? metodosHTML(a.price, a, r, { fmt: v => brl(v), y: juroLongoBR(), bazin: true, setor: draft.src && draft.src.setor }) : ''}
+  ${isFinite(a.price) && a.price > 0 && (a.lpa > 0) ? metodosHTML(a.price, a, r, { fmt: v => brl(v), y: juroLongoBR(), bazin: true, setor: draft.src && draft.src.setor, pz: pzAcao(r, a.price) }) : precoHTML(a, r)}
   <div class="critgrid">${r.c.map(c => `<div class="cg ${c.ok ? 'ok' : 'no'}">${iB(c.k)}<span>${c.ok ? '✓' : '✕'}</span><div><p class="tiny">${c.n.replace('ROE de pelo menos', 'ROE ≥').replace('Dívida até', 'Dívida ≤').replace(' o EBITDA', '').replace('P/L entre 3 e', 'P/L 3 a').replace('Retorno acima de', 'Retorno >').replace('Dívida: não se aplica', 'Dívida: n/a')}</p><b class="num">${c.v}</b></div></div>`).join('')}</div>
   ${saudeHTML(a.code)}
   <button class="btn" id="asave">Salvar na minha lista</button>
@@ -1936,17 +1947,12 @@ function viewEUA() {
 }
 function euaResult(c, q) {
   const r = euaAnalise(q), X = EXTRA.eua, fx = X.dolar ? X.dolar.valor : NaN;
-  const vezes = q.preco / r.graham;
   return `${resTabs('eua:' + c)}
   <div class="stack" data-rp="analise"${resTab === 'analise' ? '' : ' hidden'}>
   ${vereditoCard({ titulo: c + ' · ' + q.nome, verdict: r.verdict, okN: r.okN, retLbl: 'retorno/ano', retI: 'ret', ret: pct(r.ret), retOk: r.ret > r.regua, porque: porqueAcao({ roe: q.roe, div: q.div_ebitda, fin: q.financeira, nodiv: !q.financeira && q.div_ebitda == null }, r, v => usd(v), '(título americano + risco)'),
     linha: `DY ${pct(r.dyU)} + crescimento ${pct(r.cres)} · régua ${pct(r.regua)} (título americano de 10 anos + prêmio de ${pct(S.settings.premio)})` })}
   ${r.dyCort ? `<div class="alerta"><b>* Dividendos acima do lucro</b><p>Pagou ${pct(r.dyB)} em dividendos, mais do que lucrou. Na conta usamos no máximo o lucro: ${pct(r.dyU)}.</p></div>` : ''}
-  ${isFinite(r.graham) ? barraPreco({ k: r.kp, titulo: 'Cara ou barata?', i: 'margem', tag: KP_T[r.kp], l1: 'Preço hoje', v1: usd(q.preco), l2: 'Preço justo', v2: usd(r.graham),
-    dif: Math.abs(r.margem) < 0.005 ? 'igual ao justo' : vezes >= 2 ? `${nf(vezes, 1)}x o justo` : `${pct(Math.abs(r.margem), 0)} ${r.margem > 0 ? 'abaixo' : 'acima'}`, pos: 50 + r.margem * 100, leg: ['cara', 'justa', 'barata'],
-    nota: r.kp === 'b' ? 'Preço abaixo do justo pela fórmula de Graham.' : r.kp === 'c' ? 'Preço acima do justo: muitas empresas americanas de crescimento ficam assim.' : 'Perto do valor justo.' })
-    : `<section class="card pz pz-n"><div class="pz-top"><span class="pz-l">Cara ou barata? ${iB('graham')}</span><span class="pz-tag">Sem preço justo</span></div><p class="pz-nota">Com prejuízo ou patrimônio negativo, a fórmula de Graham não se aplica.</p></section>`}
-  ${q.lpa > 0 ? metodosHTML(q.preco, { lpa: q.lpa, roe: q.roe, fin: q.financeira }, r, { fmt: v => usd(v), y: EXTRA.eua && EXTRA.eua.treasury10 ? EXTRA.eua.treasury10.valor : 0.045, bazin: false, setor: q.setor }) : ''}
+  ${q.lpa > 0 ? metodosHTML(q.preco, { lpa: q.lpa, roe: q.roe, fin: q.financeira }, r, { fmt: v => usd(v), y: EXTRA.eua && EXTRA.eua.treasury10 ? EXTRA.eua.treasury10.valor : 0.045, bazin: false, setor: q.setor, pz: isFinite(r.graham) ? { k: r.kp, dif: pzDif(q.preco, r), nota: r.kp === 'b' ? 'Preço abaixo do justo pela fórmula de Graham.' : r.kp === 'c' ? 'Preço acima do justo: muitas empresas americanas de crescimento ficam assim.' : 'Perto do valor justo.' } : { k: 'n', nota: 'O Graham clássico não se aplica: patrimônio negativo.' } }) : `<section class="card pz pz-n"><div class="pz-top"><span class="pz-l">Cara ou barata? ${iB('graham')}</span><span class="pz-tag">Sem preço justo</span></div><p class="pz-nota">Com prejuízo ou patrimônio negativo, a fórmula de Graham não se aplica.</p></section>`}
   ${critHTML(r.c.map(k => ({ ...k, n: k.n.replace('ROE de pelo menos', 'ROE ≥').replace('Dívida até', 'Dívida ≤').replace(' o EBITDA', '').replace('P/L entre 3 e', 'P/L 3 a').replace('Retorno acima de', 'Retorno >').replace('Dívida: não se aplica', 'Dívida: n/a').replace('Dívida: EBITDA negativo', 'Dívida: sem dado') })))}
   <div class="alerta" style="border-color:rgba(91,124,255,.35);background:rgba(91,124,255,.08)"><b>* Como investir daqui</b><p>Pela B3, por meio de BDR (recibo da ação americana negociado em reais), ou por uma corretora no exterior. Além da empresa, você fica exposto ao dólar (hoje ${isFinite(fx) ? brl(fx, 4) : '—'}).</p></div>
   ${salvarBtn('eua', c)}

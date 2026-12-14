@@ -1308,3 +1308,11 @@ body::before{background:radial-gradient(120% 60% at 100% -10%,rgba(91,124,255,.1
 .ani .mbc-t i{animation:mbcIn .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + var(--j,0) * 110ms + 300ms - var(--el,0ms))}
 .ani .mbc-ln em{animation:mbcLn .4s ease-out both;animation-delay:calc(var(--i,0) * 70ms + 900ms - var(--el,0ms))}
 @media (prefers-reduced-motion:reduce){.ani .mbc-t i,.ani .mbc-ln em{animation:none}}
+
+/* ---------- Cara ou barata dentro do card de métodos (14/12/2026) ---------- */
+.mts{--pc:var(--muted);--pb:rgba(255,255,255,.06)}
+.mts.mts-b{--pc:var(--verde);--pb:rgba(34,214,138,.12)}.mts.mts-j{--pc:var(--ouro);--pb:rgba(245,193,61,.12)}.mts.mts-c{--pc:var(--vermelho);--pb:rgba(255,77,109,.12)}
+.mts .pz-top{margin-bottom:2px}
+.mts-sub{margin:2px 0 0;font-size:12.5px;color:var(--dim)}
+.mts .pz-nota{margin:12px 0 0}
+.mts-tg{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
