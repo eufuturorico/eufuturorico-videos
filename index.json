@@ -258,6 +258,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_noite"
+    },
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_noite"
     }
    ]
   },
@@ -420,6 +424,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_manha"
+    },
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_noite"
     }
    ]
   },
@@ -692,6 +700,10 @@
     {
      "data": "2026-12-01",
      "video": "2026-12-01_noite"
+    },
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_noite"
     }
    ]
   },
@@ -1703,6 +1715,10 @@
     {
      "data": "2026-12-08",
      "video": "2026-12-08_noite"
+    },
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_noite"
     }
    ]
   },
@@ -4539,6 +4555,110 @@
     {
      "data": "2026-12-14",
      "video": "2026-12-14_manha"
+    }
+   ]
+  },
+  {
+   "id": "2cfcedf3f1",
+   "arquivo": "img/2cfcedf3f1.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "rua da cidade à noite",
+    "chuva fria",
+    "caixa vermelha gigante sugando dinheiro",
+    "maleta de couro",
+    "notas de real",
+    "moedas de ouro",
+    "susto",
+    "perda",
+    "cheque especial",
+    "juros",
+    "dívida",
+    "banco cobrando"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, extremely shocked with both hands on his cheeks and mouth wide open, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, a giant plain glossy red cash machine with blank surfaces and no signs at night in a rainy Brazilian city street sucking a stream of real banknotes and gold coins out of his open leather briefcase like a vacuum, the money flying into the machine slot, wet reflective sidewalk, ordinary Brazilian people with umbrellas in the background, cold blue rain light with red glow, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-14",
+   "usos": [
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_noite"
+    }
+   ]
+  },
+  {
+   "id": "b02c0cb514",
+   "arquivo": "img/b02c0cb514.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "avenida da cidade à noite",
+    "chuva",
+    "neon",
+    "bola de neve gigante de cartões de crédito e moedas",
+    "personagem correndo",
+    "pânico",
+    "rotativo do cartão",
+    "juros compostos contra você",
+    "dívida crescendo"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, running away in panic, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, a gigantic snowball made of plastic credit cards and gold coins rolling down a steep rainy city avenue at night, growing bigger and bigger behind him, neon reflections on wet asphalt, ordinary people jumping aside, dramatic cold blue and red light, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-14",
+   "usos": [
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_noite"
+    }
+   ]
+  },
+  {
+   "id": "78d890b9c2",
+   "arquivo": "img/78d890b9c2.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "terraço de cobertura",
+    "pôr do sol dourado",
+    "tesoura dourada cortando cartão de crédito",
+    "corrente quebrada",
+    "moedas de ouro",
+    "alívio",
+    "vitória",
+    "quitar dívida",
+    "sair das dívidas",
+    "virada"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, triumphant and relieved, cutting a giant credit card in half with huge golden scissors, broken iron chain falling from his ankle, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, luxury penthouse terrace at golden sunset with the city skyline, gold coins shining on a marble table, warm golden light, hopeful mood, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-14",
+   "usos": [
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_noite"
+    }
+   ]
+  },
+  {
+   "id": "56210a8117",
+   "arquivo": "img/56210a8117.jpg",
+   "tipo": "app_fundo",
+   "premium": true,
+   "tags": [
+    "terraço de cobertura",
+    "pôr do sol dourado",
+    "céu vazio em cima",
+    "personagem pequeno embaixo apontando para cima",
+    "piscina de borda infinita",
+    "palmeiras",
+    "cidade",
+    "fundo da tela do app",
+    "CTA"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling and pointing up with one gloved hand, VERY WIDE SHOT, the character is tiny, full body, standing at the very bottom of the frame occupying only the lowest quarter of the image, character standing in the lower half of the frame, empty golden sunset sky in the upper half and middle, luxury penthouse terrace with infinity pool edge and palm trees at the bottom, city skyline far away on the horizon, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-14",
+   "usos": [
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_noite"
     }
    ]
   }
