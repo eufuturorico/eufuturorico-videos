@@ -919,9 +919,11 @@ h3{font-size:17px;letter-spacing:-.01em}
   }
   ls.set('efr.ori', JSON.stringify(ori));
   const enviado = {};
+  // Navegador automatizado (verificadores de link, prévias, testes) com user-agent comum: conta à parte como "robo.<origem>".
+  const robo = (() => { try { return navigator.webdriver === true || /HeadlessChrome|Lighthouse|PTST|Chrome-Lighthouse/i.test(navigator.userAgent) || (outerWidth === 0 && outerHeight === 0) || !(navigator.languages && navigator.languages.length) || innerHeight > 1600; } catch (x) { return false; } })();
   const ev = e => {
     if (enviado[e]) return; enviado[e] = 1;
-    const body = JSON.stringify({ e, s: [ori.s, ori.m, ori.c].filter(Boolean).join('.'), v: vid });
+    const body = JSON.stringify({ e, s: (robo ? 'robo.' : '') + [ori.s, ori.m, ori.c].filter(Boolean).join('.'), v: vid });
     try { if (navigator.sendBeacon && navigator.sendBeacon('/api/evento', new Blob([body], { type: 'text/plain' }))) return; } catch (x) {}
     fetch('/api/evento', { method: 'POST', body, keepalive: true }).catch(() => {});
   };
