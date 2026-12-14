@@ -1392,9 +1392,10 @@ function precoHTML(a, r) {
   </section>`;
 }
 let resTab = 'analise', resKey = '';
-const cPvp = v => !isFinite(v) || v <= 0 ? '' : v <= 1 ? 'g' : v > 3 ? 'r' : '';
-const cDy = v => !isFinite(v) ? '' : v >= 0.06 ? 'g' : '';
-const cPay = v => !isFinite(v) ? '' : v >= 0.25 && v <= 0.8 ? 'g' : v > 1 || v < 0 ? 'r' : '';
+const cPvp = v => !isFinite(v) ? '' : v <= 0 ? 'r' : v <= 1 ? 'g' : v > 3 ? 'r' : 'y';
+const cDy = v => !isFinite(v) ? '' : v >= 0.06 ? 'g' : v >= 0.03 ? 'y' : 'r';
+const cPay = v => !isFinite(v) ? '' : v >= 0.25 && v <= 0.8 ? 'g' : v > 1 || v < 0 ? 'r' : 'y';
+const indLeg = () => `<div class="ileg" aria-label="Legenda das cores"><span><i class="g"></i>bom</span><span><i class="y"></i>atenção</span><span><i class="r"></i>ruim</span><span><i class="n"></i>só informação</span></div>`;
 const cPos = v => !isFinite(v) ? '' : v > 0 ? 'g' : v < 0 ? 'r' : '';
 const ckc = (r, k) => { const c = r.c.find(z => z.k === k); return c ? (c.ok ? 'g' : 'r') : ''; };
 document.addEventListener('focusin', e => { const sb = e.target.closest && e.target.closest('.sbar'); if (sb) sb.classList.add('open'); });
@@ -1577,6 +1578,7 @@ function resultHTML(a) {
   </div>
   ${simPane({ key: 'acao:' + a.code, code: a.code || 'Ação', nome: a.code || 'Esta ação', preco: a.price, dy: r.dyU, g: r.cres, gTxt: 'estimada: ' + pct(r.cres) + ' de crescimento', notaIR: 'Dividendos sem desconto de IR (isentos para pessoa física até o limite mensal da lei); o IR de 15% sobre o ganho na venda não foi descontado.' })}
   <div class="stack" data-rp="ind"${resTab === 'ind' ? '' : ' hidden'}>
+  ${indLeg()}
   <div class="metrics4">
     <div><span class="tiny muted">P/L ${iB('pl')}</span><b class="num ${ckc(r, 'pl')}">${x(r.pl)}</b></div>
     <div><span class="tiny muted">P/VP ${iB('pvp')}</span><b class="num ${cPvp(r.pvp)}">${x(r.pvp, 2)}</b></div>
@@ -1592,7 +1594,7 @@ function resultHTML(a) {
   <div class="metrics4">
     <div><span class="tiny muted">LPA ${iB('lpa')}</span><b class="num ${cPos(a.lpa)}">${brl(a.lpa)}</b></div>
     <div><span class="tiny muted">VPA ${iB('vpa')}</span><b class="num ${cPos(a.vpa)}">${brl(a.vpa)}</b></div>
-    <div><span class="tiny muted">Cresc. ${iB('cres')}</span><b class="num ${r.cres > 0 ? 'g' : r.cres < 0 ? 'r' : ''}">${pct(r.cres)}</b></div>
+    <div><span class="tiny muted">Cresc. ${iB('cres')}</span><b class="num ${r.cres > 0 ? 'g' : r.cres < 0 ? 'r' : 'y'}">${pct(r.cres)}</b></div>
     <div><span class="tiny muted">Valor ${iB('vmerc')}</span><b class="num">${draft.src && draft.src.valor_mercado ? brlK(draft.src.valor_mercado) : '—'}</b></div>
   </div>
   ${draft.src ? `<p class="tiny dim" style="text-align:center">CVM balanço ${esc(draft.src.periodo)} · B3 ${dBRs(DATA.data_cotacao)} · Selic Banco Central</p>` : ''}
@@ -1742,15 +1744,16 @@ function fiiResult(c, q) {
   </div>
   ${simPane({ key: 'fii:' + c, code: c, nome: c, preco: q.preco, dy: q.dy || 0, g: isFinite(r.vpv) ? Math.max(-0.1, Math.min(0.1, r.vpv)) : 0, gTxt: 'patrimônio por cota: ' + (isFinite(r.vpv) ? pct(r.vpv) : '—') + ' no ano', notaIR: 'Rendimento de FII isento de IR para pessoa física nas condições da lei; o IR de 20% sobre o ganho na venda não foi descontado.' })}
   <div class="stack" data-rp="ind"${resTab === 'ind' ? '' : ' hidden'}>
+  ${indLeg()}
   <div class="metrics4">
     <div><span class="tiny muted">Tipo ${iB('ftipo')}</span><b>${esc(q.tipo)}</b></div>
     <div><span class="tiny muted">Cotistas ${iB('cotistas')}</span><b class="num">${nf(q.cotistas, 0)}</b></div>
     <div><span class="tiny muted">Patrimônio ${iB('plfii')}</span><b class="num">${brlK(q.pl)}</b></div>
-    ${q.vacancia != null && q.vacancia <= 0.5 ? `<div><span class="tiny muted">Vacância ${iB('fvac')}</span><b class="num ${q.vacancia <= 0.1 ? 'g' : q.vacancia > 0.15 ? 'r' : ''}">${pct(q.vacancia, 0)}</b></div>` : `<div><span class="tiny muted">Paga/mês ${iB('fpaga')}</span><b class="num ${ckc(r, 'fdy')}">${rc(r.mes)}</b></div>`}
+    ${q.vacancia != null && q.vacancia <= 0.5 ? `<div><span class="tiny muted">Vacância ${iB('fvac')}</span><b class="num ${q.vacancia <= 0.1 ? 'g' : q.vacancia > 0.15 ? 'r' : 'y'}">${pct(q.vacancia, 0)}</b></div>` : `<div><span class="tiny muted">Paga/mês ${iB('fpaga')}</span><b class="num ${ckc(r, 'fdy')}">${rc(r.mes)}</b></div>`}
   </div>
   <div class="metrics4">
     <div><span class="tiny muted">Cota ${iB('cota')}</span><b class="num">${brl(q.preco)}</b></div>
-    <div><span class="tiny muted">VP/cota ${iB('fpvp')}</span><b class="num ${q.vp >= q.preco ? 'g' : ''}">${brl(q.vp)}</b></div>
+    <div><span class="tiny muted">VP/cota ${iB('fpvp')}</span><b class="num ${q.vp >= q.preco ? 'g' : q.vp > 0 ? 'r' : ''}">${brl(q.vp)}</b></div>
     <div><span class="tiny muted">P/VP ${iB('fpvp')}</span><b class="num ${ckc(r, 'fpvp')}">${x(q.pvp, 2)}</b></div>
     <div><span class="tiny muted">Liquidez ${iB('fliq')}</span><b class="num ${ckc(r, 'fliq')}">${brlK(q.liq)}</b></div>
   </div>
@@ -1959,6 +1962,7 @@ function euaResult(c, q) {
   </div>
   ${simPane({ key: 'eua:' + c, code: c, nome: c, preco: q.preco * (isFinite(fx) ? fx : 5), precoUS: q.preco, fx: isFinite(fx) ? fx : 5, dy: r.dyU, g: r.cres, gTxt: 'estimada: ' + pct(r.cres) + ' de crescimento', retencao: 0.3, notaIR: 'Dividendos já com os 30% de imposto retidos nos EUA; o IR sobre o ganho na venda não foi descontado.' })}
   <div class="stack" data-rp="ind"${resTab === 'ind' ? '' : ' hidden'}>
+  ${indLeg()}
   <div class="metrics4">
     <div><span class="tiny muted">P/L ${iB('pl')}</span><b class="num ${ckc(r, 'pl')}">${x(r.pl)}</b></div>
     <div><span class="tiny muted">P/VP ${iB('pvp')}</span><b class="num ${cPvp(r.pvp)}">${x(r.pvp, 2)}</b></div>
