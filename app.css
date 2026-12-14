@@ -1265,3 +1265,9 @@ body::before{will-change:transform;transform:translateZ(0)}
 .rd-mail{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid rgba(255,255,255,.06);background:none;color:var(--muted);font:500 13px var(--body,Inter),sans-serif;cursor:pointer}
 .rd-mail em{font-style:normal;color:var(--ouro);font-weight:600}
 .rd-i i.b{background:var(--ouro)}
+
+/* ---------- Fundo mais escuro (14/12/2026) ---------- */
+:root{--noite:#05071A}
+html{background:#04060F}
+body::before{background:radial-gradient(120% 60% at 100% -10%,rgba(91,124,255,.13),transparent 60%),radial-gradient(90% 50% at -10% 0%,rgba(245,193,61,.06),transparent 55%)}
+.sheet-card{background:#0B1030}
