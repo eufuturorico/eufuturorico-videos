@@ -2478,6 +2478,10 @@
     {
      "data": "2026-12-06",
      "video": "2026-12-06_manha"
+    },
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_manha_tiktok"
     }
    ]
   },
@@ -3153,6 +3157,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_ranking"
+    },
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_manha"
     }
    ]
   },
@@ -3502,6 +3510,10 @@
     {
      "data": "2026-12-12",
      "video": "2026-12-12_noite"
+    },
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_manha"
     }
    ]
   },
@@ -4420,6 +4432,113 @@
     {
      "data": "2026-12-13",
      "video": "2026-12-13_noite"
+    }
+   ]
+  },
+  {
+   "id": "b2465427b7",
+   "arquivo": "img/b2465427b7.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "fábrica de remédios",
+    "linha de produção",
+    "caixas de remédio",
+    "etiqueta de preço dourada rasgada",
+    "susto",
+    "surpresa",
+    "ação barata",
+    "preço justo",
+    "Hypera",
+    "farmacêutica",
+    "Engov",
+    "gancho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jumping with an exaggerated shocked and excited face, mouth wide open, pointing at a GIANT blank smooth golden price tag with no writing hanging above him, torn in half with a glowing gap, inside a huge gleaming modern pharmaceutical factory, long conveyor belts carrying thousands of small blank white medicine boxes and blister packs, stainless steel machines, workers in white lab coats and hairnets, warm golden light beams, sparkles of gold dust, low heroic camera angle, VERY WIDE SHOT from far away, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-14",
+   "usos": [
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_manha"
+    }
+   ]
+  },
+  {
+   "id": "69c5c60889",
+   "arquivo": "img/69c5c60889.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "farmácia de luxo",
+    "balcão de mármore",
+    "prateleiras de remédios",
+    "clientes brasileiros",
+    "moedas de ouro",
+    "notas de real",
+    "dividendos",
+    "Réveillon",
+    "ganho",
+    "Hypera",
+    "farmacêutica"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling proudly behind a polished marble pharmacy counter, a small stack of golden coins and Brazilian real banknotes on the counter in the foreground, a luxurious bright Brazilian drugstore with tall wooden shelves full of colorful blank medicine boxes, everyday Brazilian customers in summer clothes waiting in line, New Year's Eve white and gold decorations, warm golden light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-14",
+   "usos": [
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_manha"
+    }
+   ]
+  },
+  {
+   "id": "d4188dfc09",
+   "arquivo": "img/d4188dfc09.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "laboratório farmacêutico de luxo",
+    "controle de qualidade",
+    "lupa dourada",
+    "checks azuis em holograma",
+    "critérios",
+    "filtro",
+    "análise",
+    "confiança",
+    "fundo da demo do app",
+    "farmacêutica"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, confident smile, holding a big golden magnifying glass and pointing up, standing small at the very bottom of the frame, inside a luxurious modern pharmaceutical quality control laboratory, glass walls, rows of gleaming stainless steel machines and blank white medicine boxes on a gold-trimmed conveyor, scientists in white coats in the background, four glowing blue holographic check marks floating, character standing in the lower third of the frame, the upper half is clean softly blurred lab ceiling with warm golden light, VERY WIDE SHOT, the character is seen full body and SMALL, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-14",
+   "usos": [
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_manha"
+    }
+   ]
+  },
+  {
+   "id": "6ad210bb12",
+   "arquivo": "img/6ad210bb12.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "noite fria com chuva",
+    "praça do centro financeiro",
+    "régua dourada gigante",
+    "barra alta",
+    "pilha de moedas não alcança",
+    "retorno abaixo da régua",
+    "Selic",
+    "risco",
+    "preocupação",
+    "luz azulada"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried face, standing in the rain at night next to a GIANT golden measuring ruler like a high jump bar with a bar set very high, a short stack of golden coins below the bar clearly not reaching it, rainy cobblestone financial district square with classic stone columns building, umbrellas, cold bluish street light, reflections on wet ground, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-14",
+   "usos": [
+    {
+     "data": "2026-12-14",
+     "video": "2026-12-14_manha"
     }
    ]
   }
