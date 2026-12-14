@@ -1284,6 +1284,6 @@ body::before{background:radial-gradient(120% 60% at 100% -10%,rgba(91,124,255,.1
 .rgb-leg span{display:inline-flex;align-items:center;gap:6px}.rgb-leg>span>i{width:10px;height:10px;border-radius:3px}
 .rgb-leg>span>i.dy{background:#2BD68F}.rgb-leg>span>i.cr{background:#F5C13D}.rgb-leg>span>i.rg{width:3px;height:12px;background:#fff;border-radius:2px}
 @keyframes rgbIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ani .rgb-bar i.dy{animation:rgbIn .7s cubic-bezier(.2,.8,.2,1) both}
-.ani .rgb-bar i.cr{animation:rgbIn .6s cubic-bezier(.2,.8,.2,1) .55s both}
+.ani .rgb-bar i.dy{animation:rgbIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(250ms - var(--el,0ms))}
+.ani .rgb-bar i.cr{animation:rgbIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(800ms - var(--el,0ms))}
 @media (prefers-reduced-motion:reduce){.ani .rgb-bar i{animation:none}}
