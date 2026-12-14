@@ -1327,6 +1327,17 @@ function grahamAviso(a, r, setor) {
   if (a.fin) return { k: 'fin', t: 'Banco ou seguradora', d: 'Aqui o Graham funciona bem: o patrimônio é quase todo dinheiro e títulos, fácil de medir.' };
   return null;
 }
+function mbcHTML(price, val, F) {
+  if (!val.length) return '';
+  const curto = { graham: 'Graham', grahamrev: 'Graham rev.', bazin: 'Bazin' };
+  const mx = Math.max(price, ...val.map(m => m[2])) * 1.08, W = v => Math.max(3, Math.min(100, v / mx * 100)).toFixed(1);
+  const L = [['Hoje', 'hj', price], ...val.map(m => [curto[m[1]] || m[0], price < m[2] ? 'g' : 'r', m[2]])];
+  return `<div class="mbc" role="img" aria-label="Preço de hoje comparado ao preço justo de cada método">
+    <div class="mbc-ln" style="grid-row:1/${L.length + 1}"><em style="left:${W(price)}%"></em></div>
+    ${L.map(([n, c, v], j) => `<span class="mbc-n${c === 'hj' ? ' hj' : ''}" style="grid-row:${j + 1}">${n}</span><div class="mbc-t" style="grid-row:${j + 1}"><i class="${c}" style="width:${W(v)}%;--j:${j}"></i></div><b class="mbc-v ${c}" style="grid-row:${j + 1}">${F(v)}</b>`).join('')}
+    <p class="mbc-leg" style="grid-row:${L.length + 1}"><span><i class="g"></i>preço justo acima de hoje</span><span><i class="r"></i>abaixo de hoje</span><span><i class="ln"></i>preço de hoje</span></p>
+  </div>`;
+}
 function metodosHTML(price, a, r, o) {
   const F = o.fmt, y = o.y;
   const cicl = o.setor && CICLICOS.test(o.setor), gG = Math.min(r.cres, cicl ? 0.04 : 0.08);
@@ -1344,6 +1355,7 @@ function metodosHTML(price, a, r, o) {
     : `<p class="mt-c y">◐ ${abaixo} de ${val.length} métodos veem desconto. Quando eles discordam, pese mais os 4 critérios.</p>`;
   return `<section class="card mts">
     <div class="row between"><h3 style="font-size:15px">Preço justo por ${M.length} métodos</h3><span class="tiny muted">compare</span></div>
+    ${mbcHTML(price, val, F)}
     ${M.map(([n, k, v, d]) => { const ok = isFinite(v) && v > 0, m = ok ? 1 - price / v : NaN; return `<div class="mt-r"><span><b>${n} ${iB(k)}</b><small>${d}</small></span><b class="num">${ok ? F(v) : '—'}</b><em class="num ${ok ? (m > 0 ? 'g' : 'r') : ''}">${ok ? (m > 0 ? '−' : '+') + pct(Math.abs(m), 0) : 'n/a'}</em></div>`; }).join('')}
     ${cons}
     ${av ? `<div class="mt-av ${av.k}"><b>${av.k === 'fin' ? '✔' : '⚠'} ${av.t}</b><p>${av.d}</p></div>` : ''}

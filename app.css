@@ -1287,3 +1287,24 @@ body::before{background:radial-gradient(120% 60% at 100% -10%,rgba(91,124,255,.1
 .ani .rgb-bar i.dy{animation:rgbIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(250ms - var(--el,0ms))}
 .ani .rgb-bar i.cr{animation:rgbIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(800ms - var(--el,0ms))}
 @media (prefers-reduced-motion:reduce){.ani .rgb-bar i{animation:none}}
+
+/* ---------- Gráfico de barras dos métodos de preço justo (14/12/2026) ---------- */
+.mbc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px 10px;margin:12px 0 6px}
+.mbc-n{grid-column:1;font-size:12px;color:var(--muted);white-space:nowrap}.mbc-n.hj{color:var(--txt);font-weight:600}
+.mbc-t{grid-column:2;position:relative;height:12px;border-radius:12px;background:rgba(255,255,255,.06)}
+.mbc-t i{position:absolute;left:0;top:0;bottom:0;border-radius:12px;transform-origin:left}
+.mbc-t i.hj{background:linear-gradient(90deg,#9AA3C7,#F4F6FF)}
+.mbc-t i.g{background:linear-gradient(90deg,#1FB877,#5BF0B0)}
+.mbc-t i.r{background:linear-gradient(90deg,#C8324F,#FF6F8A)}
+.mbc-v{grid-column:3;font:600 12.5px var(--body);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mbc-v.g{color:var(--verde)}.mbc-v.r{color:var(--vermelho)}.mbc-v.hj{color:var(--txt)}
+.mbc-ln{grid-column:2;align-self:stretch;position:relative;pointer-events:none;z-index:1}
+.mbc-ln em{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed rgba(255,255,255,.7);margin-left:-1px}
+.mbc-leg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 0;font-size:11px;color:var(--dim)}
+.mbc-leg span{display:inline-flex;align-items:center;gap:5px}.mbc-leg i{width:10px;height:10px;border-radius:3px}
+.mbc-leg i.g{background:#2BD68F}.mbc-leg i.r{background:#FF5C7A}.mbc-leg i.ln{width:0;height:12px;border-left:2px dashed rgba(255,255,255,.7);border-radius:0}
+@keyframes mbcIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mbcLn{from{opacity:0}to{opacity:1}}
+.ani .mbc-t i{animation:mbcIn .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + var(--j,0) * 110ms + 300ms - var(--el,0ms))}
+.ani .mbc-ln em{animation:mbcLn .4s ease-out both;animation-delay:calc(var(--i,0) * 70ms + 900ms - var(--el,0ms))}
+@media (prefers-reduced-motion:reduce){.ani .mbc-t i,.ani .mbc-ln em{animation:none}}
