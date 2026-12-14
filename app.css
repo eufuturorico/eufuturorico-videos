@@ -1262,3 +1262,6 @@ body::before{will-change:transform;transform:translateZ(0)}
 .sd-r p b{font-weight:600}
 .sd-r p span{text-align:right;color:var(--txt)}
 .sd-r small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:2px}
+.rd-mail{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid rgba(255,255,255,.06);background:none;color:var(--muted);font:500 13px var(--body,Inter),sans-serif;cursor:pointer}
+.rd-mail em{font-style:normal;color:var(--ouro);font-weight:600}
+.rd-i i.b{background:var(--ouro)}

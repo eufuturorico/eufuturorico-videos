@@ -38,6 +38,7 @@ async function loadData() {
     try { localStorage.setItem(KEY + '.dados', JSON.stringify(DATA)); } catch (e) { }
   } catch (e) { /* sem internet: usa a última cópia salva */ }
   if (applyData()) save();
+  alertSync();
   agendaRender();
 }
 function applyData() {
@@ -837,6 +838,7 @@ function moveTabInd() {
 }
 addEventListener('resize', () => requestAnimationFrame(moveTabInd));
 function bindHome() {
+  const ag = $('#altog'); if (ag) ag.onclick = () => { S.settings.alertaEmail = S.settings.alertaEmail === false; save(); alertSync(true); toast(S.settings.alertaEmail ? '📧 Você vai receber por e-mail o que mudar na sua lista.' : 'Alertas por e-mail desligados.'); render(); };
   const mk = document.querySelector('.mkt-s'); if (mk) { mk.scrollLeft = MKT.pos; MKT.esperado = mk.scrollLeft; }
   document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => { opT = b.dataset.opt; render(); });
   document.querySelectorAll('[data-nwt]').forEach(b => b.onclick = () => { notT = b.dataset.nwt; notN = 5; render(); });
@@ -2292,10 +2294,19 @@ function viewComparar() {
 }
 
 /* ---------- RADAR DA MINHA LISTA ---------- */
+const radarCodes = () => [...new Set([...S.analyses.map(s => (s.code || '').toUpperCase()), ...S.assets.filter(a => a.type === 'Ação').map(a => (a.code || '').toUpperCase())])].filter(c => Q(c));
+function alertSync(forcar) {
+  if (!DATA || !DATA.acoes || !SES || !SES.token || !tokOk(SES.token)) return;
+  const tickers = radarCodes().sort(), on = S.settings.alertaEmail !== false, k = tickers.join(',') + '|' + on + '|' + today();
+  let ult = ''; try { ult = localStorage.getItem('efr.alsync') || ''; } catch (e) {}
+  if (!forcar && ult === k) return;
+  api('alertas', { tickers, on }, SES.token).then(r => { if (r.ok) try { localStorage.setItem('efr.alsync', k); } catch (e) {} });
+}
 function radarCard() {
-  if (!DATA || !DATA.acoes || !S.analyses.length) return '';
+  if (!DATA || !DATA.acoes) return '';
+  const codes = radarCodes(); if (!codes.length) return '';
   const dia = DATA.data_cotacao, atual = {};
-  for (const s of S.analyses) { const q = Q(s.code); if (!q) continue; const r = analyze(aFromQ(q)); atual[s.code] = { ok: r.okN === 4, k: r.kp, p: q.preco }; }
+  for (const c of codes) { const q = Q(c); const r = analyze(aFromQ(q)); atual[c] = { ok: r.okN === 4, k: r.kp, p: q.preco, bal: q.periodo || '' }; }
   if (!S.radar || S.radar.dia !== dia) { S.radar = { dia, base: S.radar ? S.radar.atual : null, atual }; save(); }
   else S.radar.atual = atual;
   const base = S.radar.base, mud = [];
@@ -2306,13 +2317,15 @@ function radarCard() {
     if (v.k !== b.k && (v.k === 'b' || v.k === 'c')) mud.push([v.k === 'b' ? 'g' : 'r', c, v.k === 'b' ? 'ficou barata' : 'ficou cara']);
     const d = b.p ? v.p / b.p - 1 : 0;
     if (Math.abs(d) >= 0.05) mud.push([d > 0 ? 'g' : 'r', c, `${d > 0 ? 'subiu' : 'caiu'} ${pct(Math.abs(d), 1)} no último pregão`]);
+    if (v.bal && b.bal && v.bal !== b.bal) mud.push(['b', c, 'publicou o balanço do ' + v.bal]);
   }
   const n = Object.keys(atual).length;
   return `<section class="card radar">
     <div class="row between"><h3>Radar da sua lista</h3><span class="tiny muted">B3 ${dBRs(dia)}</span></div>
-    ${!base ? `<p class="small muted">A partir do próximo pregão, aqui aparece o que mudou nas ${n} ações da sua lista: quem entrou ou saiu do filtro, ficou barata ou cara.</p>`
+    ${!base ? `<p class="small muted">A partir do próximo pregão, aqui aparece o que mudou nas ${n} ações da sua lista e da sua carteira: quem entrou ou saiu do filtro, ficou barata ou cara, subiu ou caiu forte e publicou balanço novo.</p>`
       : mud.length ? `<div class="rd">${mud.slice(0, 4).map(([cor, c, t]) => `<button class="rd-i" data-rkc="${c}"><i class="${cor}"></i><b>${c}</b><span class="small muted">${t}</span></button>`).join('')}</div>`
-      : `<p class="small muted">Nada mudou nas ${n} ações da sua lista desde o último pregão.</p>`}
+      : `<p class="small muted">Nada mudou nas ${n} ações da sua lista e carteira desde o último pregão.</p>`}
+    <button class="rd-mail" id="altog"><span>${S.settings.alertaEmail !== false ? '📧 Alertas por e-mail ligados' : '📭 Alertas por e-mail desligados'}</span><em>${S.settings.alertaEmail !== false ? 'desligar' : 'ligar'}</em></button>
   </section>`;
 }
 
