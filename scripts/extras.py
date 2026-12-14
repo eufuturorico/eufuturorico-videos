@@ -689,6 +689,14 @@ def graficos():
         json.dump(obj, open(f'data/g/{c}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
         n += 1
     print('gráficos', n, 'com preço', len(px), 'com anos', len(anos), file=sys.stderr)
+    resumo = {}
+    for c, a in anos.items():
+        L = [v for _, v in sorted(a.get('lucro') or []) if v is not None]
+        P = [v for _, v in sorted(a.get('proventos') or []) if v is not None]
+        if L:
+            resumo[c] = [sum(1 for v in L if v > 0), len(L), sum(1 for v in P if abs(v) > 0)]
+    if resumo:
+        json.dump({'gerado': TODAY.isoformat(), 'a': resumo}, open('data/anos.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     for t in ('PETR4', 'MXRF11'):
         try:
             print(t, open(f'data/g/{t}.json').read()[:400], file=sys.stderr)

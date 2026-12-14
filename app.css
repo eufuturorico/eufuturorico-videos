@@ -1346,3 +1346,15 @@ body::before{background:radial-gradient(120% 60% at 100% -10%,rgba(91,124,255,.1
 .pq12-l li.g::before{background:var(--verde)}.pq12-l li.r::before{background:var(--vermelho)}.pq12-l li.y::before{background:var(--ouro)}
 .pq12w{display:contents}
 .ani .pq12w>section{animation:aniUp .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms - var(--el,0ms))}
+
+/* ---------- Ranking: só empresas confiáveis (14/12/2026) ---------- */
+.rkconf{display:grid;gap:8px;padding:12px}
+.rkconf .tiny{margin:0;line-height:1.45}
+.cfc{display:grid;gap:8px}
+.cfc-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.cfc-h b{font-size:14.5px;font-weight:600}.cfc-h span{font-size:12px;color:var(--dim)}
+.cfc.ok .cfc-h b{color:var(--verde)}.cfc.no .cfc-h b{color:var(--ouro)}
+.cfc ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.cfc li{position:relative;padding-left:20px;font-size:12.5px;color:var(--muted);line-height:1.4}
+.cfc li::before{position:absolute;left:0;top:0;font-weight:700}
+.cfc li.g::before{content:"✓";color:var(--verde)}.cfc li.r::before{content:"✕";color:var(--vermelho)}
+.cfc p{margin:0}

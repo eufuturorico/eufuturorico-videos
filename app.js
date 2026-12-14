@@ -23,12 +23,12 @@ try { DATA = JSON.parse(localStorage.getItem(KEY + '.dados') || 'null'); } catch
 let rTimer = 0;
 function agendaRender() { clearTimeout(rTimer); rTimer = setTimeout(() => { if (S.onboarded && authed()) render(); }, 80); }
 let dadosPedidos = false;
-function carregaDados() { if (dadosPedidos) return; dadosPedidos = true; loadData(); setTimeout(() => loadExtra('fiis'), 900); setTimeout(() => ['noticias', 'rf', 'eua'].forEach(k => { if (EXTRA[k]) loadExtra(k); }), 1500); }
+function carregaDados() { if (dadosPedidos) return; dadosPedidos = true; loadData(); setTimeout(() => loadExtra('fiis'), 900); setTimeout(() => loadExtra('anos'), 600); setTimeout(() => ['noticias', 'rf', 'eua'].forEach(k => { if (EXTRA[k]) loadExtra(k); }), 1500); }
 let extraVisto = Date.now();
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   if (Date.now() - extraVisto < 20 * 60 * 1000) return; extraVisto = Date.now();
-  for (const k of ['noticias', 'rf', 'eua', 'fiis']) if (EXTRA[k]) { EXTRA_LOAD[k] = 0; loadExtra(k); }
+  for (const k of ['noticias', 'rf', 'eua', 'fiis', 'anos']) if (EXTRA[k]) { EXTRA_LOAD[k] = 0; loadExtra(k); }
 });
 async function loadData() {
   try {
@@ -751,7 +751,7 @@ function oportunidades() {
   for (const k of ['fiis', 'eua', 'rf']) if (!EXTRA[k]) loadExtra(k);
   let rows = '', vazio = 'Carregando…';
   const row = (attr, c, nome, v, sub, k) => `<button class="op-r" ${attr}><span class="op-c">${c}</span><span class="op-n"><b>${esc(nome)}</b><small>${sub}</small></span>${k ? `<span class="kp kp-${k}">${KP_T[k].replace('Sem preço justo', 'n/d').replace('Preço justo', 'Justa')}</span>` : '<span></span>'}<b class="num g">${v}</b></button>`;
-  if (opT === 'acoes' && DATA && DATA.acoes) rows = rankingDados().filter(k => k.r.okN === 4).sort((a, b) => (b.r.kp === 'b') - (a.r.kp === 'b') || b.r.ret - a.r.ret).filter((k, i, arr) => arr.findIndex(z => z.c.slice(0, 4) === k.c.slice(0, 4)) === i).slice(0, 3).map(k => row(`data-hop="acoes|${k.c}"`, k.c, (k.q.nome || '').split(' ').slice(0, 2).join(' ').replace(/[,.&-]+$/, '').trim(), pct(k.r.ret), 'retorno esperado/ano', k.r.kp)).join('');
+  if (opT === 'acoes' && DATA && DATA.acoes) rows = rankingDados().filter(k => k.r.okN === 4 && k.cf.ok).sort((a, b) => (b.r.kp === 'b') - (a.r.kp === 'b') || b.r.ret - a.r.ret).filter((k, i, arr) => arr.findIndex(z => z.c.slice(0, 4) === k.c.slice(0, 4)) === i).slice(0, 3).map(k => row(`data-hop="acoes|${k.c}"`, k.c, (k.q.nome || '').split(' ').slice(0, 2).join(' ').replace(/[,.&-]+$/, '').trim(), pct(k.r.ret), 'retorno esperado/ano', k.r.kp)).join('');
   if (opT === 'eua' && EXTRA.eua) rows = euaTodos().filter(k => k.r.okN === 4).sort((a, b) => (b.r.kp === 'b') - (a.r.kp === 'b') || b.r.ret - a.r.ret).slice(0, 3).map(k => row(`data-hop="eua|${k.c}"`, k.c, k.q.nome.split(' ').slice(0, 2).join(' ').replace(/[,.&-]+$/, ''), pct(k.r.ret), 'retorno esperado/ano', k.r.kp)).join('');
   if (opT === 'fiis' && EXTRA.fiis) rows = fiiTodos().filter(k => k.r.okN === 4).sort((a, b) => b.q.dy - a.q.dy).slice(0, 3).map(k => row(`data-hop="fiis|${k.c}"`, k.c, k.q.tipo + ' · P/VP ' + x(k.q.pvp, 2), pct(k.q.dy), 'rende/ano, isento de IR', null)).join('');
   if (opT === 'rf' && EXTRA.rf) {
@@ -1572,6 +1572,7 @@ function resultHTML(a) {
   ${alertasHTML(a, r)}
   ${isFinite(a.price) && a.price > 0 && (a.lpa > 0) ? metodosHTML(a.price, a, r, { fmt: v => brl(v), y: juroLongoBR(), bazin: true, setor: draft.src && draft.src.setor, pz: pzAcao(r, a.price) }) : precoHTML(a, r)}
   <div class="critgrid">${r.c.map(c => `<div class="cg ${c.ok ? 'ok' : 'no'}">${iB(c.k)}<span>${c.ok ? '✓' : '✕'}</span><div><p class="tiny">${c.n.replace('ROE de pelo menos', 'ROE ≥').replace('Dívida até', 'Dívida ≤').replace(' o EBITDA', '').replace('P/L entre 3 e', 'P/L 3 a').replace('Retorno acima de', 'Retorno >').replace('Dívida: não se aplica', 'Dívida: n/a')}</p><b class="num">${c.v}</b></div></div>`).join('')}</div>
+  ${draft.src && a.code && Q(a.code) ? confHTML(a.code, Q(a.code), r) : ''}
   <div class="pq12w">${draft.src && a.code ? (GRF[a.code] === undefined ? (loadG(a.code), '') : porqueMoveu(a.code, GRF[a.code])) : ''}</div>
   ${saudeHTML(a.code)}
   <button class="btn" id="asave">Salvar na minha lista</button>
@@ -1629,13 +1630,13 @@ function viewAnalisar() {
 /* ---------- OUTROS INVESTIMENTOS: FIIs, RENDA FIXA E EUA ---------- */
 let anTipo = 'acoes';
 const EXTRA = {}, EXTRA_LOAD = {};
-for (const k of ['fiis', 'rf', 'eua', 'noticias']) { try { EXTRA[k] = JSON.parse(localStorage.getItem(KEY + '.' + k) || 'null'); } catch (e) { EXTRA[k] = null; } }
+for (const k of ['fiis', 'rf', 'eua', 'noticias', 'anos']) { try { EXTRA[k] = JSON.parse(localStorage.getItem(KEY + '.' + k) || 'null'); } catch (e) { EXTRA[k] = null; } }
 async function loadExtra(k) {
   if (EXTRA_LOAD[k]) return; EXTRA_LOAD[k] = 1;
   try { const r = await fetch('data/' + k + '.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); EXTRA[k] = await r.json(); try { localStorage.setItem(KEY + '.' + k, JSON.stringify(EXTRA[k])); } catch (e) { } }
   catch (e) { EXTRA_LOAD[k] = 0; }
   if (k === 'fiis' && precosFII()) save();
-  if (['analisar', 'carteira', 'inicio', 'mais', 'plano'].includes(route)) agendaRender();
+  if (['analisar', 'carteira', 'inicio', 'mais', 'plano', 'ranking'].includes(route)) agendaRender();
 }
 function precosFII() { const F = EXTRA.fiis && EXTRA.fiis.fiis; if (!F) return false; let ch = false; for (const a of S.assets) { const q = F[(a.code || '').toUpperCase()]; if (q && q.preco && a.price !== q.preco) { a.price = q.preco; ch = true; } } return ch; }
 const QF = c => EXTRA.fiis && EXTRA.fiis.fiis ? EXTRA.fiis.fiis[(c || '').toUpperCase().trim()] : null;
@@ -2260,7 +2261,7 @@ function contasCard(full) {
 /* ---------- AÇÕES QUE CABEM NO BOLSO ---------- */
 let bolsoV = null;
 function bolsoBase() { const m = monthTotals(curMonth).sobra; return Math.max(0, Math.round(m > 0 ? m : avgSobra())); }
-function bolsoLista(v) { return rankingDados().filter(k => k.r.okN === 4 && k.q.preco <= v).sort((a, b) => b.r.ret - a.r.ret); }
+function bolsoLista(v) { return rankingDados().filter(k => k.r.okN === 4 && (!rkConf || k.cf.ok) && k.q.preco <= v).sort((a, b) => b.r.ret - a.r.ret); }
 function bolsoCard() {
   if (!DATA || !DATA.acoes) return '';
   const v = bolsoBase(); if (!(v >= 5)) return '';
@@ -2270,25 +2271,47 @@ function bolsoCard() {
 
 /* ---------- RANKING DO FILTRO ---------- */
 let rkF = 'passam', rkN = 10, RK_MEMO = null;
+/* empresa confiável: lucro em todos os anos, porte, liquidez, dividendos frequentes e lucro recorrente */
+const CONF_MIN = { mcap: 2e9, vol: 5e6 };
+function confia(c, q, r) {
+  const A = EXTRA.anos && EXTRA.anos.a ? EXTRA.anos.a[c] : null;
+  const t = [
+    ['lucro', A ? A[1] >= 4 && A[0] === A[1] && q.lucro_12m > 0 : q.lucro_12m > 0, A ? (A[0] === A[1] ? `Lucro em todos os últimos ${A[1]} anos` : `Prejuízo em ${A[1] - A[0]} dos últimos ${A[1]} anos`) : 'Lucro nos últimos 12 meses'],
+    ['porte', q.valor_mercado >= CONF_MIN.mcap, `Vale ${brlK(q.valor_mercado)} na bolsa (mínimo R$ 2 bi)`],
+    ['liq', q.volume >= CONF_MIN.vol, `Negocia ${brlK(q.volume)} por dia (mínimo R$ 5 mi)`],
+    ['div', A ? A[2] >= A[1] - 1 : q.dy > 0, A ? `Pagou dividendos em ${A[2]} dos últimos ${A[1]} anos` : 'Pagou dividendos nos últimos 12 meses'],
+    ['rec', !(r.pontual || r.dyCort), r.pontual ? 'Lucro pontual (P/L abaixo de 3)' : r.dyCort ? 'Pagou mais dividendo do que lucrou' : 'Lucro recorrente']
+  ];
+  return { ok: t.every(x => x[1]), n: t.filter(x => x[1]).length, t };
+}
+let rkConf = true;
+function confHTML(c, q, r) {
+  const k = confia(c, q, r), falha = k.t.filter(x => !x[1]);
+  return `<section class="card cfc ${k.ok ? 'ok' : 'no'}"><div class="cfc-h"><b>${k.ok ? '🛡️ Empresa confiável' : '⚠️ Fora da lista de confiáveis'}</b><span>${k.n}/5</span></div>
+    <ul>${k.t.map(([, ok, t]) => `<li class="${ok ? 'g' : 'r'}">${t}</li>`).join('')}</ul>
+    ${k.ok ? '' : `<p class="tiny dim">${falha.length === 1 ? 'Por isso ela' : 'Por isso ela'} não aparece no ranking padrão, mesmo se passar nos 4 critérios.</p>`}</section>`;
+}
 function rankingDados() {
   if (!DATA || !DATA.acoes) return [];
   const chave = JSON.stringify(S.settings);
-  if (RK_MEMO && RK_MEMO.d === DATA && RK_MEMO.k === chave) return RK_MEMO.v;
-  const v = Object.entries(DATA.acoes).filter(([, q]) => q.preco > 0).map(([c, q]) => ({ c, q, r: analyze(aFromQ(q)) }));
-  RK_MEMO = { d: DATA, k: chave, v }; return v;
+  if (RK_MEMO && RK_MEMO.d === DATA && RK_MEMO.k === chave && RK_MEMO.a === EXTRA.anos) return RK_MEMO.v;
+  const v = Object.entries(DATA.acoes).filter(([, q]) => q.preco > 0).map(([c, q]) => { const r = analyze(aFromQ(q)); return { c, q, r, cf: confia(c, q, r) }; });
+  RK_MEMO = { d: DATA, k: chave, a: EXTRA.anos, v }; return v;
 }
 function viewRanking() {
   const all = rankingDados(), sel = DATA && DATA.mercado && DATA.mercado.selic;
   if (!all.length) return `<header class="page row" style="gap:10px"><button class="iconbtn" data-go2="analisar" aria-label="Voltar">${ICON.left}</button><div><h1>Ranking do filtro</h1></div></header><div class="hint row"><img src="img/analisar.webp" alt=""><p class="small muted">Não consegui baixar os dados das ações. Confira a internet e tente de novo.</p></div>`;
-  const passam = all.filter(k => k.r.okN === 4), baratas = passam.filter(k => k.r.kp === 'b');
+  const passTodas = all.filter(k => k.r.okN === 4), passam = rkConf ? passTodas.filter(k => k.cf.ok) : passTodas, baratas = passam.filter(k => k.r.kp === 'b');
   if (bolsoV == null) bolsoV = bolsoBase() || 500;
   const bolso = bolsoLista(bolsoV);
-  const base = rkF === 'baratas' ? baratas : rkF === 'todas' ? all : rkF === 'bolso' ? bolso : passam;
+  const base = rkF === 'baratas' ? baratas : rkF === 'todas' ? (rkConf ? all.filter(k => k.cf.ok) : all) : rkF === 'bolso' ? bolso : passam;
   const lista = base.slice().sort((a, b) => (b.r.okN === 4) - (a.r.okN === 4) || (b.r.pontual ? -1 : 0) - (a.r.pontual ? -1 : 0) || b.r.ret - a.r.ret);
   const shown = lista.slice(0, rkN);
   return `
-  <header class="page row" style="gap:10px"><button class="iconbtn" data-go2="analisar" aria-label="Voltar">${ICON.left}</button><div style="flex:1;min-width:0"><h1>Ranking do filtro</h1><p class="small muted">${passam.length} de ${all.length} ações passam nos 4 critérios hoje</p></div>${GEAR()}</header>
-  <div class="seg3 rkseg seg4" id="rkf"><button data-rk="passam" class="${rkF === 'passam' ? 'on' : ''}"><span>Passam<i class="nb">${passam.length}</i></span></button><button data-rk="baratas" class="${rkF === 'baratas' ? 'on' : ''}"><span>Baratas<i class="nb">${baratas.length}</i></span></button><button data-rk="bolso" class="${rkF === 'bolso' ? 'on' : ''}"><span>No bolso<i class="nb">${bolso.length}</i></span></button><button data-rk="todas" class="${rkF === 'todas' ? 'on' : ''}"><span>Todas<i class="nb">${all.length}</i></span></button></div>
+  <header class="page row" style="gap:10px"><button class="iconbtn" data-go2="analisar" aria-label="Voltar">${ICON.left}</button><div style="flex:1;min-width:0"><h1>Ranking do filtro</h1><p class="small muted">${rkConf ? `${passam.length} ações confiáveis passam nos 4 critérios hoje` : `${passam.length} de ${all.length} ações passam nos 4 critérios hoje`}</p></div>${GEAR()}</header>
+  <div class="seg3 rkseg seg4" id="rkf"><button data-rk="passam" class="${rkF === 'passam' ? 'on' : ''}"><span>Passam<i class="nb">${passam.length}</i></span></button><button data-rk="baratas" class="${rkF === 'baratas' ? 'on' : ''}"><span>Baratas<i class="nb">${baratas.length}</i></span></button><button data-rk="bolso" class="${rkF === 'bolso' ? 'on' : ''}"><span>No bolso<i class="nb">${bolso.length}</i></span></button><button data-rk="todas" class="${rkF === 'todas' ? 'on' : ''}"><span>Todas<i class="nb">${rkConf ? all.filter(k => k.cf.ok).length : all.length}</i></span></button></div>
+  <section class="card rkconf"><button class="smtgl ${rkConf ? 'on' : ''}" id="rkconf" aria-pressed="${rkConf}"><span>🛡️ Só empresas confiáveis</span><i></i></button>
+    <p class="tiny dim">${rkConf ? `Lucro em todos os últimos anos, valor acima de R$ 2 bi, mais de R$ 5 mi negociados por dia, dividendos quase todo ano e lucro recorrente. ${passTodas.length - passam.length} ${passTodas.length - passam.length === 1 ? 'ação que passa nos critérios ficou' : 'ações que passam nos critérios ficaram'} de fora.` : 'Mostrando todas, inclusive empresas pequenas, pouco negociadas ou com prejuízo em algum ano recente.'}</p></section>
   ${rkF === 'bolso' ? `<section class="card stack"><div class="field"><label>Quanto você tem para investir</label><div class="inp has-pre"><span class="pre">R$</span><input id="bolsov" inputmode="decimal" value="${nf(bolsoV, 0)}"></div></div><p class="tiny dim">Ações que passam nos 4 critérios e custam até esse valor por ação. No mercado fracionário (código com F no final, ex.: PETR4F) dá para comprar a partir de 1 ação.</p></section>` : ''}
   <section class="card">
     <div class="rk-h tiny muted"><span>#</span><span>Ação</span><span>Preço</span><span style="text-align:right">Retorno/ano</span></div>
@@ -2304,19 +2327,19 @@ function viewRanking() {
 }
 let acN = 10;
 function acoesRanking() {
-  const passam = rankingDados().filter(k => k.r.okN === 4).sort((a, b) => b.r.ret - a.r.ret), all = rankingDados().length;
+  const passam = rankingDados().filter(k => k.r.okN === 4 && k.cf.ok).sort((a, b) => b.r.ret - a.r.ret), all = rankingDados().length;
   return `<section class="card">
-    <div class="row between"><div><h3>Ranking do filtro</h3><span class="tiny muted">${passam.length} de ${all} passam hoje</span></div><button class="rkfull rkentry" data-go2="ranking" aria-label="Ranking completo com filtros"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Filtros</span></button></div>
+    <div class="row between"><div><h3>Ranking do filtro</h3><span class="tiny muted">${passam.length} empresas confiáveis passam hoje</span></div><button class="rkfull rkentry" data-go2="ranking" aria-label="Ranking completo com filtros"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Filtros</span></button></div>
     <div class="rk-h tiny muted" style="margin-top:10px"><span>#</span><span>Ação</span><span>Preço</span><span style="text-align:right">Retorno/ano</span></div>
     <div class="list">${passam.slice(0, acN).map((k, i) => `<button class="rk" data-rkc="${k.c}"><span class="rank ${i === 0 ? 'first' : ''}">${i + 1}º</span><span class="t"><b>${k.c}${k.r.pontual || k.r.dyCort ? ' <i class="warn" title="Confira o alerta na análise">!</i>' : ''}</b><span class="tiny muted">${brl(k.q.preco)} · ${esc((k.q.nome || '').split(' ').slice(0, 2).join(' ').replace(/[,.&-]+$/, '').trim())}</span></span><span class="kp kp-${k.r.kp}">${KP_T[k.r.kp].replace('Sem preço justo', 'n/d').replace('Preço justo', 'Justa')}</span><b class="num g">${pct(k.r.ret)}</b></button>`).join('')}</div>
     ${passam.length > acN ? `<button class="more" id="acmore">Mostrar mais (${passam.length - acN} restantes)</button>` : ''}
-    <p class="tiny dim" style="margin-top:8px">Ações que passam nos 4 critérios, em ordem de retorno esperado. Toque numa para ver a análise ou use a busca para qualquer outra.</p>
+    <p class="tiny dim" style="margin-top:8px">Empresas confiáveis (lucro todo ano, grandes e muito negociadas) que passam nos 4 critérios, em ordem de retorno esperado. Toque numa para ver a análise ou use a busca para qualquer outra.</p>
   </section>`;
 }
 function rankingEntrada() {
   if (!DATA || !DATA.acoes) return '';
-  const n = rankingDados().filter(k => k.r.okN === 4).length;
-  return `<button class="card setrow rkentry" data-go2="ranking"><span class="sico">🏆</span><span class="t"><b>Ranking do filtro</b><small>${n} ações passam nos 4 critérios hoje</small></span><svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`;
+  const n = rankingDados().filter(k => k.r.okN === 4 && k.cf.ok).length;
+  return `<button class="card setrow rkentry" data-go2="ranking"><span class="sico">🏆</span><span class="t"><b>Ranking do filtro</b><small>${n} empresas confiáveis passam nos 4 critérios hoje</small></span><svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`;
 }
 
 /* ---------- COMPARAR ---------- */
@@ -2799,7 +2822,7 @@ const SUG_EUA = { c: 0.2, m: 0.3, a: 0.4 };
 const SUG_POR = { c: 'Empresas lucrativas que pagam mais dividendos, de preferência abaixo do preço justo, e fundos de tipos diferentes para dividir o risco.', m: 'Equilíbrio entre dividendos e crescimento: as que passam nos 4 critérios com maior retorno esperado, as baratas primeiro.', a: 'Foco em crescimento: maior retorno esperado no Brasil e nos EUA, aceitando mais sobe e desce no caminho.' };
 const uniq4 = arr => arr.filter((k, i, A) => A.findIndex(z => z.c.slice(0, 4) === k.c.slice(0, 4)) === i);
 function sugOrdem(base, p) { const dv = k => k.r.dyU || 0; return p === 'c' ? base.sort((x, y) => (y.r.kp === 'b') - (x.r.kp === 'b') || dv(y) - dv(x)) : p === 'm' ? base.sort((x, y) => (y.r.kp === 'b') - (x.r.kp === 'b') || y.r.ret - x.r.ret) : base.sort((x, y) => y.r.ret - x.r.ret); }
-function sugAcoes(p, n) { return uniq4(sugOrdem(rankingDados().filter(k => k.r.okN === 4 && (p === 'a' || !(k.r.pontual || k.r.dyCort))), p)).slice(0, n); }
+function sugAcoes(p, n) { return uniq4(sugOrdem(rankingDados().filter(k => k.r.okN === 4 && k.cf.ok && (p === 'a' || !(k.r.pontual || k.r.dyCort))), p)).slice(0, n); }
 function sugEUA(p, n) { return sugOrdem(euaTodos().filter(k => k.r.okN === 4 && (p === 'a' || !(k.r.pontual || k.r.dyCort))), p).slice(0, n); }
 function sugFII(p, n) {
   const b = fiiTodos().filter(k => k.r.okN === 4);
@@ -2910,6 +2933,7 @@ function bind() {
   bindPerfil();
   const av = $('#ajvoltar'); if (av) av.onclick = () => go(voltarDe && voltarDe !== 'ajustes' ? voltarDe : 'inicio');
   document.querySelectorAll('[data-rkc]').forEach(b => b.onclick = () => { route = 'analisar'; history.replaceState(null, '', '#analisar'); fillFromData(b.dataset.rkc); window.scrollTo({ top: 0 }); });
+  const rkc = $('#rkconf'); if (rkc) rkc.onclick = () => { rkConf = !rkConf; rkN = 10; render(); };
   const rkf = $('#rkf'); if (rkf) rkf.onclick = e => { const b = e.target.closest('[data-rk]'); if (!b) return; rkF = b.dataset.rk; rkN = 10; render(); };
   const rkm = $('#rkmore'); if (rkm) rkm.onclick = () => { rkN += 10; render(); };
   const bv = $('#bolsov'); if (bv) { const ap = () => { const v = num(bv.value); if (v > 0 && v !== bolsoV) { bolsoV = v; rkN = 10; render(); } }; bv.onchange = ap; bv.onkeydown = e => { if (e.key === 'Enter') { bv.blur(); ap(); } }; }
