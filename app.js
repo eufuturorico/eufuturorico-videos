@@ -2039,11 +2039,45 @@ function loadG(c) {
 }
 const brlK2 = v => !isFinite(v) ? '—' : Math.abs(v) >= 1e9 ? nf(v / 1e9, Math.abs(v) >= 1e11 ? 0 : 1) + ' bi' : Math.abs(v) >= 1e6 ? nf(v / 1e6, 0) + ' mi' : nf(v, 0);
 const gCarregando = '<section class="card"><p class="small muted">Carregando gráficos…</p><div class="sk" style="height:90px;margin-top:10px"></div></section>';
+function porqueMoveu(code, g) {
+  const q = Q(code), h = g && g.hist; if (!q || !h || h.length < 10) return '';
+  const p0 = h[0][1], p1 = q.preco || h[h.length - 1][1]; if (!(p0 > 0 && p1 > 0)) return '';
+  const v = p1 / p0 - 1, sobe = v >= 0, forte = Math.abs(v) >= 0.03;
+  const L = ((g.anos || {}).lucro || []).filter(x => x[1] != null), ult = L[L.length - 1], L12 = q.lucro_12m;
+  const bi = x => (x < 0 ? '−' : '') + brlK(Math.abs(x));
+  const it = [];
+  let lc = NaN, mc = NaN;
+  if (ult && ult[1] > 0 && L12 > 0) { lc = L12 / ult[1] - 1; mc = (1 + v) / (1 + lc) - 1; }
+  if (isFinite(lc)) {
+    const c = Math.abs(lc) < 0.05 ? 'y' : lc > 0 ? 'g' : 'r';
+    it.push([c, Math.abs(lc) < 0.05 ? `<b>Lucro parado.</b> ${bi(L12)} nos últimos 12 meses, perto dos ${bi(ult[1])} de ${ult[0]}.`
+      : `<b>Lucro ${lc > 0 ? 'subiu' : 'caiu'} ${pct(Math.abs(lc), 0)}.</b> ${bi(ult[1])} em ${ult[0]} → ${bi(L12)} nos últimos 12 meses (balanço ${esc(q.periodo || '')}).`]);
+    if (Math.abs(lc) >= 0.4 && Math.abs(mc) >= 0.3) it.push(['y', lc < 0 ? `<b>O preço caiu bem menos que o lucro.</b> O mercado parece ver essa queda de lucro como passageira e olha para os próximos anos.` : `<b>O preço subiu bem menos que o lucro.</b> O mercado parece duvidar que esse lucro alto vai se repetir.`]);
+    else if (Math.abs(mc) >= 0.05) it.push([mc > 0 ? 'g' : 'r', `<b>O mercado ${mc > 0 ? 'passou a pagar mais' : 'passou a pagar menos'} por cada R$ 1 de lucro</b> (${pct(Math.abs(mc), 0)} ${mc > 0 ? 'a mais' : 'a menos'}). ${mc > 0 ? 'Sinal de mais confiança no futuro da empresa.' : 'Sinal de desconfiança sobre o futuro: os investidores esperam lucros menores ou mais risco.'}`]);
+  } else if (L12 != null && L12 <= 0) it.push(['r', `<b>Prejuízo.</b> ${bi(L12)} nos últimos 12 meses (balanço ${esc(q.periodo || '')}). Empresa no vermelho costuma perder valor na bolsa.`]);
+  else if (ult && ult[1] <= 0 && L12 > 0) it.push(['g', `<b>Voltou a lucrar.</b> De ${bi(ult[1])} em ${ult[0]} para ${bi(L12)} nos últimos 12 meses.`]);
+  if (q.dy > 0.005) it.push(['n', `<b>Dividendos de ${pct(q.dy)} no período.</b> O preço cai no dia em que o dividendo sai da ação, mas o dinheiro vai para o acionista. Somando, o retorno de quem ficou foi de ${(v + q.dy >= 0 ? '+' : '−') + pct(Math.abs(v + q.dy), 0)}.`]);
+  if (q.setor && CICLICOS.test(q.setor)) it.push(['n', `<b>Empresa de commodity (${esc(q.setor)}).</b> O preço também acompanha o valor do petróleo, do minério ou do aço lá fora, e o dólar.`]);
+  if (q.financeira) it.push(['n', '<b>Banco ou seguradora.</b> O preço também reage aos juros, à inadimplência dos clientes e, nas estatais, às decisões do governo.']);
+  if (!it.length) return '';
+  let res;
+  if (!forte) res = 'O preço quase não mudou em 12 meses.';
+  else if (isFinite(lc) && Math.abs(lc) >= 0.05 && (lc > 0) === sobe) res = `O principal motivo nos números: o lucro ${lc > 0 ? 'cresceu' : 'encolheu'}${Math.abs(mc) >= 0.05 && (mc > 0) === sobe ? ' e o mercado ficou ' + (sobe ? 'mais otimista' : 'mais pessimista') : ''}.`;
+  else if (L12 != null && L12 <= 0 && !sobe) res = 'O principal motivo nos números: a empresa está no prejuízo.';
+  else if (isFinite(mc) && Math.abs(mc) >= 0.05) res = `O lucro ${lc >= 0 ? 'não caiu' : 'não subiu'} na mesma medida: quem mexeu no preço foi o humor do mercado com a empresa.`;
+  else res = `Os balanços explicam pouco dessa ${sobe ? 'alta' : 'queda'}: notícias e o mercado em geral pesaram mais.`;
+  return `<section class="card pq12 ${forte ? (sobe ? 'up' : 'dn') : 'eq'}">
+    <div class="pq12-h"><h3>Por que ${!forte ? 'ficou estável' : sobe ? 'subiu' : 'caiu'}?</h3><span class="pq12-v">${sobe ? '▲' : '▼'} ${pct(Math.abs(v), 1)} <small>em 12 meses</small></span></div>
+    <p class="pq12-r">${res}</p>
+    <ul class="pq12-l">${it.map(([c, t]) => `<li class="${c}">${t}</li>`).join('')}</ul>
+    <p class="tiny dim">O app lê os balanços oficiais, não as notícias. Eleições, decisões do governo e o humor da bolsa também mexem no preço. Educativo, não é recomendação.</p>
+  </section>`;
+}
 function acaoGraficos(code) {
   if (!code || !Q(code)) return '';
   if (GRF[code] === undefined) { loadG(code); return gCarregando; }
   const g = GRF[code]; if (!g) return histHTML(code);
-  let out = g.hist ? grafLinha(g.hist, v => brl(v), 'Preço em 12 meses', 'gla') : histHTML(code);
+  let out = g.hist ? grafLinha(g.hist, v => brl(v), 'Preço em 12 meses', 'gla') + porqueMoveu(code, g) : histHTML(code);
   const A = g.anos || {}, R = A.receita || [], L = A.lucro || [], P = A.proventos || [];
   if (R.length >= 2 || L.length >= 2) {
     const ul = L[L.length - 1], ur = ul && R.find(r => r[0] === ul[0]), marg = ur && ur[1] ? ul[1] / ur[1] : null;

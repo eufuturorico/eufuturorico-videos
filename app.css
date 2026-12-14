@@ -1331,3 +1331,16 @@ body::before{background:radial-gradient(120% 60% at 100% -10%,rgba(91,124,255,.1
 .metrics4>div:has(b.g){background:rgba(34,214,138,.08)}.metrics4>div:has(b.g)::after{background:var(--verde)}
 .metrics4>div:has(b.y){background:rgba(245,193,61,.08)}.metrics4>div:has(b.y)::after{background:var(--ouro)}
 .metrics4>div:has(b.r){background:rgba(255,77,109,.09)}.metrics4>div:has(b.r)::after{background:var(--vermelho)}
+
+/* ---------- Por que subiu/caiu em 12 meses (14/12/2026) ---------- */
+.pq12{display:grid;gap:10px;--pc:var(--muted)}
+.pq12.up{--pc:var(--verde)}.pq12.dn{--pc:var(--vermelho)}
+.pq12-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pq12-h h3{margin:0;font-size:15px}
+.pq12-v{font:600 13px var(--body);color:var(--pc);white-space:nowrap}.pq12-v small{color:var(--dim);font-weight:400;font-size:11.5px}
+.pq12-r{margin:0;font-size:14px;line-height:1.45;color:var(--txt)}
+.pq12-l{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pq12-l li{position:relative;padding-left:18px;font-size:13px;line-height:1.45;color:var(--muted)}
+.pq12-l li b{color:var(--txt);font-weight:600}
+.pq12-l li::before{content:"";position:absolute;left:2px;top:6px;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
+.pq12-l li.g::before{background:var(--verde)}.pq12-l li.r::before{background:var(--vermelho)}.pq12-l li.y::before{background:var(--ouro)}
