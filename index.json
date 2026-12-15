@@ -2645,6 +2645,10 @@
     {
      "data": "2026-12-06",
      "video": "2026-12-06_noite"
+    },
+    {
+     "data": "2026-12-15",
+     "video": "2026-12-15_manha"
     }
    ]
   },
@@ -2672,6 +2676,10 @@
     {
      "data": "2026-12-06",
      "video": "2026-12-06_noite"
+    },
+    {
+     "data": "2026-12-15",
+     "video": "2026-12-15_manha"
     }
    ]
   },
@@ -3233,6 +3241,10 @@
     {
      "data": "2026-12-08",
      "video": "2026-12-08_manha"
+    },
+    {
+     "data": "2026-12-15",
+     "video": "2026-12-15_manha"
     }
    ]
   },
@@ -3394,6 +3406,10 @@
     {
      "data": "2026-12-08",
      "video": "2026-12-08_noite"
+    },
+    {
+     "data": "2026-12-15",
+     "video": "2026-12-15_manha"
     }
    ]
   },
@@ -4659,6 +4675,140 @@
     {
      "data": "2026-12-14",
      "video": "2026-12-14_noite"
+    }
+   ]
+  },
+  {
+   "id": "b8d4706685",
+   "arquivo": "img/b8d4706685.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "shopping de luxo",
+    "átrio",
+    "cúpula de vidro",
+    "vitrines",
+    "armadilha",
+    "sacola dourada",
+    "moeda",
+    "susto",
+    "euforia",
+    "ações baratas",
+    "varejo",
+    "lojas"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, mouth wide open in huge shock and excitement, arms raised, holding one tiny gold coin in one hand, a giant steel bear trap with a shiny golden shopping bag as bait right in front of him in the foreground, inside a luxurious Brazilian shopping mall at night with a grand golden atrium, a huge glass dome, three tall arched display windows full of mannequins, sneakers and dresses, plain smooth blank golden arches above the windows, completely blank unmarked storefronts, marble floor, gold balconies, ordinary Brazilian shoppers with bags, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, slightly low camera angle, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-15",
+   "usos": [
+    {
+     "data": "2026-12-15",
+     "video": "2026-12-15_manha"
+    }
+   ]
+  },
+  {
+   "id": "11777f85fb",
+   "arquivo": "img/11777f85fb.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "loja de esportes",
+    "tênis",
+    "escada de caixas",
+    "queda",
+    "bicicletas",
+    "bolas",
+    "camisas",
+    "chuva na janela",
+    "noite",
+    "preocupação",
+    "Centauro",
+    "varejo",
+    "ação caiu"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried sad face, hands on his head, looking at a single sneaker sliding down a big red descending staircase of shoe boxes, inside a large luxury sporting goods store with walls full of sneakers, footballs, jerseys and bicycles, big glass windows with cold night rain outside, blue cold light, one worried ordinary Brazilian salesman in the back, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-15",
+   "usos": [
+    {
+     "data": "2026-12-15",
+     "video": "2026-12-15_manha"
+    }
+   ]
+  },
+  {
+   "id": "98ca7445c2",
+   "arquivo": "img/98ca7445c2.jpg",
+   "tipo": "app_fundo",
+   "premium": true,
+   "tags": [
+    "terraço de cobertura",
+    "pôr do sol dourado",
+    "céu vazio",
+    "personagem pequeno apontando para cima",
+    "piscina",
+    "palmeiras",
+    "cidade",
+    "fundo da tela do app",
+    "CTA"
+   ],
+   "prompt": "EXTREME WIDE establishing shot from far away, TINY character at the very bottom of the frame, only about one fifth of the image height, full body with shoes visible, lots of empty space above him, an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling confidently and pointing up, standing on the marble terrace of a luxury penthouse with infinity pool and palm trees at golden sunset, city skyline far away at the bottom, huge empty golden sunset sky filling the upper three quarters of the image, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-15",
+   "usos": [
+    {
+     "data": "2026-12-15",
+     "video": "2026-12-15_manha"
+    }
+   ]
+  },
+  {
+   "id": "d757c35c95",
+   "arquivo": "img/d757c35c95.jpg",
+   "tipo": "app_fundo",
+   "premium": true,
+   "tags": [
+    "terraço de cobertura",
+    "pôr do sol dourado",
+    "sol",
+    "céu vazio",
+    "personagem apontando para cima",
+    "piscina",
+    "palmeiras",
+    "cidade",
+    "fundo da tela do app",
+    "CTA"
+   ],
+   "prompt": "EXTREME WIDE establishing shot from far away, TINY character at the very bottom of the frame, only about one fifth of the image height, full body with shoes visible, lots of empty space above him, an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling confidently and pointing up, standing on the marble terrace of a luxury penthouse with infinity pool and palm trees at golden sunset, city skyline far away at the bottom, huge empty golden sunset sky filling the upper three quarters of the image, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-15",
+   "usos": [
+    {
+     "data": "2026-12-15",
+     "video": "2026-12-15_manha"
+    }
+   ]
+  },
+  {
+   "id": "14bc71865e",
+   "arquivo": "img/14bc71865e.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "fachada de loja de luxo",
+    "noite",
+    "chuva",
+    "vitrine",
+    "armadilha",
+    "sacola dourada",
+    "personagem pequeno desconfiado",
+    "parede escura vazia em cima",
+    "fundo da tela do app",
+    "varejo"
+   ],
+   "prompt": "EXTREME WIDE establishing shot from far away, TINY character at the very bottom of the frame, only about one fifth of the image height, full body with shoes visible, lots of empty space above him, an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, suspicious look with hand on chin, standing next to a small steel trap with a golden shopping bag as bait, in front of an enormous dark luxury clothing store facade at night in the rain, very tall plain dark wall with soft warm light filling the upper three quarters of the image, wet marble floor reflections, cold blue light, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-15",
+   "usos": [
+    {
+     "data": "2026-12-15",
+     "video": "2026-12-15_manha"
     }
    ]
   }
