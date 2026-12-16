@@ -131,6 +131,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_noite"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -159,6 +163,10 @@
     {
      "data": "2026-11-29",
      "video": "2026-11-29_noite"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -465,6 +473,10 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_ranking"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -614,6 +626,10 @@
     {
      "data": "2026-12-01",
      "video": "2026-12-01_manha"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -1682,6 +1698,10 @@
     {
      "data": "2026-12-03",
      "video": "2026-12-03_noite"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -1798,6 +1818,10 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_manha"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -2055,6 +2079,10 @@
     {
      "data": "2026-12-04",
      "video": "2026-12-04_noite"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -3090,6 +3118,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_ranking"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -3196,6 +3228,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_ranking"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -3681,6 +3717,10 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_ranking"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -4813,6 +4853,10 @@
     {
      "data": "2026-12-15",
      "video": "2026-12-15_manha"
+    },
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
     }
    ]
   },
@@ -5215,6 +5259,79 @@
      "video": "2026-12-16_noite"
     }
    ]
+  },
+  {
+   "id": "3ea8bff2de",
+   "arquivo": "img/3ea8bff2de.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "cofre de ouro",
+    "porta de cofre redonda",
+    "estantes de pastas",
+    "7 pastas douradas flutuando",
+    "surpresa",
+    "espanto",
+    "ranking de ações",
+    "filtro",
+    "melhores ações",
+    "gancho",
+    "luz dourada"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, arms wide open, shocked amazed open mouth, full body, inside a gigantic round golden bank vault at night. Behind him a towering wall of many dark leather folders piled high in shadow, and exactly seven folders floating in the air glowing bright gold with light rays and sparkles. WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details. low angle heroic camera, gold bars and coins on the marble floor. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-16",
+   "usos": [
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
+    }
+   ]
+  },
+  {
+   "id": "446e935010",
+   "arquivo": "img/446e935010.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "saguão de seguradora de luxo",
+    "guarda-chuva dourado",
+    "fonte de moedas",
+    "famílias",
+    "etiqueta de preço dourada",
+    "dúvida",
+    "cara",
+    "dividendos",
+    "BB Seguridade",
+    "seguros"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, thoughtful, hand on chin, full body, in the grand marble lobby of a luxury insurance company at night with warm golden light, a big golden umbrella sheltering happy ordinary families, an elegant fountain pouring gold coins, and a giant plain golden price tag with a red ribbon hanging from the dome. WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-16",
+   "usos": [
+    {
+     "data": "2026-12-16",
+     "video": "2026-12-16_ranking"
+    }
+   ]
+  },
+  {
+   "id": "bf582450af",
+   "arquivo": "img/bf582450af.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "cofre de ouro",
+    "estantes de pastas",
+    "5 pastas douradas brilhando em arco",
+    "surpresa",
+    "espanto",
+    "lista de 5 ações",
+    "ranking",
+    "gancho",
+    "luz dourada"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, arms raised, shocked amazed open mouth, full body, inside a gigantic luxurious golden bank vault at night. On the left and right, tall dark shelves packed with dozens of plain dark leather folders in shadow. Above him exactly seven glowing golden folders arranged in a single neat arc like a rainbow, seven folders only, bright light rays and sparkles. WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), low angle heroic camera, gold bars and coins on the marble floor. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-16",
+   "usos": []
   }
  ]
 }
