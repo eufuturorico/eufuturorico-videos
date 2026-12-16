@@ -587,15 +587,21 @@ def precos_12m(codigos):
                     continue
                 c = raw[12:24].strip()
                 if c in codigos:
-                    dia[c][d] = int(raw[108:121]) / 100
+                    dia[c][d] = (int(raw[108:121]) / 100, int(raw[69:82]) / 100, int(raw[82:95]) / 100)
         print('COTAHIST', yr, 'ok', file=sys.stderr)
     out = {}
+    DIARIO.clear()
     for c, m in dia.items():
         ds = sorted(m)
-        pts = [[f'{d[:4]}-{d[4:6]}-{d[6:]}', round(m[d], 2)] for i, d in enumerate(ds) if i % 5 == 0 or i == len(ds) - 1]
+        pts = [[f'{d[:4]}-{d[4:6]}-{d[6:]}', round(m[d][0], 2)] for i, d in enumerate(ds) if i % 5 == 0 or i == len(ds) - 1]
         if len(pts) >= 8:
             out[c] = pts
+        if len(ds) >= 60:
+            DIARIO[c] = [[f'{d[2:4]}{d[4:6]}{d[6:]}', round(m[d][0], 2), round(m[d][1], 2), round(m[d][2], 2)] for d in ds]
     return out
+
+
+DIARIO = {}
 
 
 def anos_acoes(codigos):
@@ -679,6 +685,8 @@ def graficos():
         obj = {}
         if c in px:
             obj['hist'] = px[c]
+        if c in DIARIO and c in acoes:
+            obj['d'] = DIARIO[c]
         if c in anos:
             obj['anos'] = anos[c]
         if c in ser:
