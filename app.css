@@ -1358,3 +1358,37 @@ body::before{background:radial-gradient(120% 60% at 100% -10%,rgba(91,124,255,.1
 .cfc li::before{position:absolute;left:0;top:0;font-weight:700}
 .cfc li.g::before{content:"✓";color:var(--verde)}.cfc li.r::before{content:"✕";color:var(--vermelho)}
 .cfc p{margin:0}
+
+/* ---------- Termômetro técnico (16/12/2026) ---------- */
+.tec{display:grid;gap:12px}
+.tec h3{margin:0;font-size:15px}
+.tec>.tiny{margin:0}
+.tec-tf{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.06)}
+.tec-tf button{border:0;background:none;color:var(--muted);font:600 12px var(--body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tec-tf button.on{background:rgba(255,255,255,.12);color:var(--txt)}
+.tec-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tg{display:grid;justify-items:center;gap:4px;text-align:center}
+.tg-t{font-size:12.5px;font-weight:600;color:var(--muted)}
+.tg.tgb .tg-t{font-size:14px;color:var(--txt)}
+.tg svg{width:100%;max-width:150px;overflow:visible}.tg.tgb svg{max-width:230px}
+.tg .a{fill:none;stroke-width:9;stroke-linecap:round}
+.tg .r2{stroke:#E0324F}.tg .r1{stroke:rgba(255,92,122,.55)}.tg .n{stroke:rgba(255,255,255,.22)}.tg .g1{stroke:rgba(43,214,143,.55)}.tg .g2{stroke:#1FB877}
+.tg line{stroke:var(--txt);stroke-width:4;stroke-linecap:round}.tg circle{fill:var(--txt)}
+.tg-ag{transform-origin:100px 100px;transform:rotate(var(--ang))}
+.tg-p{font:700 13px var(--body);padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.08)}
+.tg.tgb .tg-p{font-size:15px;padding:7px 18px}
+.tg-p.g{background:rgba(34,214,138,.14);color:var(--verde)}.tg-p.r{background:rgba(255,77,109,.14);color:var(--vermelho)}
+.tg-c{display:flex;gap:8px;font-size:11px;color:var(--dim)}.tg-c i{font-style:normal}.tg-c i.g{color:var(--verde)}.tg-c i.r{color:var(--vermelho)}
+.tec-cert{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04);border-left:3px solid rgba(255,255,255,.25);display:grid;gap:4px}
+.tec-cert.g{border-color:var(--verde)}.tec-cert.y{border-color:var(--ouro)}.tec-cert.r{border-color:var(--vermelho)}
+.tec-cert>b{font-size:14px}.tec-cert.g>b{color:var(--verde)}.tec-cert.y>b{color:var(--ouro)}.tec-cert.r>b{color:var(--vermelho)}
+.tec-cert p{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}.tec-cert p b.g{color:var(--verde)}.tec-cert p b.y{color:var(--ouro)}.tec-cert p b.r{color:var(--vermelho)}
+.tec-det summary{cursor:pointer;font-size:13px;color:var(--muted);padding:4px 0}
+.tl{display:grid;grid-template-columns:1fr auto 92px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);font-size:12.5px}
+.tl.h{font-weight:600;color:var(--txt);grid-template-columns:1fr}
+.tl .v{color:var(--dim);font-variant-numeric:tabular-nums}
+.tl>span:last-child{text-align:right;font-weight:600}.tl .g{color:var(--verde)}.tl .r{color:var(--vermelho)}.tl .n{color:var(--muted)}
+.tl small{display:block;font-weight:400;font-size:10.5px;color:var(--dim)}
+@keyframes tgIn{from{transform:rotate(-90deg)}to{transform:rotate(var(--ang))}}
+.ani .tg-ag{animation:tgIn 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + 250ms - var(--el,0ms))}
+@media (prefers-reduced-motion:reduce){.ani .tg-ag{animation:none}}

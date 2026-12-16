@@ -1078,6 +1078,13 @@ const INFO = {
     p: 'É a comparação justa com a renda fixa. Se a ação não rende mais que a Selic somada a um prêmio pelo risco, o Tesouro Selic entrega o mesmo sem susto.',
     l: 'Acima da régua: passa. Quanto maior a folga, melhor. É uma estimativa com base no passado, não uma promessa.',
     f: 'DY + ROE × (1 − payout)' },
+  t_rsi: { t: 'RSI (força relativa)', ic: '📈', o: 'Compara as altas com as quedas dos últimos 14 pregões, numa escala de 0 a 100.', p: 'Acima de 55 as altas estão ganhando; abaixo de 45, as quedas. Acima de 70 ou abaixo de 30 o preço andou rápido demais e costuma dar uma pausa.', l: 'Aqui conta como alta entre 55 e 70, baixa entre 30 e 45, e neutro no resto.' },
+  t_esto: { t: 'Estocástico', ic: '📈', o: 'Mostra onde o preço fechou dentro da faixa entre a máxima e a mínima dos últimos 14 pregões.', p: 'Perto de 100 fechou no topo da faixa; perto de 0, no fundo. A linha lenta confirma a direção.', l: 'Alta quando está acima de 50 e subindo; baixa quando está abaixo de 50 e caindo; acima de 80 ou abaixo de 20 conta como neutro (esticado).' },
+  t_macd: { t: 'MACD', ic: '📈', o: 'Diferença entre a média rápida (12) e a lenta (26) do preço, comparada com a própria média (9).', p: 'Quando a média rápida acelera acima da lenta, o preço está ganhando força para cima.', l: 'Alta quando o MACD está acima da linha de sinal; baixa quando está abaixo.' },
+  t_wr: { t: 'Williams %R', ic: '📈', o: 'Parecido com o estocástico, de 0 a −100: quão perto da máxima dos últimos 14 pregões o preço fechou.', p: 'Perto de 0 fechou perto da máxima; perto de −100, da mínima.', l: 'Alta entre −20 e −50; baixa entre −50 e −80; nos extremos conta como neutro (esticado).' },
+  t_cci: { t: 'CCI', ic: '📈', o: 'Mede o quanto o preço se afastou da sua média dos últimos 14 pregões.', p: 'Acima de +100 o preço está bem acima do normal; abaixo de −100, bem abaixo.', l: 'Alta acima de +100, baixa abaixo de −100, neutro entre os dois.' },
+  t_roc: { t: 'ROC (taxa de variação)', ic: '📈', o: 'Quanto o preço variou em % nos últimos 12 pregões.', p: 'Positivo: subiu no período; negativo: caiu.', l: 'Alta se positivo, baixa se negativo.' },
+  t_adx: { t: 'ADX (força da tendência)', ic: '📈', o: 'Diz se existe uma tendência firme, de 0 a 100, e o DI+ e o DI− dizem para que lado.', p: 'Abaixo de 25 o preço anda de lado, sem direção clara.', l: 'Acima de 25 conta como alta ou baixa conforme o lado mais forte; abaixo de 25, neutro.' },
   regua: { t: 'Régua (Selic + prêmio)', ic: '📏',
     o: 'O mínimo que uma ação deveria render por ano para valer o risco da bolsa.',
     p: 'Ganhar 12% na bolsa quando a renda fixa paga 14% sem risco é mau negócio. A régua sobe e desce junto com a Selic, que o app atualiza sozinho pelo Banco Central.',
@@ -1600,6 +1607,7 @@ function resultHTML(a) {
     <div><span class="tiny muted">Valor ${iB('vmerc')}</span><b class="num">${draft.src && draft.src.valor_mercado ? brlK(draft.src.valor_mercado) : '—'}</b></div>
   </div>
   ${draft.src ? `<p class="tiny dim" style="text-align:center">CVM balanço ${esc(draft.src.periodo)} · B3 ${dBRs(DATA.data_cotacao)} · Selic Banco Central</p>` : ''}
+  <div class="pq12w">${draft.src && a.code ? tecHTML(a.code) : ''}</div>
   ${draft.src ? acaoGraficos(a.code) : histHTML(a.code)}
   <p class="tiny dim" style="text-align:center">Toque no <span class="ib" style="pointer-events:none">i</span> para entender cada número</p>
   </div>
@@ -2075,6 +2083,108 @@ function porqueMoveu(code, g) {
     <p class="tiny dim">O app lê os balanços oficiais, não as notícias. Eleições, decisões do governo e o humor da bolsa também mexem no preço. Educativo, não é recomendação.</p>
   </section>`;
 }
+/* ---------- Termômetro técnico (16/12/2026): indicadores clássicos sobre o preço diário da B3 ---------- */
+let TEC_TF = 'd';
+const TEC_MEMO = {};
+function tecSemanal(d) {
+  const out = []; let cur = null;
+  for (const [ds, c, h, l] of d) {
+    const dt = new Date(2000 + +ds.slice(0, 2), +ds.slice(2, 4) - 1, +ds.slice(4, 6));
+    const wk = Math.floor((dt - new Date(2000, 0, 3)) / 6048e5);
+    if (!cur || cur.wk !== wk) { cur = { wk, r: [ds, c, h, l] }; out.push(cur); }
+    else { cur.r = [ds, c, Math.max(cur.r[2], h), Math.min(cur.r[3], l)]; }
+  }
+  return out.map(x => x.r);
+}
+function tecSeries(rows) {
+  const C = rows.map(r => r[1]), H = rows.map(r => r[2] || r[1]), L = rows.map(r => r[3] || r[1]), n = C.length;
+  const sma = p => C.map((_, i) => i + 1 < p ? NaN : C.slice(i + 1 - p, i + 1).reduce((a, b) => a + b, 0) / p);
+  const ema = (arr, p) => { const k = 2 / (p + 1), o = []; let e = NaN; arr.forEach((v, i) => { if (!isFinite(v)) { o.push(NaN); return; } e = isFinite(e) ? v * k + e * (1 - k) : v; o.push(i + 1 < p ? NaN : e); }); return o; };
+  const rsi = (() => { const o = Array(n).fill(NaN); let g = 0, l = 0; for (let i = 1; i < n; i++) { const d = C[i] - C[i - 1]; if (i <= 14) { g += Math.max(d, 0); l += Math.max(-d, 0); if (i === 14) { g /= 14; l /= 14; o[i] = l ? 100 - 100 / (1 + g / l) : 100; } } else { g = (g * 13 + Math.max(d, 0)) / 14; l = (l * 13 + Math.max(-d, 0)) / 14; o[i] = l ? 100 - 100 / (1 + g / l) : 100; } } return o; })();
+  const hh = (i, p) => Math.max(...H.slice(Math.max(0, i + 1 - p), i + 1)), ll = (i, p) => Math.min(...L.slice(Math.max(0, i + 1 - p), i + 1));
+  const kRaw = C.map((c, i) => i + 1 < 14 ? NaN : (hh(i, 14) - ll(i, 14) ? (c - ll(i, 14)) / (hh(i, 14) - ll(i, 14)) * 100 : 50));
+  const stK = kRaw.map((_, i) => i < 15 ? NaN : (kRaw[i] + kRaw[i - 1] + kRaw[i - 2]) / 3), stD = stK.map((_, i) => i < 17 ? NaN : (stK[i] + stK[i - 1] + stK[i - 2]) / 3);
+  const e12 = ema(C, 12), e26 = ema(C, 26), macd = C.map((_, i) => e12[i] - e26[i]), sig = ema(macd.map(v => isFinite(v) ? v : NaN), 9);
+  const wr = C.map((c, i) => i + 1 < 14 ? NaN : (hh(i, 14) - ll(i, 14) ? (hh(i, 14) - c) / (hh(i, 14) - ll(i, 14)) * -100 : -50));
+  const tp = C.map((c, i) => (c + H[i] + L[i]) / 3);
+  const cci = tp.map((v, i) => { if (i + 1 < 14) return NaN; const w = tp.slice(i - 13, i + 1), m = w.reduce((a, b) => a + b, 0) / 14, md = w.reduce((a, b) => a + Math.abs(b - m), 0) / 14; return md ? (v - m) / (.015 * md) : 0; });
+  const roc = C.map((c, i) => i < 12 ? NaN : (c / C[i - 12] - 1) * 100);
+  const adx = (() => { const o = Array(n).fill(NaN), pd = Array(n).fill(NaN), md = Array(n).fill(NaN); let tr = 0, p = 0, m = 0, a = NaN; const dxs = [];
+    for (let i = 1; i < n; i++) { const up = H[i] - H[i - 1], dn = L[i - 1] - L[i], t = Math.max(H[i] - L[i], Math.abs(H[i] - C[i - 1]), Math.abs(L[i] - C[i - 1]));
+      const pdm = up > dn && up > 0 ? up : 0, mdm = dn > up && dn > 0 ? dn : 0;
+      if (i <= 14) { tr += t; p += pdm; m += mdm; } else { tr = tr - tr / 14 + t; p = p - p / 14 + pdm; m = m - m / 14 + mdm; }
+      if (i >= 14 && tr) { pd[i] = p / tr * 100; md[i] = m / tr * 100; const dx = pd[i] + md[i] ? Math.abs(pd[i] - md[i]) / (pd[i] + md[i]) * 100 : 0; dxs.push(dx);
+        if (dxs.length === 14) a = dxs.reduce((x, y) => x + y, 0) / 14; else if (dxs.length > 14) a = (a * 13 + dx) / 14; o[i] = a; } }
+    return { o, pd, md }; })();
+  const MA = [5, 10, 20, 50, 100, 200].map(p => ({ p, s: sma(p), e: ema(C, p) }));
+  return { C, n, rsi, stK, stD, macd, sig, wr, cci, roc, adx, MA };
+}
+/* voto de cada indicador no dia i: 1 alta, -1 baixa, 0 neutro (NaN = sem dados) */
+function tecVotos(S, i) {
+  const c = S.C[i], v = [];
+  const add = (nome, val, voto, txt, inf) => v.push({ nome, val, voto: isFinite(val) ? voto : NaN, txt, inf, tipo: 'ind' });
+  const r = S.rsi[i]; add('RSI (14)', r, r > 70 ? 0 : r > 55 ? 1 : r < 30 ? 0 : r < 45 ? -1 : 0, r > 70 ? 'esticado para cima' : r < 30 ? 'esticado para baixo' : '', 'rsi');
+  const k = S.stK[i], d = S.stD[i]; add('Estocástico (14,3)', k, k > 80 || k < 20 ? 0 : k > d && k > 50 ? 1 : k < d && k < 50 ? -1 : 0, k > 80 ? 'esticado para cima' : k < 20 ? 'esticado para baixo' : '', 'esto');
+  add('MACD (12,26)', S.macd[i], S.macd[i] > S.sig[i] ? 1 : -1, '', 'macd');
+  const w = S.wr[i]; add('Williams %R', w, w > -20 || w < -80 ? 0 : w > -50 ? 1 : -1, w > -20 ? 'esticado para cima' : w < -80 ? 'esticado para baixo' : '', 'wr');
+  const cc = S.cci[i]; add('CCI (14)', cc, cc > 100 ? 1 : cc < -100 ? -1 : 0, '', 'cci');
+  add('ROC (12)', S.roc[i], S.roc[i] > 0 ? 1 : S.roc[i] < 0 ? -1 : 0, '', 'roc');
+  const ax = S.adx.o[i]; add('ADX (14)', ax, ax > 25 ? (S.adx.pd[i] > S.adx.md[i] ? 1 : -1) : 0, ax > 25 ? 'tendência firme' : 'sem tendência firme', 'adx');
+  S.MA.forEach(m => { [['MM', m.s[i]], ['MME', m.e[i]]].forEach(([t, x]) => v.push({ nome: `${t} ${m.p}`, val: x, voto: isFinite(x) ? (c > x ? 1 : c < x ? -1 : 0) : NaN, tipo: 'mm' })); });
+  return v;
+}
+function tecPlacar(vs) {
+  const ok = vs.filter(x => isFinite(x.voto)), A = ok.filter(x => x.voto > 0).length, B = ok.filter(x => x.voto < 0).length, N = ok.length - A - B, T = ok.length || 1;
+  const s = (A - B) / T, top = Math.max(A, B) / T;
+  const z = top >= .8 ? (A > B ? 2 : -2) : s >= .2 ? 1 : s <= -.2 ? -1 : 0;
+  return { A, B, N, T: ok.length, s, z, conc: top };
+}
+const TEC_Z = { '2': ['Alta forte', 'g'], '1': ['Alta', 'g'], '0': ['Neutro', 'n'], '-1': ['Baixa', 'r'], '-2': ['Baixa forte', 'r'] };
+function tecCalc(code, tf) {
+  const g = GRF[code]; if (!g || !g.d || g.d.length < 60) return null;
+  const k = code + tf + g.d.length + g.d[g.d.length - 1][0]; if (TEC_MEMO[k]) return TEC_MEMO[k];
+  const rows = tf === 'w' ? tecSemanal(g.d) : g.d; if (rows.length < 30) return null;
+  const S = tecSeries(rows), i = S.n - 1, vs = tecVotos(S, i);
+  const res = { tf, data: rows[i][0], ind: vs.filter(x => x.tipo === 'ind'), mm: vs.filter(x => x.tipo === 'mm') };
+  res.pInd = tecPlacar(res.ind); res.pMM = tecPlacar(res.mm); res.pRes = tecPlacar(vs);
+  /* grau de certeza medido: nos dias passados em que o resumo ficou na mesma zona, quantas vezes o preço andou nessa direção depois */
+  const H = tf === 'w' ? 2 : 10, z = res.pRes.z; let ac = 0, tot = 0;
+  if (z !== 0) for (let j = 30; j + H < S.n; j++) { const pj = tecPlacar(tecVotos(S, j)); if (Math.sign(pj.z) !== Math.sign(z) || (Math.abs(z) === 2) !== (Math.abs(pj.z) === 2)) continue; tot++; if ((S.C[j + H] - S.C[j]) * Math.sign(z) > 0) ac++; }
+  res.bt = { H, ac, tot, taxa: tot ? ac / tot : NaN };
+  return (TEC_MEMO[k] = res);
+}
+function tecGauge(p, titulo, grande) {
+  const [nome, cor] = TEC_Z[p.z], ang = Math.max(-84, Math.min(84, p.s * 84));
+  return `<div class="tg${grande ? ' tgb' : ''}"><b class="tg-t">${titulo}</b>
+    <svg viewBox="0 0 200 112" aria-hidden="true">
+      <path d="M18 100 A82 82 0 0 1 32.7 53.1" class="a r2"/><path d="M36.4 48.2 A82 82 0 0 1 72.3 22.8" class="a r1"/><path d="M78.1 21 A82 82 0 0 1 121.9 21" class="a n"/><path d="M127.7 22.8 A82 82 0 0 1 163.6 48.2" class="a g1"/><path d="M167.3 53.1 A82 82 0 0 1 182 100" class="a g2"/>
+      <g class="tg-ag" style="--ang:${ang.toFixed(1)}deg"><line x1="100" y1="100" x2="100" y2="36"/></g><circle cx="100" cy="100" r="6"/>
+    </svg>
+    <span class="tg-p ${cor}">${nome}</span>
+    <span class="tg-c"><i class="g">Alta ${p.A}</i><i>Neutro ${p.N}</i><i class="r">Baixa ${p.B}</i></span></div>`;
+}
+const tecFmt = v => isFinite(v) ? nf(v, Math.abs(v) >= 100 ? 0 : 2) : '—';
+function tecHTML(code) {
+  const g = GRF[code]; if (g === undefined) return '';
+  const r = tecCalc(code, TEC_TF);
+  if (!r) return g && g.d ? '' : `<section class="card tec"><div class="row between"><h3>Termômetro técnico</h3></div><p class="tiny dim">O histórico diário desta ação ainda está sendo preparado. Volte amanhã.</p></section>`;
+  const bt = r.bt, nz = TEC_Z[r.pRes.z][0].toLowerCase(), un = TEC_TF === 'w' ? 'semanas' : 'pregões';
+  const cert = r.pRes.z === 0 ? `<p>Os indicadores estão divididos: não há sinal claro agora.</p>`
+    : bt.tot < 8 ? `<p>Poucos casos parecidos nos últimos 12 meses para medir (${bt.tot}).</p>`
+    : `<p>Nos últimos 12 meses, em ${bt.tot} ${un} com sinal de ${nz} nesta ação, o preço estava ${r.pRes.z > 0 ? 'mais alto' : 'mais baixo'} ${bt.H} ${un} depois em ${bt.ac} (<b>${pct(bt.taxa, 0)}</b>).</p>`;
+  const nivel = ['Quanto esse sinal acertou', 'n'];
+  const linha = x => `<div class="tl"><span>${x.nome}${x.inf ? ' ' + iB('t_' + x.inf) : ''}</span><span class="v">${tecFmt(x.val)}</span><span class="${x.voto > 0 ? 'g' : x.voto < 0 ? 'r' : 'n'}">${!isFinite(x.voto) ? 'sem dados' : x.voto > 0 ? 'Alta' : x.voto < 0 ? 'Baixa' : 'Neutro'}${x.txt ? `<small>${x.txt}</small>` : ''}</span></div>`;
+  return `<section class="card tec">
+    <div class="row between"><h3>Termômetro técnico</h3><div class="tec-tf" role="tablist">${[['d', 'Diário'], ['w', 'Semanal']].map(([k, n]) => `<button data-tectf="${k}" class="${TEC_TF === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+    <p class="tiny dim">Lê o movimento do preço com ${r.ind.length} indicadores e ${r.mm.length} médias móveis. Sinal forte só quando 80% ou mais concordam.</p>
+    ${tecGauge(r.pRes, 'Resumo', true)}
+    <div class="tec-2">${tecGauge(r.pInd, 'Indicadores')}${tecGauge(r.pMM, 'Médias móveis')}</div>
+    <div class="tec-cert ${nivel[1]}"><b>${nivel[0]}</b>${cert}<p class="tiny dim">Concordância agora: ${pct(r.pRes.conc, 0)} dos sinais apontam ${r.pRes.A >= r.pRes.B ? 'alta' : 'baixa'}. Somando todas as ações da B3 no último ano, sinais assim acertaram perto de metade das vezes: é um termômetro do momento, não uma previsão.</p></div>
+    <details class="tec-det"><summary>Ver cada indicador</summary>${r.ind.map(linha).join('')}<div class="tl h"><span>Médias móveis</span></div>${r.mm.map(linha).join('')}</details>
+    <p class="tiny dim">Análise técnica olha só o preço passado e muda todo dia. Use junto com os 4 critérios. Educativo, não é recomendação de compra ou venda. Fechamento B3 de ${r.data.slice(4, 6)}/${r.data.slice(2, 4)}/20${r.data.slice(0, 2)}.</p>
+  </section>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-tectf]'); if (!b) return; TEC_TF = b.dataset.tectf; render(); });
 function acaoGraficos(code) {
   if (!code || !Q(code)) return '';
   if (GRF[code] === undefined) { loadG(code); return gCarregando; }
