@@ -836,6 +836,10 @@
     {
      "data": "2026-12-08",
      "video": "2026-12-08_manha"
+    },
+    {
+     "data": "2026-12-17",
+     "video": "2026-12-17_manha"
     }
    ]
   },
@@ -1143,6 +1147,10 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_noite"
+    },
+    {
+     "data": "2026-12-17",
+     "video": "2026-12-17_manha"
     }
    ]
   },
@@ -1266,6 +1274,10 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_ranking"
+    },
+    {
+     "data": "2026-12-17",
+     "video": "2026-12-17_manha"
     }
    ]
   },
@@ -2171,6 +2183,10 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_noite"
+    },
+    {
+     "data": "2026-12-17",
+     "video": "2026-12-17_manha"
     }
    ]
   },
@@ -3437,6 +3453,10 @@
     {
      "data": "2026-12-08",
      "video": "2026-12-08_noite"
+    },
+    {
+     "data": "2026-12-17",
+     "video": "2026-12-17_manha"
     }
    ]
   },
@@ -3888,6 +3908,10 @@
     {
      "data": "2026-12-10",
      "video": "2026-12-10_noite"
+    },
+    {
+     "data": "2026-12-17",
+     "video": "2026-12-17_manha"
     }
    ]
   },
@@ -5332,6 +5356,83 @@
    "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, arms raised, shocked amazed open mouth, full body, inside a gigantic luxurious golden bank vault at night. On the left and right, tall dark shelves packed with dozens of plain dark leather folders in shadow. Above him exactly seven glowing golden folders arranged in a single neat arc like a rainbow, seven folders only, bright light rays and sparkles. WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), low angle heroic camera, gold bars and coins on the marble floor. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
    "criada": "2026-12-16",
    "usos": []
+  },
+  {
+   "id": "d9414878a6",
+   "arquivo": "img/d9414878a6.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "agência bancária vermelha e dourada",
+    "etiqueta de preço dourada gigante",
+    "ratoeira",
+    "noite",
+    "chuva",
+    "susto",
+    "banco",
+    "Bradesco",
+    "ação barata",
+    "promoção ou armadilha"
+   ],
+   "prompt": "WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details. an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shocked with mouth wide open and both hands on his cheeks, in front of a huge luxurious red and gold bank building with marble columns, a gigantic blank golden price tag hanging from the bank facade by a golden rope, the bank sits on top of a giant golden mousetrap, gold coins on the wet ground, Brazilian avenue at night with palm trees and everyday people with umbrellas, light cold rain, blue light with warm gold glow. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-17",
+   "usos": [
+    {
+     "data": "2026-12-17",
+     "video": "2026-12-17_manha"
+    }
+   ]
+  },
+  {
+   "id": "000af48c96",
+   "arquivo": "img/000af48c96.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "saguão da bolsa de valores",
+    "escadaria dourada descendo",
+    "moedas",
+    "maleta",
+    "noite",
+    "chuva",
+    "queda",
+    "ação caiu",
+    "preocupação",
+    "bancos"
+   ],
+   "prompt": "EXTREME WIDE ESTABLISHING SHOT from far away, the character is a TINY full body figure at the very bottom of the frame (one quarter of the image height), camera far back, huge architecture above him, the upper half shows the very detailed environment with clear storytelling details. an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, scared, hands on his head, at the bottom of a giant golden staircase that goes steeply down from the upper left to the lower right, gold coins and a red leather briefcase with banknotes tumbling down the steps, inside a grand stock exchange hall at night with tall windows, storm and rain outside, blurred traders in the background, cold blue light. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-17",
+   "usos": [
+    {
+     "data": "2026-12-17",
+     "video": "2026-12-17_manha"
+    }
+   ]
+  },
+  {
+   "id": "2bbedf8464",
+   "arquivo": "img/2bbedf8464.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "cofre de banco",
+    "pilha de envelopes de contas",
+    "fila de clientes",
+    "calote",
+    "inadimplência",
+    "dívida",
+    "chuva",
+    "preocupação",
+    "banco"
+   ],
+   "prompt": "EXTREME WIDE ESTABLISHING SHOT from far away, the character is a TINY full body figure at the very bottom of the frame (one quarter of the image height), camera far back, huge architecture above him, the upper half shows the very detailed environment with clear storytelling details. an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried, pushing a heavy stack of blank white envelopes against the half open round door of a bank vault, blank envelopes flying everywhere like a storm, empty wallets on the marble floor, a long line of ordinary Brazilian customers with empty pockets in the background of a luxurious bank hall, rain on the tall windows, cold blue light mixed with gold. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-17",
+   "usos": [
+    {
+     "data": "2026-12-17",
+     "video": "2026-12-17_manha"
+    }
+   ]
   }
  ]
 }
