@@ -666,6 +666,10 @@
     {
      "data": "2026-12-10",
      "video": "2026-12-10_noite"
+    },
+    {
+     "data": "2026-12-18",
+     "video": "2026-12-18_manha"
     }
    ]
   },
@@ -702,6 +706,10 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_noite"
+    },
+    {
+     "data": "2026-12-18",
+     "video": "2026-12-18_manha"
     }
    ]
   },
@@ -815,6 +823,10 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_noite_tiktok"
+    },
+    {
+     "data": "2026-12-18",
+     "video": "2026-12-18_manha"
     }
    ]
   },
@@ -1487,6 +1499,10 @@
     {
      "data": "2026-12-10",
      "video": "2026-12-10_manha"
+    },
+    {
+     "data": "2026-12-18",
+     "video": "2026-12-18_manha"
     }
    ]
   },
@@ -1878,6 +1894,10 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_manha"
+    },
+    {
+     "data": "2026-12-18",
+     "video": "2026-12-18_manha"
     }
    ]
   },
@@ -2170,6 +2190,10 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_manha"
+    },
+    {
+     "data": "2026-12-18",
+     "video": "2026-12-18_manha"
     }
    ]
   },
@@ -2468,6 +2492,10 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_noite"
+    },
+    {
+     "data": "2026-12-18",
+     "video": "2026-12-18_manha"
     }
    ]
   },
@@ -3615,6 +3643,10 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_noite"
+    },
+    {
+     "data": "2026-12-18",
+     "video": "2026-12-18_manha_tiktok"
     }
    ]
   },
@@ -3960,6 +3992,10 @@
     {
      "data": "2026-12-10",
      "video": "2026-12-10_noite"
+    },
+    {
+     "data": "2026-12-18",
+     "video": "2026-12-18_manha"
     }
    ]
   },
@@ -5534,6 +5570,36 @@
     {
      "data": "2026-12-17",
      "video": "2026-12-17_noite"
+    }
+   ]
+  },
+  {
+   "id": "a7da0f5332",
+   "arquivo": "img/a7da0f5332.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "terraço de cobertura à noite",
+    "torre de celular dourada iluminada",
+    "celular brilhando na mão",
+    "maleta",
+    "moedas de ouro",
+    "fonte",
+    "espanto",
+    "euforia",
+    "surpresa",
+    "telefonia",
+    "operadora",
+    "Vivo",
+    "sócio",
+    "gancho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, amazed and euphoric with mouth open, holding up a giant glowing smartphone in one hand and an open briefcase overflowing with Brazilian real banknotes and gold coins in the other, standing on a luxury rooftop at night in São Paulo, a huge illuminated telecom cell tower with antennas right behind him glowing with golden light, golden coins raining down from the tower like a fountain, city skyline with thousands of lit windows, ordinary Brazilian people on the street below looking at their phones, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-18",
+   "usos": [
+    {
+     "data": "2026-12-18",
+     "video": "2026-12-18_manha"
     }
    ]
   }
