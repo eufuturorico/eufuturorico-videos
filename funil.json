@@ -7,10 +7,10 @@
   "checkout": 43,
   "outra": 23,
   "preco": 277,
-  "teste": 267,
+  "teste": 268,
   "venda": 2,
-  "visita": 1602,
-  "rolou": 462,
+  "visita": 1605,
+  "rolou": 463,
   "assinatura": 1,
   "renovacao": 1
  },
@@ -836,7 +836,7 @@
     "preco": 3,
     "rolou": 9,
     "teste": 3,
-    "visita": 21
+    "visita": 23
    },
    "youtube.comentario.2026-12-18_noite": {
     "preco": 1,
@@ -861,6 +861,11 @@
     "rolou": 2,
     "teste": 2,
     "visita": 2
+   },
+   "direto": {
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
    }
   }
  }
