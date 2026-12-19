@@ -5,12 +5,12 @@
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign.",
  "total": {
   "outra": 24,
-  "preco": 259,
-  "teste": 256,
-  "visita": 1520,
+  "preco": 269,
+  "teste": 258,
+  "visita": 1564,
   "checkout": 43,
   "venda": 2,
-  "rolou": 419,
+  "rolou": 439,
   "assinatura": 1,
   "renovacao": 1
  },
@@ -815,20 +815,20 @@
   "2026-12-18": {
    "tiktok.referencia": {
     "checkout": 2,
-    "preco": 39,
-    "rolou": 85,
-    "teste": 6,
-    "visita": 240
+    "preco": 47,
+    "rolou": 101,
+    "teste": 8,
+    "visita": 279
    },
    "direto": {
-    "preco": 1,
-    "rolou": 1,
-    "visita": 1
+    "preco": 2,
+    "rolou": 2,
+    "visita": 2
    },
    "robo.tiktok.referencia": {
-    "preco": 2,
-    "rolou": 3,
-    "visita": 24
+    "preco": 3,
+    "rolou": 6,
+    "visita": 28
    },
    "youtube.comentario.2026-12-18_manha": {
     "preco": 1,
