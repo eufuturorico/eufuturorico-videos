@@ -1,46 +1,19 @@
 {
  "ok": true,
  "dias": 30,
- "desde": "2026-11-20",
+ "desde": "2026-11-21",
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign.",
  "total": {
-  "checkout": 43,
-  "outra": 23,
-  "preco": 277,
-  "teste": 268,
-  "venda": 2,
-  "visita": 1605,
+  "checkout": 38,
+  "outra": 22,
+  "preco": 272,
+  "teste": 262,
+  "visita": 1594,
   "rolou": 463,
   "assinatura": 1,
   "renovacao": 1
  },
  "porDiaOrigem": {
-  "2026-11-20": {
-   "ig": {
-    "checkout": 2,
-    "preco": 1,
-    "venda": 1,
-    "visita": 3
-   },
-   "instagram": {
-    "checkout": 3,
-    "preco": 1,
-    "teste": 1,
-    "venda": 1,
-    "visita": 3
-   },
-   "direto": {
-    "outra": 1,
-    "preco": 1,
-    "teste": 1,
-    "visita": 1
-   },
-   "youtube": {
-    "preco": 2,
-    "teste": 4,
-    "visita": 4
-   }
-  },
   "2026-11-21": {
    "tiktok": {
     "checkout": 2,
