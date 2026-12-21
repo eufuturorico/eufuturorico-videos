@@ -1023,12 +1023,14 @@ h3{font-size:17px;letter-spacing:-.01em}
     bindBuy();
     $('dback').onclick = () => { dcode.value = LIVRE; rodar(); };
   }
-  async function rodar() {
+  let rodou = false;
+  async function rodar(auto) {
+    rodou = true;
     const cod = (dcode.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     dcode.value = cod; marcaChip(cod);
     if (!cod) return;
     if (cod !== LIVRE) { try { await carregar(); } catch (e) {} if (modo !== 'acoes') return; travado(cod); return; }
-    ev('teste');
+    ev(auto === true ? 'viu_teste' : 'teste');
     dres.innerHTML = `<div class="dload"><p id="l1"><i>○</i>Balanço da Petrobras na CVM</p><p id="l2"><i>○</i>Último fechamento na B3</p><p id="l3"><i>○</i>Selic no Banco Central</p></div>`;
     const passo = (id, ms) => new Promise(r => setTimeout(() => { const el = $(id); if (el) { el.classList.add('on'); el.querySelector('i').textContent = '✓'; } r(); }, ms));
     let d;
@@ -1157,7 +1159,7 @@ h3{font-size:17px;letter-spacing:-.01em}
       + '<p class="dsrc">Simulação educativa. Não é promessa de rendimento nem recomendação de investimento.</p>';
     bindBuy();
   }
-  const executar = () => modo === 'acoes' ? rodar() : modo === 'eua' ? rodarEUA() : modo === 'fiis' ? rodarFII() : rodarRF();
+  const executar = () => (rodou = true, modo) === 'acoes' ? rodar() : modo === 'eua' ? rodarEUA() : modo === 'fiis' ? rodarFII() : rodarRF();
   document.querySelectorAll('#dtipo button').forEach(b => b.onclick = () => {
     modo = b.dataset.m;
     document.querySelectorAll('#dtipo button').forEach(z => z.classList.toggle('on', z === b));
@@ -1171,7 +1173,9 @@ h3{font-size:17px;letter-spacing:-.01em}
   document.querySelectorAll('#dchips button').forEach(b => b.onclick = () => { dcode.value = b.dataset.d; executar(); });
   const mq = new URLSearchParams(location.search).get('modo');
   if (mq && ['eua', 'fiis', 'rf'].includes(mq)) { const b = document.querySelector(`#dtipo [data-m="${mq}"]`); if (b) setTimeout(() => b.click(), 300); }
-  else if (location.hash === '#teste') setTimeout(rodar, 400);
+  else if (location.hash === '#teste') { rodou = true; setTimeout(rodar, 400); }
+  // Quem rola até o teste já vê a Petrobras analisada, sem precisar tocar em "Analisar" (conta como viu_teste, não como teste).
+  if ('IntersectionObserver' in window) { const ot = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; ot.disconnect(); if (!rodou && modo === 'acoes' && dcode.value === LIVRE && document.activeElement !== dcode) rodar(true); }, { rootMargin: '0px 0px -15% 0px' }); ot.observe($('dform')); }
   carregar().then(d => {
     const q = d.acoes && d.acoes[LIVRE], sel = d.mercado && d.mercado.selic; if (!q || !sel) throw new Error('sem dados');
     const r = analisar(q, sel.valor), V = { ok: 'Passou com folga', mid: 'Passou, sem folga', no: 'Não passou' }[r.verdict];
@@ -1179,7 +1183,7 @@ h3{font-size:17px;letter-spacing:-.01em}
     $('hlrow').innerHTML = `<span class="hl-v hl-${r.verdict}"><b>${V}</b><small>${r.okN} de 4 critérios do filtro</small><span class="dots">${r.c.map(c => `<i class="${c.ok ? 'ok' : 'no'}"></i>`).join('')}</span></span><span class="hl-k"><small>Preço hoje</small><b>${rs(q.preco)}</b></span><span class="hl-k"><small>Cara ou barata?</small><b>${pz}</b></span><span class="hl-k"><small>R$ 1 mil paga</small><b class="g">${rs(1000 * (q.dy || 0) / 12)}<em>/mês</em></b></span>`;
   }).catch(() => { $('hlive').hidden = true; });
   const irPara = id => { const el = id && document.getElementById(id); if (!el) return false; document.documentElement.classList.add('cvall'); requestAnimationFrame(() => requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }))); return true; };
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); if (irPara(id)) { e.preventDefault(); history.replaceState(null, '', '#' + id); if (id === 'teste') setTimeout(executar, 700); } });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); if (irPara(id)) { e.preventDefault(); history.replaceState(null, '', '#' + id); if (id === 'teste') { rodou = true; setTimeout(executar, 700); } } });
   if (location.hash.length > 1 && location.hash !== '#teste') irPara(location.hash.slice(1));
   if ('IntersectionObserver' in window) { const op = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ev('preco'); op.disconnect(); } }); op.observe($('preco')); }
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
