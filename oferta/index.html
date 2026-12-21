@@ -470,11 +470,12 @@ section[id]{scroll-margin-top:60px}
 .pmod{position:fixed;inset:0;z-index:100;display:grid;align-items:end;justify-items:center}
 .pmod[hidden]{display:none}
 .pmod-bg{position:absolute;inset:0;background:rgba(5,7,20,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s}
-.pmod-box{position:relative;width:min(560px,100%);padding:26px 18px calc(22px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;background:linear-gradient(180deg,#141C4A,#0B1030);border:1px solid rgba(245,193,61,.3);border-bottom:0;transform:translateY(100%);transition:transform .22s ease-out;text-align:center}
+.pmod-box{position:relative;width:min(560px,100%);max-height:100dvh;overflow-y:auto;padding:26px 18px calc(22px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;background:linear-gradient(180deg,#141C4A,#0B1030);border:1px solid rgba(245,193,61,.3);border-bottom:0;transform:translateY(100%);transition:transform .22s ease-out;text-align:center}
 .pmod.on .pmod-bg{opacity:1}.pmod.on .pmod-box{transform:none}
 .pmod-box h3{font:900 26px var(--display);letter-spacing:-.02em;margin:8px 0 6px}
 .pmod-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--txt);font-size:22px;cursor:pointer}
-.pmod-g{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+.pmod-g{margin:0 0 20px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.pmod-t{margin-top:14px}
 .bt2{display:grid;line-height:1.15;text-align:left}.bt2 small{font-size:13px;font-weight:600;opacity:.75;white-space:nowrap}
 @media(min-width:640px){.pmod{align-items:center}.pmod-box{border-radius:28px;border-bottom:1px solid rgba(245,193,61,.3)}}
 .hlive{display:grid;gap:10px;margin:0 0 24px;padding:14px 16px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(245,193,61,.32);box-shadow:0 18px 44px rgba(0,0,0,.35);color:var(--txt);text-decoration:none;max-width:540px;transition:transform .15s,border-color .2s}
@@ -890,10 +891,10 @@ h3{font-size:17px;letter-spacing:-.01em}
   </div>
 </footer>
 
-<div class="pmod" id="pmod" hidden role="dialog" aria-modal="true" aria-labelledby="pmodt"><div class="pmod-bg" data-fecha></div><div class="pmod-box"><button class="pmod-x" data-fecha aria-label="Fechar">×</button><span class="kicker"><b>Carteira Inteligente</b></span><h3 id="pmodt">Escolha seu plano</h3><p class="pmod-g">Garantia de 7 dias nos dois planos · Pix ou cartão · Kiwify</p><div class="planos">
+<div class="pmod" id="pmod" hidden role="dialog" aria-modal="true" aria-labelledby="pmodt"><div class="pmod-bg" data-fecha></div><div class="pmod-box"><button class="pmod-x" data-fecha aria-label="Fechar">×</button><span class="kicker"><b>Carteira Inteligente</b></span><h3 id="pmodt">Escolha seu plano</h3><p class="pmod-g">Ações, FIIs, EUA, renda fixa, ranking e gastos.<br>Garantia de 7 dias: não gostou, 100% de volta.</p><div class="planos">
         <div class="pl pl-m"><span class="pl-n">Mensal</span><p class="pl-p"><sup>R$</sup>9,90<small>/mês</small></p><p class="pl-d">Uns 33 centavos por dia · cancele quando quiser</p><a class="btn ghost full" href="#" data-plano="mensal" rel="noopener">Assinar mensal</a></div>
         <div class="pl pl-v"><span class="pl-badge">Mais vantajoso</span><span class="pl-n">Vitalício</span><p class="pl-p"><sup>R$</sup>47<small>uma vez</small></p><p class="pl-d">Menos que 5 meses do mensal, e é seu para sempre</p><a class="btn full" href="#" data-plano="vitalicio" rel="noopener">Quero o vitalício</a></div>
-      </div><p class="passo">Na próxima tela: nome, e-mail e Pix ou cartão. O acesso chega no seu e-mail em instantes.</p><p class="passo"><a href="https://ig.me/m/eu.futuro.rico" target="_blank" rel="noopener">Dúvida antes de comprar? Fale comigo no direct</a></p></div></div>
+      </div><p class="passo">Na próxima tela: nome, e-mail e Pix ou cartão. O acesso chega no seu e-mail em instantes.</p><button type="button" class="btn ghost full pmod-t" id="pmteste">Ver antes: a Petrobras analisada hoje</button><p class="passo"><a href="https://ig.me/m/eu.futuro.rico" target="_blank" rel="noopener">Dúvida antes de comprar? Fale comigo no direct</a></p></div></div>
 <div class="sticky" id="sticky"><div class="p"><b>R$ 9,90/mês</b><small>ou R$ 47 vitalício</small></div><a class="btn" href="#preco" data-buy>Quero o app</a></div>
 
 <script>
@@ -946,6 +947,7 @@ h3{font-size:17px;letter-spacing:-.01em}
   function fecharPlanos() { pm.classList.remove('on'); document.body.style.overflow = ''; setTimeout(() => { pm.hidden = true; }, 220); }
   pm.querySelectorAll('[data-fecha]').forEach(b => b.addEventListener('click', fecharPlanos));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pm.hidden) fecharPlanos(); });
+  $('pmteste').addEventListener('click', () => { fecharPlanos(); if (modo !== 'acoes') document.querySelector('#dtipo [data-m="acoes"]').click(); dcode.value = LIVRE; rodou = true; if (irPara('teste')) setTimeout(executar, 700); });
   document.querySelectorAll('[data-buy]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrirPlanos(); }));
 
   /* ---------- teste com a PETR4 ---------- */
