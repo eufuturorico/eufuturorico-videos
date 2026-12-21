@@ -6,10 +6,10 @@
  "total": {
   "checkout": 36,
   "outra": 20,
-  "preco": 275,
-  "teste": 255,
-  "visita": 1584,
-  "rolou": 472,
+  "preco": 279,
+  "teste": 263,
+  "visita": 1595,
+  "rolou": 480,
   "assinatura": 1,
   "renovacao": 1
  },
@@ -852,8 +852,35 @@
    }
   },
   "2026-12-21": {
-   "direto": {
+   "youtube.comentario.2026-12-21_manha": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
     "visita": 2
+   },
+   "youtube.comentario.2026-12-21_ranking": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-21_manha": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-21_ranking": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "direto": {
+    "visita": 4
+   },
+   "robo.direto": {
+    "visita": 1
    }
   }
  }
