@@ -1,6 +1,6 @@
 import { resumo } from '../lib/funil.mjs';
 
-const ABERTOS = ['visita', 'rolou', 'teste', 'outra', 'preco', 'checkout', 'venda', 'assinatura', 'renovacao', 'cancelamento', 'reembolso'];
+const ABERTOS = ['visita', 'rolou', 'teste', 'outra', 'preco', 'checkout', 'venda', 'assinatura', 'renovacao', 'cancelamento', 'reembolso', 'planos', 'plano_mensal', 'plano_vitalicio', 'viu_teste', 'teste_eua', 'teste_fii', 'teste_rf'];
 const filtra = o => Object.fromEntries(Object.entries(o || {}).filter(([k]) => ABERTOS.includes(k)));
 
 export default async (req) => {

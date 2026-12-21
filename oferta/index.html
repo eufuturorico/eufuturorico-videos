@@ -917,6 +917,8 @@ h3{font-size:17px;letter-spacing:-.01em}
     const ref = (document.referrer || '').toLowerCase();
     const s = /instagram/.test(ref) ? 'instagram' : /youtu/.test(ref) ? 'youtube' : /tiktok/.test(ref) ? 'tiktok' : /google\./.test(ref) ? 'google' : /facebook|fb\./.test(ref) ? 'facebook' : /whatsapp|wa\.me/.test(ref) ? 'whatsapp' : ref && !ref.includes(location.host) ? 'outro' : 'direto';
     ori = { s, m: ref ? 'referencia' : '', c: '', t: Date.now() };
+    // ttclid = clique em anúncio ou post impulsionado do TikTok: separa o tráfego pago do link da bio.
+    if (qs.get('ttclid')) ori = { s: 'tiktok', m: 'paid', c: 'ttclid', t: Date.now() };
   }
   ls.set('efr.ori', JSON.stringify(ori));
   const enviado = {};
@@ -939,11 +941,11 @@ h3{font-size:17px;letter-spacing:-.01em}
     const m = a.dataset.plano === 'mensal';
     if (m && !temMes) { a.closest('.pl').remove(); return; }
     a.href = m ? LINK_MES : LINK;
-    a.addEventListener('click', () => { ev('checkout'); fecharPlanos(); });
+    a.addEventListener('click', () => { ev('checkout'); ev(m ? 'plano_mensal' : 'plano_vitalicio'); fecharPlanos(); });
   });
   if (!temMes) document.querySelectorAll('.planos').forEach(p => p.classList.add('um'));
   const pm = $('pmod');
-  function abrirPlanos() { ev('preco'); pm.hidden = false; requestAnimationFrame(() => pm.classList.add('on')); document.body.style.overflow = 'hidden'; }
+  function abrirPlanos() { ev('preco'); ev('planos'); pm.hidden = false; requestAnimationFrame(() => pm.classList.add('on')); document.body.style.overflow = 'hidden'; }
   function fecharPlanos() { pm.classList.remove('on'); document.body.style.overflow = ''; setTimeout(() => { pm.hidden = true; }, 220); }
   pm.querySelectorAll('[data-fecha]').forEach(b => b.addEventListener('click', fecharPlanos));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pm.hidden) fecharPlanos(); });

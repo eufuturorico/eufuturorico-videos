@@ -1,6 +1,6 @@
 import { registrar } from '../lib/funil.mjs';
 
-const PUBLICOS = ['visita', 'rolou', 'teste', 'outra', 'preco', 'checkout'];
+const PUBLICOS = ['visita', 'rolou', 'teste', 'outra', 'preco', 'checkout', 'planos', 'plano_mensal', 'plano_vitalicio', 'viu_teste', 'teste_eua', 'teste_fii', 'teste_rf'];
 // Robôs e prévias de link (YouTube, Google, redes, ferramentas) abrem a página e rodam o JS: não entram no funil.
 const ROBO = /bot|crawl|spider|slurp|preview|headless|lighthouse|phantom|puppeteer|playwright|facebookexternalhit|meta-externalagent|whatsapp|telegram|discord|skype|slack|google-|googleother|apis-google|mediapartners|feedfetcher|python|curl|wget|httpclient|okhttp|axios|node-fetch|go-http/i;
 export const ehRobo = (ua) => !ua || ua.length < 20 || ROBO.test(ua);
