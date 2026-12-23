@@ -1,4 +1,5 @@
 import { getStore } from '@netlify/blobs';
+import { ANTIGO } from './site.mjs';
 import { createHmac, createHash, timingSafeEqual, randomInt } from 'node:crypto';
 
 export const env = k => (globalThis.Netlify ? Netlify.env.get(k) : process.env[k]) || '';
@@ -41,10 +42,9 @@ export async function acessoAtivo(email) {
 export const hashCodigo = (email, cod) => createHash('sha256').update(email + ':' + cod + ':' + env('SESSION_SECRET')).digest('hex');
 export const gerarCodigo = () => String(randomInt(0, 1e6)).padStart(6, '0');
 
-export async function enviarEmail(para, nome, cod) {
+export async function enviarEmail(para, nome, cod, site = ANTIGO) {
   const key = env('BREVO_API_KEY'), from = env('MAIL_FROM');
   if (!key || !from) return { ok: false, motivo: 'email_nao_configurado' };
-  const site = env('URL') || 'https://eufuturorico.netlify.app';
   const html = `<!doctype html><html><body style="margin:0;background:#0A0E24;font-family:Arial,Helvetica,sans-serif;color:#fff">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table width="100%" style="max-width:420px;background:#121845;border-radius:20px;padding:28px" cellpadding="0" cellspacing="0"><tr><td>

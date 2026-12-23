@@ -1,12 +1,12 @@
 import { createHmac } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { env, enviarBrevo, normEmail } from './acesso.mjs';
+import { siteVenda } from './site.mjs';
 
 export const recuperas = () => getStore({ name: 'recupera', consistency: 'strong' });
 export const CHECKOUT = 'https://pay.kiwify.com.br/YDH2bQZ';
 export const PASSOS_H = [1, 24, 72];
 
-const site = () => (env('URL') || 'https://eufuturorico.netlify.app').replace(/\/$/, '');
 const segredo = () => env('SESSION_SECRET') || env('WEBHOOK_KEY') || 'efr';
 export const assinaSair = e => createHmac('sha256', segredo()).update('sair:' + normEmail(e)).digest('hex').slice(0, 24);
 const limpa = t => String(t || '').replace(/[<>&"]/g, '');
@@ -68,7 +68,7 @@ const MODELOS = [
 export function montarRecupera(passo, r) {
   const m = MODELOS[passo], pn = limpa(r.nome).split(' ')[0], ola = pn ? `Oi, ${pn}!` : 'Oi!';
   const link = linkCheckout(r, passo);
-  const sair = `${site()}/api/recupera-sair?e=${encodeURIComponent(r.email)}&t=${assinaSair(r.email)}`;
+  const sair = `${siteVenda()}/api/recupera-sair?e=${encodeURIComponent(r.email)}&t=${assinaSair(r.email)}`;
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${m.assunto}</title></head>
 <body style="margin:0;background:#0A0E24;font-family:Arial,Helvetica,sans-serif;color:#fff">
 <div style="display:none;max-height:0;overflow:hidden">${m.pre}</div>

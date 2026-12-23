@@ -1,4 +1,5 @@
 import { acessoAtivo, codigos, enviarEmail, gerarCodigo, hashCodigo, json, normEmail, emailOk } from '../lib/acesso.mjs';
+import { siteReq } from '../lib/site.mjs';
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ erro: 'metodo' }, 405);
@@ -12,7 +13,7 @@ export default async (req) => {
   if (ant && Date.now() - ant.envio < 60e3) return json({ erro: 'aguarde', segundos: Math.ceil((60e3 - (Date.now() - ant.envio)) / 1e3) }, 429);
   const cod = gerarCodigo();
   await st.setJSON(email, { h: hashCodigo(email, cod), exp: Date.now() + 15 * 60e3, tent: 0, envio: Date.now() });
-  const r = await enviarEmail(email, a.nome, cod);
+  const r = await enviarEmail(email, a.nome, cod, siteReq(req));
   if (!r.ok) { await st.delete(email); return json({ erro: r.motivo }, 503); }
   return json({ ok: true });
 };

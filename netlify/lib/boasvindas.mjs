@@ -1,4 +1,5 @@
 import { env, enviarBrevo } from './acesso.mjs';
+import { ANTIGO } from './site.mjs';
 
 const limpa = t => String(t || '').replace(/[<>&"]/g, '');
 const titulo = t => `<tr><td style="padding:22px 0 8px"><p style="margin:0;color:#F5C13D;font-weight:bold;font-size:13px;letter-spacing:1px">${t}</p></td></tr>`;
@@ -6,8 +7,7 @@ const passo = (n, t) => `<tr><td style="padding:4px 0"><table cellpadding="0" ce
 const linha = t => `<tr><td style="padding:3px 0;color:#DDE1F5;font-size:15px;line-height:1.5">${t}</td></tr>`;
 const caixa = (t, cor = '#1A2160') => `<tr><td style="padding:8px 0"><div style="background:${cor};border-radius:14px;padding:14px 16px;color:#DDE1F5;font-size:14px;line-height:1.5">${t}</div></td></tr>`;
 
-export function montarBoasVindas(nome) {
-  const site = (env('URL') || 'https://eufuturorico.netlify.app').replace(/\/$/, '');
+export function montarBoasVindas(nome, site = ANTIGO) {
   const link = site + '/?utm_source=email&utm_medium=boasvindas';
   const de = env('MAIL_FROM') || 'eufuturorico@gmail.com';
   const pn = limpa(nome).split(' ')[0];
@@ -87,7 +87,7 @@ A Carteira Inteligente é uma ferramenta educativa e não faz recomendação de 
   return { assunto: '📱 Seu acesso à Carteira Inteligente: instale em 2 minutos', html, texto };
 }
 
-export async function enviarBoasVindas(para, nome) {
-  const m = montarBoasVindas(nome);
+export async function enviarBoasVindas(para, nome, site = ANTIGO) {
+  const m = montarBoasVindas(nome, site);
   return enviarBrevo({ para, nome, assunto: m.assunto, html: m.html, texto: m.texto });
 }

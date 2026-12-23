@@ -3,6 +3,7 @@ import { acessos, codigos, env, json, normEmail, emailOk, safeEq } from '../lib/
 import { registrar } from '../lib/funil.mjs';
 import { enviarBoasVindas } from '../lib/boasvindas.mjs';
 import { recuperas } from '../lib/recupera.mjs';
+import { siteVenda, siteDe } from '../lib/site.mjs';
 import { anotar } from '../lib/webhooklog.mjs';
 
 const LIBERA = ['paid', 'approved', 'order_approved', 'order_paid', 'completed', 'compra_aprovada', 'subscription_renewed', 'subscription_active', 'subscription_created', 'subscription_started', 'assinatura_renovada', 'assinatura_ativa', 'active'];
@@ -87,13 +88,14 @@ export default async (req) => {
   await st.setJSON(email, {
     ...ant, status: novo, plano, ate, assinatura: plano === 'mensal' ? subId || ant.assinatura || '' : '', cancelada: '', atrasada: '', nome: cli.full_name || cli.first_name || cli.name || ant.nome || '',
     pedido: o.order_id || o.order_ref || ant.pedido || '', produto: (o.Product && (o.Product.product_name || o.Product.name)) || ant.produto || '',
+    site: ant.criado ? ant.site || '' : siteVenda(),
     evento: evento || status, origem: 'kiwify', atualizado: new Date().toISOString(), criado: ant.criado || new Date().toISOString()
   });
   if (!(ant.status === 'ativo' && plano === 'mensal' && ant.plano === 'mensal')) await marcar(plano === 'mensal' ? 'assinatura' : 'venda'); else await marcar('renovacao');
   try { const rs = recuperas(), rc = await rs.get(email, { type: 'json' }); if (rc) { if ((rc.enviados || []).length) await marcar('recuperado'); await rs.delete(email); } } catch (e) { console.warn('recupera limpeza', e.message); }
   if (!ant.boasVindas || ant.status !== 'ativo') {
     try {
-      const r = await enviarBoasVindas(email, cli.full_name || cli.first_name || cli.name || ant.nome || '');
+      const r = await enviarBoasVindas(email, cli.full_name || cli.first_name || cli.name || ant.nome || '', ant.criado ? siteDe(ant) : siteVenda());
       const atual = (await st.get(email, { type: 'json' })) || {};
       await st.setJSON(email, { ...atual, boasVindas: r.ok ? new Date().toISOString() : '', boasVindasErro: r.ok ? '' : r.motivo });
       console.log('boas-vindas', r.ok ? 'enviado' : 'falhou ' + r.motivo);

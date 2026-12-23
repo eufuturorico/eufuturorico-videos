@@ -2,6 +2,7 @@ import { acessos, env, json, normEmail, emailOk, safeEq, liberadosFixos } from '
 import { resumo } from '../lib/funil.mjs';
 import { enviarBoasVindas } from '../lib/boasvindas.mjs';
 import { recuperas } from '../lib/recupera.mjs';
+import { siteDe, siteVenda } from '../lib/site.mjs';
 import { registrar } from '../lib/funil.mjs';
 import { ultimos } from '../lib/webhooklog.mjs';
 
@@ -24,13 +25,13 @@ export default async (req) => {
   if (b.acao === 'liberar' || b.acao === 'bloquear' || b.acao === 'mensal') {
     const ant = (await st.get(email, { type: 'json' })) || {};
     const pl = b.acao === 'mensal' ? { plano: 'mensal', ate: new Date(Math.max(Date.now(), Date.parse(ant.ate || 0) || 0) + 30 * 864e5).toISOString(), cancelada: '' } : b.acao === 'liberar' && !b.manter ? { plano: 'vitalicio', ate: '' } : {};
-    const v = { ...ant, ...pl, status: b.acao === 'bloquear' ? 'bloqueado' : 'ativo', nome: b.nome || ant.nome || '', origem: ant.origem || 'manual', evento: 'manual', atualizado: new Date().toISOString(), criado: ant.criado || new Date().toISOString() };
+    const v = { ...ant, ...pl, status: b.acao === 'bloquear' ? 'bloqueado' : 'ativo', nome: b.nome || ant.nome || '', site: ant.criado ? ant.site || '' : siteVenda(), origem: ant.origem || 'manual', evento: 'manual', atualizado: new Date().toISOString(), criado: ant.criado || new Date().toISOString() };
     await st.setJSON(email, v);
     return json({ ok: true, email, ...v });
   }
   if (b.acao === 'boasvindas') {
     const ant = (await st.get(email, { type: 'json' })) || {};
-    const r = await enviarBoasVindas(email, b.nome || ant.nome || '');
+    const r = await enviarBoasVindas(email, b.nome || ant.nome || '', ant.criado ? siteDe(ant) : siteVenda());
     if (!r.ok) return json({ erro: r.motivo }, 502);
     if (ant.status) await st.setJSON(email, { ...ant, boasVindas: new Date().toISOString(), boasVindasErro: '' });
     return json({ ok: true });
