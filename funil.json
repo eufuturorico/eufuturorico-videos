@@ -6,14 +6,14 @@
  "total": {
   "checkout": 31,
   "outra": 14,
-  "preco": 283,
-  "teste": 251,
-  "visita": 1578,
-  "rolou": 497,
+  "preco": 293,
+  "teste": 269,
+  "visita": 1597,
+  "rolou": 516,
   "assinatura": 1,
   "renovacao": 1,
-  "planos": 1,
-  "viu_teste": 3,
+  "planos": 3,
+  "viu_teste": 4,
   "teste_eua": 1,
   "teste_fii": 1
  },
@@ -894,6 +894,69 @@
     "rolou": 2,
     "teste": 2,
     "visita": 2
+   }
+  },
+  "2026-12-23": {
+   "ig.social": {
+    "planos": 2,
+    "preco": 2,
+    "rolou": 2,
+    "teste": 1,
+    "visita": 2,
+    "viu_teste": 1
+   },
+   "youtube.comentario.2026-12-23_almoco": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.comentario.2026-12-23_manha": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.comentario.2026-12-23_ranking": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.comentario.2026-12-23_tarde": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-23_almoco": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-23_manha": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-23_ranking": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-23_tarde": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "instagram.dm.autodm_filtro": {
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
    }
   }
  }
