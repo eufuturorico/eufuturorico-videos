@@ -2,6 +2,7 @@ name: Atualizar dados do app
 on:
   schedule:
     - cron: '17 9 * * *'
+    - cron: '7 23 * * 1-5'   # reserva: o fechamento da B3 sai na mesma noite e o GitHub costuma atrasar a agenda
   workflow_dispatch:
     inputs:
       script:
