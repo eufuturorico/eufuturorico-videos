@@ -354,6 +354,10 @@
     {
      "data": "2026-12-16",
      "video": "2026-12-16_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_tarde"
     }
    ]
   },
@@ -2852,6 +2856,10 @@
     {
      "data": "2026-12-13",
      "video": "2026-12-13_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_tarde"
     }
    ]
   },
@@ -3943,6 +3951,10 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_tarde"
     }
    ]
   },
@@ -4937,6 +4949,10 @@
     {
      "data": "2026-12-20",
      "video": "2026-12-20_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_tarde"
     }
    ]
   },
@@ -5412,6 +5428,10 @@
     {
      "data": "2026-12-14",
      "video": "2026-12-14_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_tarde"
     }
    ]
   },
@@ -5773,6 +5793,10 @@
     {
      "data": "2026-12-15",
      "video": "2026-12-15_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_tarde"
     }
    ]
   },
@@ -6477,6 +6501,10 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_tarde"
     }
    ]
   },
@@ -6617,6 +6645,58 @@
     {
      "data": "2026-12-24",
      "video": "2026-12-24_almoco"
+    }
+   ]
+  },
+  {
+   "id": "ec8c67766f",
+   "arquivo": "img/ec8c67766f.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "sede de banco gigante",
+    "torre de vidro e mármore",
+    "cachoeira de moedas de ouro",
+    "relógio dourado",
+    "lucro por dia",
+    "Itaú",
+    "banco",
+    "espanto",
+    "pôr do sol dourado"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jaw dropped in huge amazement, arms wide open, standing in front of the grand entrance of a gigantic glass and marble bank headquarters tower at golden hour, an enormous golden waterfall of gold coins and stacks of real banknotes pouring from the top of the tower into a huge golden vault at his feet, a giant ornate golden clock on the facade showing one full day passing, warm golden light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-24",
+   "usos": [
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_tarde"
+    }
+   ]
+  },
+  {
+   "id": "e7bb9fb61a",
+   "arquivo": "img/e7bb9fb61a.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "fábrica de bebidas",
+    "cervejaria",
+    "tanques de cobre",
+    "garrafas",
+    "etiqueta de preço dourada gigante",
+    "armadilha",
+    "desconfiança",
+    "noite",
+    "chuva",
+    "luz azul",
+    "Ambev"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, suspicious frowning face, hand on chin, standing inside a huge luxurious beverage factory with shiny copper brewing tanks, conveyor belts full of amber glass bottles, workers in caps, a giant golden price tag hanging from the ceiling that is much too big and heavy, cracking the floor, cold blue rainy night light through tall windows, warning mood, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-24",
+   "usos": [
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_tarde"
     }
    ]
   }
