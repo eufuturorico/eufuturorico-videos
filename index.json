@@ -1512,6 +1512,10 @@
     {
      "data": "2026-12-20",
      "video": "2026-12-20_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite2"
     }
    ]
   },
@@ -3111,6 +3115,10 @@
     {
      "data": "2026-12-10",
      "video": "2026-12-10_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite2"
     }
    ]
   },
@@ -3303,6 +3311,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite2"
     }
    ]
   },
@@ -3464,6 +3476,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite2"
     }
    ]
   },
@@ -3523,6 +3539,10 @@
     {
      "data": "2026-12-19",
      "video": "2026-12-19_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite2"
     }
    ]
   },
@@ -3690,6 +3710,10 @@
     {
      "data": "2026-12-16",
      "video": "2026-12-16_ranking"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite2"
     }
    ]
   },
@@ -4018,6 +4042,10 @@
     {
      "data": "2026-12-16",
      "video": "2026-12-16_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite2"
     }
    ]
   },
@@ -6697,6 +6725,62 @@
     {
      "data": "2026-12-24",
      "video": "2026-12-24_tarde"
+    }
+   ]
+  },
+  {
+   "id": "bfb49416e8",
+   "arquivo": "img/bfb49416e8.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "fachada de banco clássico vermelho e branco",
+    "colunas",
+    "noite",
+    "chuva fria",
+    "luz azul",
+    "maleta dourada",
+    "notas voando",
+    "moedas caindo",
+    "susto",
+    "perda",
+    "banco",
+    "bradesco",
+    "ação caiu",
+    "R$ 10 mil"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shocked with mouth open, holding an open golden briefcase from which banknotes are flying away and shrinking, standing on the wet marble steps of a grand classic red and white bank headquarters with tall columns at night, cold blue rain, puddles reflecting red lights, a few gold coins rolling down the steps. WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-24",
+   "usos": [
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite2"
+    }
+   ]
+  },
+  {
+   "id": "54f1830939",
+   "arquivo": "img/54f1830939.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "salão da bolsa de banco",
+    "telões com gráficos vermelhos",
+    "seta vermelha descendo",
+    "escorregador dourado",
+    "papéis no chão",
+    "preocupação",
+    "queda da ação",
+    "noite",
+    "banco",
+    "bradesco"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried, looking up at a giant glowing red stock price line going down like a slide from a high golden peak, inside a luxury dark stock exchange hall of a big bank, huge screens with red falling charts, dusk turning into cold blue night, scattered papers. WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details. premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-24",
+   "usos": [
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite2"
     }
    ]
   }
