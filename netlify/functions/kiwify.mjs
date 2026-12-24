@@ -71,7 +71,7 @@ export default async (req) => {
     if (ja && ja.status === 'ativo') return fim({ ok: true, ignorado: 'ja_comprou' });
     const rs = recuperas(), ant = await rs.get(email, { type: 'json' });
     if (!ant || ant.comprou) {
-      await rs.setJSON(email, { email, nome: cli.full_name || cli.first_name || cli.name || o.name || b.name || '', link: o.checkout_link || b.checkout_link || '', evento: evento || status || 'abandoned', origem: src, criado: new Date().toISOString(), enviados: [] });
+      await rs.setJSON(email, { email, nome: cli.full_name || cli.first_name || cli.name || o.name || b.name || '', link: o.checkout_link || b.checkout_link || '', evento: evento || status || 'abandoned', plano: ehSub || String(o.checkout_link || b.checkout_link || '').includes('FQZNmN5') ? 'mensal' : '', origem: src, criado: new Date().toISOString(), enviados: [] });
       await marcar('abandono');
     } else if (!ant.link && (o.checkout_link || b.checkout_link)) await rs.setJSON(email, { ...ant, link: o.checkout_link || b.checkout_link });
     console.log('recuperacao agendada', evento || status, email.replace(/(.).+@/, '$1***@'));
