@@ -5,18 +5,20 @@
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign.",
  "total": {
   "checkout": 27,
-  "preco": 295,
-  "teste": 273,
-  "visita": 1604,
+  "preco": 299,
+  "teste": 282,
+  "visita": 1612,
   "outra": 13,
-  "rolou": 530,
+  "rolou": 538,
   "assinatura": 1,
   "renovacao": 1,
   "planos": 5,
   "viu_teste": 6,
   "teste_eua": 1,
   "teste_fii": 1,
-  "plano_mensal": 1
+  "plano_mensal": 1,
+  "teste_ind": 1,
+  "teste_sim": 1
  },
  "porDiaOrigem": {
   "2026-11-25": {
@@ -963,10 +965,19 @@
     "planos": 1,
     "preco": 1,
     "rolou": 1,
+    "teste": 1,
+    "teste_ind": 1,
+    "teste_sim": 1,
     "visita": 1,
     "viu_teste": 1
    },
    "youtube.comentario.2026-12-23_noite": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.comentario.2026-12-24_almoco": {
     "preco": 1,
     "rolou": 2,
     "teste": 2,
@@ -978,7 +989,19 @@
     "teste": 2,
     "visita": 2
    },
+   "youtube.comentario.2026-12-24_tarde": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
    "youtube.descricao.2026-12-23_noite": {
+    "preco": 1,
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "youtube.descricao.2026-12-24_almoco": {
     "preco": 1,
     "rolou": 1,
     "teste": 1,
@@ -990,7 +1013,18 @@
     "teste": 2,
     "visita": 2
    },
+   "youtube.descricao.2026-12-24_tarde": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
    "robo.youtube.descricao.2026-12-23_noite": {
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "robo.youtube.descricao.2026-12-24_almoco": {
     "rolou": 1,
     "teste": 1,
     "visita": 1
