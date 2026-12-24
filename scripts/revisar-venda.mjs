@@ -1,0 +1,38 @@
+// Lê todas as mensagens que o comprador recebe, nos dois planos, e aponta contradições. Não envia nada.
+// Uso: node scripts/revisar-venda.mjs        (só os problemas)
+//      node scripts/revisar-venda.mjs --ler  (também imprime os textos, para revisar como cliente)
+import { register } from 'node:module';
+import { readFileSync } from 'node:fs';
+const stub = 'data:text/javascript,' + encodeURIComponent('export const getStore=()=>({})');
+register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s,c,n){return s==='@netlify/blobs'?{url:${JSON.stringify(stub)},shortCircuit:true}:n(s,c)}`));
+const raiz = new URL('../', import.meta.url);
+const { montarRecupera } = await import(new URL('netlify/lib/recupera.mjs', raiz));
+const { montarBoasVindas } = await import(new URL('netlify/lib/boasvindas.mjs', raiz));
+const { ANTIGO, siteVenda } = await import(new URL('netlify/lib/site.mjs', raiz));
+const oferta = readFileSync(new URL('oferta/index.html', raiz), 'utf8');
+const pega = n => (oferta.match(new RegExp(`const ${n} = '([^']+)'`)) || [])[1] || '';
+const LINK = { mensal: pega('CHECKOUT_MENSAL'), vitalicio: pega('CHECKOUT') };
+const ERRADO = { mensal: /vital[ií]ci|R\$\s?47|pagamento único|uma vez só/i, vitalicio: /9,90|por mês|mensalidade|\/mês/i };
+const PROIBIDO = /gr[aá]tis|de graça|10 segundos/i;
+const semTag = h => h.replace(/<(style|title)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+const msgs = [];
+for (const plano of ['mensal', 'vitalicio']) {
+  for (let i = 0; i < 3; i++) msgs.push({ nome: `carrinho ${i + 1}`, plano, link: LINK[plano], m: montarRecupera(i, { email: 'teste@exemplo.com', nome: 'Ana', plano, link: LINK[plano] }) });
+  msgs.push({ nome: 'boas-vindas, cliente novo', plano, link: siteVenda(), m: montarBoasVindas('Ana', siteVenda(), plano) });
+  msgs.push({ nome: 'boas-vindas, cliente antigo', plano, link: ANTIGO, m: montarBoasVindas('Ana', ANTIGO, plano) });
+}
+const erros = [];
+for (const { nome, plano, link, m } of msgs) {
+  for (const [parte, t] of [['html', semTag(m.html)], ['texto', m.texto], ['assunto', m.assunto]]) {
+    const e = t.match(ERRADO[plano]); if (e) erros.push(`${nome} (${plano}, ${parte}): fala "${e[0]}", que não é deste plano`);
+    const p = t.match(PROIBIDO); if (p) erros.push(`${nome} (${plano}, ${parte}): termo proibido "${p[0]}"`);
+    if (/undefined|null|NaN|\$\{/.test(t)) erros.push(`${nome} (${plano}, ${parte}): texto quebrado`);
+  }
+  for (const parte of ['html', 'texto']) if (!link || !m[parte].includes(link)) erros.push(`${nome} (${plano}, ${parte}): não leva para ${link || 'link ausente na oferta'}`);
+  if (process.argv.includes('--ler')) console.log(`\n===== ${nome} · ${plano}\nAssunto: ${m.assunto}\n${m.texto}`);
+}
+for (const p of ['9,90', '47']) if (!oferta.includes(p)) erros.push(`oferta: preço ${p} não aparece`);
+console.log(`\n${msgs.length} mensagens lidas, ${erros.length} problema(s)`);
+erros.forEach(e => console.log('ERRO ' + e));
+process.exit(erros.length ? 1 : 0);
