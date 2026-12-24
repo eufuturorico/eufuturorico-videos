@@ -669,6 +669,10 @@
     {
      "data": "2026-12-17",
      "video": "2026-12-17_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite"
     }
    ]
   },
@@ -1361,6 +1365,10 @@
     {
      "data": "2026-12-17",
      "video": "2026-12-17_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite"
     }
    ]
   },
@@ -2100,6 +2108,10 @@
     {
      "data": "2026-12-20",
      "video": "2026-12-20_noite_tiktok"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite"
     }
    ]
   },
@@ -2130,6 +2142,10 @@
     {
      "data": "2026-12-16",
      "video": "2026-12-16_ranking"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite"
     }
    ]
   },
@@ -2232,6 +2248,10 @@
     {
      "data": "2026-12-19",
      "video": "2026-12-19_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite"
     }
    ]
   },
@@ -2461,6 +2481,10 @@
     {
      "data": "2026-12-20",
      "video": "2026-12-20_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite"
     }
    ]
   },
@@ -3832,6 +3856,10 @@
     {
      "data": "2026-12-17",
      "video": "2026-12-17_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite"
     }
    ]
   },
@@ -4976,6 +5004,10 @@
     {
      "data": "2026-12-20",
      "video": "2026-12-20_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite"
     }
    ]
   },
@@ -5904,6 +5936,10 @@
     {
      "data": "2026-12-16",
      "video": "2026-12-16_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite"
     }
    ]
   },
@@ -6462,6 +6498,35 @@
     {
      "data": "2026-12-24",
      "video": "2026-12-24_manha"
+    }
+   ]
+  },
+  {
+   "id": "4884ffa67e",
+   "arquivo": "img/4884ffa67e.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "porto de luxo ao pôr do sol",
+    "balança dourada equilibrada",
+    "barril de petróleo",
+    "carro com escudo dourado",
+    "plataforma de petróleo",
+    "prédio de seguradora",
+    "surpresa",
+    "mesmo preço",
+    "comparação",
+    "Petrobras",
+    "Porto Seguro",
+    "duelo",
+    "gancho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shocked with wide eyes and both arms spread, standing on a giant golden balance scale that is perfectly level: on the left plate a huge glossy black oil barrel dripping gold coins, on the right plate a huge shiny blue car protected by a glowing golden shield dome, both plates exactly at the same height, dramatic luxury harbor at golden sunset with an offshore oil platform on the sea on the left and a glass insurance office skyscraper on the right, Brazilian people watching from a marble promenade, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-24",
+   "usos": [
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_noite"
     }
    ]
   }
