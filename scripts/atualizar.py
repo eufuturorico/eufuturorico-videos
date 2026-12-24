@@ -21,7 +21,7 @@ def demo(out, livre='PETR4'):
     ac = out.get('acoes', {})
     d = {
         'data_cotacao': out.get('data_cotacao'),
-        'mercado': {'selic': (out.get('mercado') or {}).get('selic')},
+        'mercado': {k: (out.get('mercado') or {}).get(k) for k in ('selic', 'cdi')},
         'acoes': {livre: ac[livre]} if livre in ac else {},
         'nomes': {k: ' '.join((v.get('nome') or '').split()[:2]) for k, v in ac.items()},
     }

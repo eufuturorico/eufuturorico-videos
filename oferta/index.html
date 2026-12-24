@@ -641,6 +641,35 @@ h3{font-size:17px;letter-spacing:-.01em}
 .seg-t{margin:24px 0 10px;padding-top:22px;border-top:1px solid var(--linha);font-weight:600;font-size:15px;max-width:none}
 .seg-p{display:grid;gap:8px;padding-left:20px;font-size:14.5px;color:var(--muted)}.seg-p li::marker{color:var(--verde);font-weight:600}.seg-p a,footer a[href*=reembolso]{color:var(--txt);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.seg{padding:22px 18px}.seg-h{gap:16px;align-items:start}.seg .seal{width:62px;height:62px}.seg .seal b{font-size:23px}.seg h3{font-size:20px}.seg-l{grid-template-columns:1fr}}
+/* teste da PETR4: indicadores e simulador (24/12/2026) */
+.dsub{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--linha)}
+.dsub button{border:0;background:none;color:var(--muted);font:500 14.5px Inter,sans-serif;padding:12px 4px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.dsub [aria-pressed=true]{color:var(--txt);border-color:var(--ouro)}
+.dpn{display:grid;gap:14px}.dpn[hidden]{display:none}.dpn>*{min-width:0}
+.dileg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.dileg span{display:flex;align-items:center;gap:6px}.dileg span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.dileg em{font-style:normal;margin-left:auto}
+.dileg .g,.dind .g{--c:var(--verde)}.dileg .y,.dind .y{--c:var(--ouro)}.dileg .r,.dind .r{--c:var(--vermelho)}
+.dind{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border-top:1px solid var(--linha)}
+.dind button{border:0;border-bottom:1px solid var(--linha);background:none;color:var(--txt);font:inherit;text-align:left;padding:13px 0;cursor:pointer;display:grid;gap:3px;align-content:start}
+.dind small{font-size:13px;color:var(--muted)}.dind b{font:600 18px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--c,var(--txt))}
+.dind span{font-size:13.5px;line-height:1.5;color:var(--muted)}.dind span[hidden]{display:none}
+.dind [aria-expanded=true]{grid-column:1/-1}
+.dsim{display:grid;gap:18px}.dsim h3{margin:4px 0 0}.dsim p{margin:0;max-width:none}
+.dsim-av{font-size:13.5px;line-height:1.5;color:var(--muted)}.dsim-av b{color:var(--txt);font-weight:600}
+.dsl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px;color:var(--muted)}
+.dsl output{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
+.dsl input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:linear-gradient(90deg,var(--ouro) var(--v,50%),var(--linha2) var(--v,50%)) center/100% 3px no-repeat;cursor:pointer;touch-action:pan-y}
+.dsl input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--txt);border:0}
+.dsl input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--txt);border:0}
+.dsl input:focus-visible,.dsub button:focus-visible,.dind button:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.dsim-r{border-top:1px solid var(--linha);padding-top:18px}.dsim-r small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.dsim-r>b{display:block;font:600 34px/1.2 Inter,sans-serif;letter-spacing:-.03em;color:var(--ouro);font-variant-numeric:tabular-nums}
+.dsim-r>div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.dsim-r>div>span{display:grid;align-content:space-between;gap:3px}
+.dsim-r>div b{font:600 15px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.dsim-b{display:grid;gap:12px;font-size:13.5px;color:var(--muted)}.dsim-b div{display:grid;grid-template-columns:1fr auto;gap:6px}
+.dsim-b b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}.dsim-b i{display:block;grid-column:1/-1;height:6px;border-radius:6px;background:var(--ouro);justify-self:start}.dsim-b .c i{background:#6F8FD8}
+.dsim .dsim-i{font-size:15px;line-height:1.55;color:var(--muted);min-height:4.7em}.dsim-i b{color:var(--txt);font-weight:600}
 </style>
 </head>
 <body>
@@ -1070,6 +1099,8 @@ h3{font-size:17px;letter-spacing:-.01em}
     const dc = d.data_cotacao ? d.data_cotacao.slice(8, 10) + '/' + d.data_cotacao.slice(5, 7) : '';
     const resto = Math.max(0, Object.keys(d.nomes || d.acoes).length - 1);
     dres.innerHTML = `
+      <div class="dsub" role="group" aria-label="O que ver da Petrobras">${[['an', 'Análise'], ['ind', 'Indicadores'], ['sim', 'Simular']].map(([k, l], i) => `<button type="button" data-ds="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>
+      <div class="dpn" data-dp="an">
       <div class="dcard ${r.verdict}">
         <div class="dcard-top"><span class="tk">PETR4</span><span class="nm">${esc(q.nome || 'Petrobras')}</span><span class="pz">${rs(q.preco)}</span></div>
         <div class="dverd2"><img src="/img/reacao${lv}.webp?v=prem1" alt="" width="64" height="96"><div class="t"><b>${V}</b><small>${r.okN} de 4 critérios</small><div class="dots">${r.c.map(c => `<i class="${c.ok ? 'ok' : 'no'}"></i>`).join('')}</div></div><div class="r"><small>retorno/ano</small><b class="${r.ret > r.regua ? 'g' : 'r'}">${pc(r.ret)}</b></div></div>
@@ -1079,14 +1110,85 @@ h3{font-size:17px;letter-spacing:-.01em}
       ${dpreco(q, r)}
       <div class="dcrit">${r.c.map(c => `<div class="${c.ok ? 'ok' : 'no'}"><div class="h"><span>${c.ok ? '✓' : '✕'}</span><small>${esc(c.n)}</small></div><b>${c.v}</b><em>${esc(c.m)} · ${esc(c.d)}</em></div>`).join('')}</div>
       <div class="dmet dmet2"><div><small>Dividendos nos últimos 12 meses</small><b>${pc(q.dy)}</b></div><div><small>R$ 1.000 nela pagariam</small><b class="g">${rs(1000 * (q.dy || 0) / 12)}<span>/mês</span></b></div></div>
-      ${spark(q.hist)}
+      </div>
+      <div class="dpn" data-dp="ind" hidden>${indicadores(q, r)}${spark(q.hist)}</div>
+      <div class="dpn" data-dp="sim" hidden>${simulador(q)}</div>
       <p class="dsrc">CVM balanço ${esc(q.periodo || '')} · B3 fechamento ${dc} · Selic ${pc(sel.valor, 2)} · Banco Central</p>
       <div class="dlock"><h3>Gostou? Faltam outras ${resto} ações.</h3>
-        <p>No app você analisa qualquer uma delas, simula quanto os dividendos viram em 5, 10 ou 20 anos contra o CDI, monta sua lista ordenada por retorno e vê em que mês vive de renda.</p>
+        <p>No app você analisa e simula qualquer uma delas, com gráficos do lucro e dos dividendos por ano, monta sua lista ordenada por retorno e vê em que mês vive de renda.</p>
         <a class="btn" href="${LINK}" rel="noopener" data-buy2>Quero analisar todas</a>
         <div class="micro"><span>Mensal ou vitalício</span><span>Cancele quando quiser</span><span>Reembolso em até 7 dias pela Kiwify</span></div></div>
       <p class="dsrc">Ferramenta educativa. Não é recomendação de compra ou venda.</p>`;
     bindBuy();
+    ligarAbas(q, d.mercado);
+  }
+  /* ---------- abas Indicadores e Simular da PETR4 (mesmas contas e cores do app) ---------- */
+  function indicadores(q, r) {
+    const crit = i => r.c[i].ok ? 'g' : 'r', sinal = v => v > 0 ? 'g' : v < 0 ? 'r' : '';
+    const vm = q.valor_mercado, L = [
+      ['P/L', xx(r.pl), crit(2), `Em quantos anos o lucro de hoje pagaria o preço da ação. Aqui, uns ${nf(r.pl, 1)} anos.`],
+      ['P/VP', xx(r.pvp), r.pvp <= 0 || r.pvp > 3 ? 'r' : r.pvp <= 1 ? 'g' : 'y', 'Quanto a bolsa paga por cada R$ 1 de patrimônio da empresa. Até 1x custa menos que o patrimônio.'],
+      ['Preço justo (Graham)', rs(r.graham), r.margem >= 0 ? 'g' : 'r', 'Conta do professor de Warren Buffett, feita com o lucro e o patrimônio por ação.'],
+      ['Margem de segurança', pc(r.margem, 0), r.margem >= 0 ? 'g' : 'r', 'Quanto o preço de hoje está abaixo (ou acima, se negativo) do preço justo.'],
+      ['ROE', pc(q.roe), crit(0), `Lucro sobre o dinheiro dos donos: ${rs(q.roe * 100)} por ano a cada R$ 100.`],
+      ['Dividendos (DY)', pc(q.dy), q.dy >= 0.06 ? 'g' : q.dy >= 0.03 ? 'y' : 'r', 'Quanto ela pagou em 12 meses, em relação ao preço de hoje. Pode mudar todo ano.'],
+      ['Payout', pc(q.payout, 0), q.payout >= 0.25 && q.payout <= 0.8 ? 'g' : q.payout > 1 || q.payout < 0 ? 'r' : 'y', 'A parte do lucro que vai para os donos. O resto fica na empresa para crescer ou pagar dívida.'],
+      ['Dívida/EBITDA', q.financeira ? 'n/a' : xx(q.div_ebitda), q.financeira ? '' : crit(1), 'Quantos anos de geração de caixa pagariam a dívida.'],
+      ['Lucro por ação', rs(q.lpa), sinal(q.lpa), 'O lucro de 12 meses dividido pelo número de ações.'],
+      ['Patrimônio por ação', rs(q.vpa), sinal(q.vpa), 'O patrimônio da empresa dividido pelo número de ações.'],
+      ['Crescimento estimado', pc(r.cres), r.cres > 0 ? 'g' : r.cres < 0 ? 'r' : 'y', `ROE vezes a parte do lucro que fica na empresa, limitado a ${pc(ST.cresMax, 0)} ao ano. É estimativa, não promessa.`],
+      ['Valor de mercado', vm ? 'R$ ' + nf(vm / 1e9, 1) + ' bi' : '—', '', 'Quanto a bolsa diz que a empresa inteira vale hoje.']
+    ];
+    return `<div class="dileg"><span class="g">bom</span><span class="y">atenção</span><span class="r">ruim</span><em>Toque para entender</em></div>
+      <div class="dind">${L.map(([n, v, c, t]) => `<button type="button" aria-expanded="false" class="${c}"><small>${n}</small><b>${v}</b><span hidden>${esc(t)}</span></button>`).join('')}</div>`;
+  }
+  const SIM = { valor: 10000, aporte: 300, anos: 10, g: 0 };
+  const SIMC = [['valor', 'Investir hoje', 0, 100000, 500], ['aporte', 'Todo mês', 0, 3000, 50], ['anos', 'Prazo', 1, 20, 1], ['g', 'Valorização da ação por ano', -10, 20, 0.5]];
+  const r0 = v => 'R$ ' + nf(v, 0);
+  // mesma conta do simulador do app (simCalc): cotas inteiras, dividendos reinvestidos todo mês, CDI com IR regressivo
+  function simular(preco, dy, cdi, o) {
+    const n = o.anos * 12, dm = dy / 12, gm = Math.pow(1 + o.g / 100, 1 / 12) - 1, cm = Math.pow(1 + cdi, 1 / 12);
+    let p = preco, cA = Math.floor(o.valor / p), cD = 0, xA = o.valor - cA * p, xD = 0, div = 0, inv = o.valor, b = o.valor;
+    for (let i = 1; i <= n; i++) {
+      p *= 1 + gm; const d = (cA + cD) * p * dm; div += d; xD += d; xA += o.aporte; inv += o.aporte;
+      let k = Math.floor(xA / p); cA += k; xA -= k * p; k = Math.floor(xD / p); cD += k; xD -= k * p;
+      b = b * cm + o.aporte;
+    }
+    const dias = n * 30.4, ir = dias <= 180 ? 0.225 : dias <= 360 ? 0.2 : dias <= 720 ? 0.175 : 0.15;
+    return { pat: (cA + cD) * p + xA + xD, cdi: b - Math.max(0, b - inv) * ir, div, inv, renda: (cA + cD) * p * dm };
+  }
+  function simulador(q) {
+    return `<div class="dsim"><h3>E se você investisse na Petrobras?</h3>
+      <p class="dsim-av"><b>Apenas uma simulação.</b> Dividendos de ${pc(Math.min(q.dy || 0, q.lpa / q.preco))} ao ano, reinvestidos, e CDI de hoje, iguais por todo o prazo. Na vida real eles mudam.</p>
+      ${SIMC.map(([k, l, a, z, st]) => `<label class="dsl"><span>${l}</span><output data-so="${k}"></output><input type="range" data-si="${k}" min="${a}" max="${z}" step="${st}" value="${SIM[k]}"></label>`).join('')}
+      <div class="dsim-r"><small data-sr="t"></small><b data-sr="pat"></b><div><span><small>Você colocou</small><b data-sr="inv"></b></span><span><small>Dividendos no período</small><b data-sr="div"></b></span><span><small>Renda por mês no fim</small><b data-sr="renda"></b></span></div></div>
+      <div class="dsim-b"><div><span>PETR4</span><b data-sr="b1"></b><i data-sw="b1"></i></div><div class="c"><span>CDB 100% do CDI, já com IR</span><b data-sr="b2"></b><i data-sw="b2"></i></div></div>
+      <p class="dsim-i" data-sr="i"></p>
+      <p class="dsrc">O IR sobre o ganho na venda da ação não foi descontado. Não é promessa de rendimento.</p></div>`;
+  }
+  function ligarAbas(q, m) {
+    const pn = dres.querySelectorAll('[data-dp]'), bt = dres.querySelectorAll('[data-ds]'), S = k => dres.querySelector(`[data-sr="${k}"]`);
+    bt.forEach(b => b.onclick = () => {
+      const k = b.dataset.ds;
+      bt.forEach(z => z.setAttribute('aria-pressed', z === b)); pn.forEach(p => { p.hidden = p.dataset.dp !== k; });
+      if (k !== 'an') ev(k === 'ind' ? 'teste_ind' : 'teste_sim');
+    });
+    dres.querySelectorAll('.dind button').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-expanded') !== 'true'; dres.querySelectorAll('.dind button').forEach(z => { const a = z === b && on; z.setAttribute('aria-expanded', a); z.querySelector('span').hidden = !a; }); });
+    const dy = Math.min(q.dy || 0, q.lpa / q.preco), cdi = (m.cdi && m.cdi.valor) || m.selic.valor - 0.001;
+    const conta = g => simular(q.preco, dy, cdi, g == null ? SIM : { ...SIM, g });
+    const calc = () => {
+      const f = conta(), t = SIM.anos + (SIM.anos === 1 ? ' ano' : ' anos'), mx = Math.max(f.pat, f.cdi, 1), dif = f.pat - f.cdi;
+      const O = { valor: r0(SIM.valor), aporte: r0(SIM.aporte), anos: t, g: (SIM.g > 0 ? '+' : '') + nf(SIM.g, 1) + '%' + (SIM.g ? '' : ' (preço parado)') };
+      SIMC.forEach(([k, , a, z]) => { const i = dres.querySelector(`[data-si="${k}"]`); i.style.setProperty('--v', (SIM[k] - a) / (z - a) * 100 + '%'); i.setAttribute('aria-valuetext', O[k]); dres.querySelector(`[data-so="${k}"]`).textContent = O[k]; });
+      S('t').textContent = 'Patrimônio em ' + t; S('pat').textContent = r0(f.pat); S('inv').textContent = r0(f.inv); S('div').textContent = r0(f.div); S('renda').textContent = rs(f.renda);
+      S('b1').textContent = r0(f.pat); S('b2').textContent = r0(f.cdi);
+      dres.querySelector('[data-sw="b1"]').style.width = f.pat / mx * 100 + '%'; dres.querySelector('[data-sw="b2"]').style.width = f.cdi / mx * 100 + '%';
+      if (!f.inv) { S('i').textContent = 'Coloque um valor para hoje ou para todo mês.'; return; }
+      let a = -30, z = 40; for (let i = 0; i < 24; i++) { const h = (a + z) / 2, y = conta(h); if (y.pat < y.cdi) a = h; else z = h; }
+      S('i').innerHTML = `Nesse cenário, a PETR4 termina <b>${r0(Math.abs(dif))} ${dif >= 0 ? 'acima' : 'abaixo'}</b> do CDI. Para empatar, o preço dela precisaria ${z >= 0 ? 'subir' : 'cair'} uns <b>${nf(Math.abs(z), 1)}% ao ano</b>, além dos dividendos.`;
+    };
+    dres.querySelectorAll('[data-si]').forEach(i => i.oninput = () => { SIM[i.dataset.si] = +i.value; calc(); });
+    calc();
   }
   /* ---------- teste de EUA, FIIs e renda fixa ---------- */
   let modo = 'acoes';
