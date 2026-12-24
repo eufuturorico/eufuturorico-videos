@@ -1253,6 +1253,10 @@
     {
      "data": "2026-12-16",
      "video": "2026-12-16_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
     }
    ]
   },
@@ -1860,6 +1864,10 @@
     {
      "data": "2026-12-19",
      "video": "2026-12-19_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
     }
    ]
   },
@@ -2983,6 +2991,10 @@
     {
      "data": "2026-12-20",
      "video": "2026-12-20_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
     }
    ]
   },
@@ -3416,6 +3428,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
     }
    ]
   },
@@ -3465,6 +3481,10 @@
     {
      "data": "2026-12-07",
      "video": "2026-12-07_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
     }
    ]
   },
@@ -4017,6 +4037,10 @@
     {
      "data": "2026-12-17",
      "video": "2026-12-17_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
     }
    ]
   },
@@ -4209,6 +4233,10 @@
     {
      "data": "2026-12-09",
      "video": "2026-12-09_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
     }
    ]
   },
@@ -4808,6 +4836,10 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
     }
    ]
   },
@@ -6288,6 +6320,10 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
     }
    ]
   },
@@ -6527,6 +6563,60 @@
     {
      "data": "2026-12-24",
      "video": "2026-12-24_noite"
+    }
+   ]
+  },
+  {
+   "id": "aba7e63e4b",
+   "arquivo": "img/aba7e63e4b.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "fábrica de ônibus",
+    "linha de montagem",
+    "ônibus rodoviários e urbanos",
+    "braços robóticos",
+    "troféu dourado",
+    "pôr do sol dourado",
+    "alegria",
+    "vitória",
+    "número 1",
+    "Marcopolo",
+    "indústria"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, proudly raising a golden trophy, amazed and happy, inside a huge modern bus factory assembly line with shiny new intercity coaches and city buses being built, workers and robotic arms, golden sparks, warm golden sunset light through tall windows, gold coins on the floor, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-24",
+   "usos": [
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
+    }
+   ]
+  },
+  {
+   "id": "42bf65830e",
+   "arquivo": "img/42bf65830e.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "posto de combustível",
+    "bombas",
+    "caminhão-tanque",
+    "loja de conveniência",
+    "entardecer dourado",
+    "seta verde subindo",
+    "moedas de ouro",
+    "distribuidora de combustíveis",
+    "Ultrapar",
+    "Vibra",
+    "ganho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, smiling and pointing up at a rising green neon arrow, at a premium modern fuel station at dusk with fuel pumps, tanker trucks, convenience store, glowing canopy, golden sunset sky, stacks of gold coins near the pumps, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-24",
+   "usos": [
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_almoco"
     }
    ]
   }
