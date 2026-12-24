@@ -425,7 +425,7 @@ function viewLogin() {
     ${lg.msg ? `<p class="lmsg small">${lg.msg}</p>` : ''}
     <button class="btn" id="lgo" ${lg.busy ? 'disabled' : ''}>${lg.busy ? 'Aguarde…' : e2 ? 'Entrar' : 'Receber código'}</button>
     ${e2 ? `<div class="row between small"><button class="link" id="lback">Trocar e-mail</button><button class="link" id="lresend" ${lg.wait > 0 ? 'disabled' : ''}>${lg.wait > 0 ? 'Reenviar em ' + lg.wait + 's' : 'Reenviar código'}</button></div>`
-      : `<p class="disc">Ainda não tem acesso? <a href="/oferta/?utm_source=app&utm_medium=login">Conheça a Carteira Inteligente</a><br>Precisa de ajuda? <a href="https://instagram.com/eu.futuro.rico" target="_blank" rel="noopener">@eu.futuro.rico</a></p>`}
+      : `<p class="disc">Ainda não tem acesso? <a href="/oferta/?utm_source=app&utm_medium=login">Conheça a Carteira Inteligente</a><br>Precisa de ajuda? <a href="https://instagram.com/eu.futuro.rico" target="_blank" rel="noopener">@eu.futuro.rico</a></p>${location.hostname === 'eufuturorico.com.br' ? `<p class="disc">Já usava o app antes? Seus dados estão salvos em <a href="https://eufuturorico.netlify.app/">eufuturorico.netlify.app</a>. Continue entrando por lá.</p>` : ''}`}
   </div>`;
 }
 let lgTimer = null;
@@ -2558,12 +2558,12 @@ async function compartilharAnalise() {
     T('Graham', W - 140, 1410, '400 28px Inter', '#8189B0', 'right'); T(brl(r.graham), W - 140, 1465, '900 52px "Inter Display"', '#F4F6FF', 'right');
   }
   T('Analise qualquer ação em instantes', W / 2, 1640, '800 44px "Inter Display"', '#F4F6FF', 'center');
-  T('eufuturorico.netlify.app/oferta', W / 2, 1700, '600 34px Inter', '#F5C13D', 'center');
+  T('eufuturorico.com.br/oferta', W / 2, 1700, '600 34px Inter', '#F5C13D', 'center');
   T(`Dados: CVM, B3 ${dBRs(DATA && DATA.data_cotacao)} e Banco Central · educativo, não é recomendação`, W / 2, 1810, '400 24px Inter', '#8189B0', 'center');
   const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
   const file = new File([blob], `analise-${a.code}.png`, { type: 'image/png' });
   try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `Análise ${a.code}`, text: `${a.code}: ${r.okN}/4 critérios no app Carteira Inteligente · eufuturorico.netlify.app/oferta` }); return; }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `Análise ${a.code}`, text: `${a.code}: ${r.okN}/4 critérios no app Carteira Inteligente · eufuturorico.com.br/oferta` }); return; }
   } catch (e) { if (e && e.name === 'AbortError') return; }
   const url = URL.createObjectURL(blob), l = document.createElement('a'); l.href = url; l.download = file.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
   toast('Imagem salva ✔ Poste nos Stories ou mande no WhatsApp');

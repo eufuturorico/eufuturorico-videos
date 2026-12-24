@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://eufuturorico.netlify.app/sitemap.xml
+Sitemap: https://eufuturorico.com.br/sitemap.xml
