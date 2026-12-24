@@ -7,9 +7,9 @@
   "checkout": 31,
   "outra": 14,
   "preco": 293,
-  "teste": 269,
-  "visita": 1597,
-  "rolou": 516,
+  "teste": 272,
+  "visita": 1606,
+  "rolou": 520,
   "assinatura": 1,
   "renovacao": 1,
   "planos": 3,
@@ -900,9 +900,9 @@
    "ig.social": {
     "planos": 2,
     "preco": 2,
-    "rolou": 2,
+    "rolou": 3,
     "teste": 1,
-    "visita": 2,
+    "visita": 3,
     "viu_teste": 1
    },
    "youtube.comentario.2026-12-23_almoco": {
@@ -953,10 +953,29 @@
     "teste": 2,
     "visita": 2
    },
-   "instagram.dm.autodm_filtro": {
+   "instagram.destaque.pegadinha_dividendo": {
     "rolou": 1,
     "teste": 1,
     "visita": 1
+   },
+   "instagram.dm.autodm_filtro": {
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "stories": {
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "direto": {
+    "visita": 1
+   },
+   "facebook.referencia": {
+    "visita": 2
+   },
+   "robo.direto": {
+    "visita": 2
    }
   }
  }
