@@ -782,6 +782,10 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_manha"
     }
    ]
   },
@@ -1458,6 +1462,10 @@
     {
      "data": "2026-12-17",
      "video": "2026-12-17_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_manha"
     }
    ]
   },
@@ -2154,6 +2162,10 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_manha"
     }
    ]
   },
@@ -2519,6 +2531,10 @@
     {
      "data": "2026-12-17",
      "video": "2026-12-17_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_manha"
     }
    ]
   },
@@ -2836,6 +2852,10 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_manha"
     }
    ]
   },
@@ -3210,6 +3230,10 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_manha"
     }
    ]
   },
@@ -4819,6 +4843,10 @@
     {
      "data": "2026-12-20",
      "video": "2026-12-20_noite"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_manha"
     }
    ]
   },
@@ -5037,6 +5065,10 @@
     {
      "data": "2026-12-20",
      "video": "2026-12-20_manha"
+    },
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_manha"
     }
    ]
   },
@@ -6373,6 +6405,63 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_manha"
+    }
+   ]
+  },
+  {
+   "id": "078f161822",
+   "arquivo": "img/078f161822.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "farmácia de luxo",
+    "drogaria",
+    "prateleiras de remédios",
+    "etiqueta de preço dourada gigante rachada",
+    "susto",
+    "choque",
+    "clientes brasileiros",
+    "luz dourada",
+    "Raia Drogasil",
+    "ação cara",
+    "armadilha",
+    "ações baratas",
+    "preço justo",
+    "gancho"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, extremely shocked with mouth wide open and hands on his cheeks, staring up at a GIANT golden price tag hanging above him that is cracked in half with the smaller half falling, inside a luxurious modern Brazilian pharmacy with white marble floor, long glowing shelves full of colorful medicine boxes and shampoo bottles, ordinary Brazilian customers with shopping baskets in the background, warm golden light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-24",
+   "usos": [
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_manha"
+    }
+   ]
+  },
+  {
+   "id": "b023f9629b",
+   "arquivo": "img/b023f9629b.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "fachada de drogaria à noite",
+    "chuva fria",
+    "luz azul",
+    "armadilha de urso com etiqueta dourada de isca",
+    "seta vermelha para baixo",
+    "remédios",
+    "preocupação",
+    "queda de preço",
+    "armadilha",
+    "Raia Drogasil",
+    "farmacêutica"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried, looking down at a shiny steel bear trap on the floor that holds a golden price tag as bait, in front of the glass storefront of a Brazilian drugstore at night in cold rain, wet reflective street, blue cold light, a big red arrow pointing down floating over the medicine shelves inside, a few Brazilian people with umbrellas passing by, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-24",
+   "usos": [
+    {
+     "data": "2026-12-24",
+     "video": "2026-12-24_manha"
     }
    ]
   }
