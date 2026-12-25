@@ -1469,6 +1469,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_tarde"
     }
    ]
   },
@@ -1668,6 +1672,10 @@
     {
      "data": "2026-12-06",
      "video": "2026-12-06_manha"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_tarde"
     }
    ]
   },
@@ -3789,6 +3797,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_ranking"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_tarde"
     }
    ]
   },
@@ -4265,6 +4277,10 @@
     {
      "data": "2026-12-19",
      "video": "2026-12-19_manha_tiktok"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_tarde"
     }
    ]
   },
@@ -5692,6 +5708,10 @@
     {
      "data": "2026-12-14",
      "video": "2026-12-14_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_tarde"
     }
    ]
   },
@@ -5938,6 +5958,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_manha"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_tarde"
     }
    ]
   },
@@ -7036,6 +7060,62 @@
     {
      "data": "2026-12-25",
      "video": "2026-12-25_almoco"
+    }
+   ]
+  },
+  {
+   "id": "0452047e62",
+   "arquivo": "img/0452047e62.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "três prédios",
+    "construtora",
+    "guindastes",
+    "pôr do sol dourado",
+    "prédio rachado",
+    "alçapão",
+    "armadilha",
+    "moedas de ouro",
+    "surpresa",
+    "ações baratas",
+    "Cyrela",
+    "MRV",
+    "Direcional"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, looking up surprised with wide eyes and one hand raised, in front of three tall apartment buildings side by side at golden sunset with construction cranes, two buildings glowing with warm gold windows and gold coins piled at their base, the third building in the middle has a big crack and a dark open trapdoor hole at its entrance with a red warning glow, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-25",
+   "usos": [
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_tarde"
+    }
+   ]
+  },
+  {
+   "id": "47ada76c6b",
+   "arquivo": "img/47ada76c6b.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "torre residencial de luxo",
+    "alto padrão",
+    "vidro e mármore",
+    "setas verdes de luz",
+    "barras de ouro em colunas",
+    "lucro crescendo",
+    "orgulho",
+    "construtora",
+    "Cyrela",
+    "jardim",
+    "fonte"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, proud and smiling, pointing up at an elegant luxury high-rise residential tower of glass and marble at warm golden hour, glowing green neon arrows of light rising along the facade, a tall stack of gold bars growing taller step by step beside him like columns of a chart, lush garden and fountain at the base, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-25",
+   "usos": [
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_tarde"
     }
    ]
   }
