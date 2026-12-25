@@ -95,7 +95,7 @@ export default async (req) => {
   try { const rs = recuperas(), rc = await rs.get(email, { type: 'json' }); if (rc) { if ((rc.enviados || []).length) await marcar('recuperado'); await rs.delete(email); } } catch (e) { console.warn('recupera limpeza', e.message); }
   if (!ant.boasVindas || ant.status !== 'ativo') {
     try {
-      const r = await enviarBoasVindas(email, cli.full_name || cli.first_name || cli.name || ant.nome || '', ant.criado ? siteDe(ant) : siteVenda());
+      const r = await enviarBoasVindas(email, cli.full_name || cli.first_name || cli.name || ant.nome || '', ant.criado ? siteDe(ant) : siteVenda(), plano);
       const atual = (await st.get(email, { type: 'json' })) || {};
       await st.setJSON(email, { ...atual, boasVindas: r.ok ? new Date().toISOString() : '', boasVindasErro: r.ok ? '' : r.motivo });
       console.log('boas-vindas', r.ok ? 'enviado' : 'falhou ' + r.motivo);

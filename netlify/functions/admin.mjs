@@ -31,7 +31,7 @@ export default async (req) => {
   }
   if (b.acao === 'boasvindas') {
     const ant = (await st.get(email, { type: 'json' })) || {};
-    const r = await enviarBoasVindas(email, b.nome || ant.nome || '', ant.criado ? siteDe(ant) : siteVenda());
+    const r = await enviarBoasVindas(email, b.nome || ant.nome || '', ant.criado ? siteDe(ant) : siteVenda(), ant.plano || (ant.status ? 'vitalicio' : ''));
     if (!r.ok) return json({ erro: r.motivo }, 502);
     if (ant.status) await st.setJSON(email, { ...ant, boasVindas: new Date().toISOString(), boasVindasErro: '' });
     return json({ ok: true });

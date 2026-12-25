@@ -32,6 +32,11 @@ for (const { nome, plano, link, m } of msgs) {
   for (const parte of ['html', 'texto']) if (!link || !m[parte].includes(link)) erros.push(`${nome} (${plano}, ${parte}): não leva para ${link || 'link ausente na oferta'}`);
   if (process.argv.includes('--ler')) console.log(`\n===== ${nome} · ${plano}\nAssunto: ${m.assunto}\n${m.texto}`);
 }
+// quem envia as boas-vindas precisa informar o plano, senão o texto certo nunca chega ao comprador
+for (const f of ['kiwify', 'admin']) {
+  const c = readFileSync(new URL(`netlify/functions/${f}.mjs`, raiz), 'utf8').split('\n').filter(l => l.includes('await enviarBoasVindas('));
+  if (!c.length || c.some(l => !/siteVenda\(\), .*plano/.test(l))) erros.push(`${f}.mjs: envia as boas-vindas sem informar o plano`);
+}
 for (const p of ['9,90', '47']) if (!oferta.includes(p)) erros.push(`oferta: preço ${p} não aparece`);
 console.log(`\n${msgs.length} mensagens lidas, ${erros.length} problema(s)`);
 erros.forEach(e => console.log('ERRO ' + e));

@@ -7,7 +7,14 @@ const passo = (n, t) => `<tr><td style="padding:4px 0"><table cellpadding="0" ce
 const linha = t => `<tr><td style="padding:3px 0;color:#DDE1F5;font-size:15px;line-height:1.5">${t}</td></tr>`;
 const caixa = (t, cor = '#1A2160') => `<tr><td style="padding:8px 0"><div style="background:${cor};border-radius:14px;padding:14px 16px;color:#DDE1F5;font-size:14px;line-height:1.5">${t}</div></td></tr>`;
 
-export function montarBoasVindas(nome, site = ANTIGO) {
+// o que muda de um plano para o outro; sem plano conhecido, fala só da garantia
+const GARANTIA = {
+  mensal: 'Você tem 7 dias de garantia. No plano mensal, dá para cancelar quando quiser pela Kiwify, e o acesso continua até o fim do período já pago.',
+  vitalicio: 'Você tem 7 dias de garantia, e o acesso é vitalício.'
+};
+
+export function montarBoasVindas(nome, site = ANTIGO, plano = '') {
+  const garantia = GARANTIA[plano] || 'Você tem 7 dias de garantia.';
   const link = site + '/?utm_source=email&utm_medium=boasvindas';
   const de = env('MAIL_FROM') || 'eufuturorico@gmail.com';
   const pn = limpa(nome).split(' ')[0];
@@ -46,7 +53,7 @@ ${linha('🎯 <b>Meta:</b> veja em que mês e ano você vive de renda.')}
 ${caixa('💡 O app atualiza os dados das ações todos os dias. Se algo parecer desatualizado, feche o app por completo e abra de novo.')}
 ${titulo('PRECISA DE AJUDA?')}
 ${linha('É só responder este e-mail ou chamar no Instagram <a href="https://instagram.com/eu.futuro.rico" style="color:#F5C13D">@eu.futuro.rico</a>.')}
-${linha('<span style="color:#B8BEDD">Lembrete: você tem 7 dias de garantia, e o acesso é vitalício.</span>')}
+${linha('<span style="color:#B8BEDD">' + garantia + '</span>')}
 <tr><td style="padding:22px 0 0"><p style="margin:0;font-size:15px">Bons investimentos!<br><b>Eu Futuro Rico</b></p></td></tr>
 <tr><td style="padding:18px 0 0"><p style="margin:0;color:#8189B0;font-size:11px;line-height:1.5">A Carteira Inteligente é uma ferramenta educativa e não faz recomendação de compra ou venda.</p></td></tr>
 </table></td></tr></table></td></tr></table></body></html>`;
@@ -77,7 +84,7 @@ Carteira: cadastre as ações que você já tem.
 Meta: veja em que mês e ano você vive de renda.
 
 Precisa de ajuda? Responda este e-mail ou chame no Instagram @eu.futuro.rico.
-Você tem 7 dias de garantia, e o acesso é vitalício.
+${garantia}
 
 Bons investimentos!
 Eu Futuro Rico
@@ -87,7 +94,7 @@ A Carteira Inteligente é uma ferramenta educativa e não faz recomendação de 
   return { assunto: '📱 Seu acesso à Carteira Inteligente: instale em 2 minutos', html, texto };
 }
 
-export async function enviarBoasVindas(para, nome, site = ANTIGO) {
-  const m = montarBoasVindas(nome, site);
+export async function enviarBoasVindas(para, nome, site = ANTIGO, plano = '') {
+  const m = montarBoasVindas(nome, site, plano);
   return enviarBrevo({ para, nome, assunto: m.assunto, html: m.html, texto: m.texto });
 }
