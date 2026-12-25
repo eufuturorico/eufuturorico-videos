@@ -298,6 +298,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_manha"
     }
    ]
   },
@@ -421,6 +425,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_manha"
     }
    ]
   },
@@ -2232,6 +2240,10 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_manha"
     }
    ]
   },
@@ -3577,6 +3589,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_ranking"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_manha"
     }
    ]
   },
@@ -4150,6 +4166,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_manha_tiktok"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_manha"
     }
    ]
   },
@@ -5387,6 +5407,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_manha"
     }
    ]
   },
@@ -5583,6 +5607,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_manha"
     }
    ]
   },
@@ -6283,6 +6311,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_manha"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_manha"
     }
    ]
   },
@@ -6781,6 +6813,63 @@
     {
      "data": "2026-12-24",
      "video": "2026-12-24_noite2"
+    }
+   ]
+  },
+  {
+   "id": "f8821a5bb2",
+   "arquivo": "img/f8821a5bb2.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "agência bancária clássica",
+    "colunas de mármore amarelas e azuis",
+    "cofre aberto",
+    "moeda de ouro gigante rachada caindo",
+    "clientes preocupados",
+    "noite fria com chuva",
+    "susto",
+    "queda",
+    "ação caiu pela metade",
+    "banco",
+    "Banco do Brasil"
+   ],
+   "prompt": "gancho BB: moeda de ouro gigante rachada caindo dentro de agência bancária clássica à noite",
+   "criada": "2026-12-25",
+   "usos": [
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_manha"
+    }
+   ]
+  },
+  {
+   "id": "461b124a6b",
+   "arquivo": "img/461b124a6b.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "fazenda de soja",
+    "colheitadeira parada",
+    "silos",
+    "chuva fria",
+    "entardecer",
+    "família de agricultores preocupada",
+    "pasta de empréstimo",
+    "moedas na lama",
+    "calote no agro",
+    "inadimplência",
+    "dívida rural",
+    "banco",
+    "Banco do Brasil",
+    "preocupação"
+   ],
+   "prompt": "personagem com pasta de empréstimo não pago numa fazenda de soja sob chuva fria",
+   "criada": "2026-12-25",
+   "usos": [
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_manha"
     }
    ]
   }
