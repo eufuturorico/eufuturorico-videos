@@ -36,6 +36,10 @@
     {
      "data": "2026-12-15",
      "video": "2026-12-15_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite"
     }
    ]
   },
@@ -95,6 +99,10 @@
     {
      "data": "2026-11-30",
      "video": "2026-11-30_manha"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite"
     }
    ]
   },
@@ -758,6 +766,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_tarde"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite"
     }
    ]
   },
@@ -1418,6 +1430,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite"
     }
    ]
   },
@@ -2099,6 +2115,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_ranking"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite"
     }
    ]
   },
@@ -3627,6 +3647,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_ranking"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite"
     }
    ]
   },
@@ -3893,6 +3917,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_manha"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite"
     }
    ]
   },
@@ -4571,6 +4599,10 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite"
     }
    ]
   },
@@ -6870,6 +6902,64 @@
     {
      "data": "2026-12-25",
      "video": "2026-12-25_manha"
+    }
+   ]
+  },
+  {
+   "id": "e5df8de6a7",
+   "arquivo": "img/e5df8de6a7.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "mina de minério de ferro a céu aberto",
+    "noite",
+    "chuva fria",
+    "holofotes",
+    "montanha de moedas e barras de ouro desmoronando em minério",
+    "caminhões fora de estrada",
+    "trabalhadores de colete laranja",
+    "susto",
+    "mãos na cabeça",
+    "lucro sumiu",
+    "queda do lucro",
+    "Vale",
+    "mineração"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shocked with mouth wide open and hands on his hat, standing in front of a gigantic mountain of gold coins and gold bars that is crumbling and collapsing into a small pile of reddish iron ore rocks, inside a huge open pit iron ore mine with terraced red earth walls, giant yellow mining trucks and an ore train, Brazilian mine workers in orange vests looking surprised, cold blue night with rain and dramatic floodlights, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-25",
+   "usos": [
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite"
+    }
+   ]
+  },
+  {
+   "id": "72aa42ea23",
+   "arquivo": "img/72aa42ea23.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "porto de exportação de minério",
+    "navio graneleiro",
+    "esteira",
+    "pilhas de minério de ferro",
+    "noite",
+    "chuva fria",
+    "luz azul",
+    "moedas caindo no mar",
+    "preocupação",
+    "minério barateou",
+    "preço caiu",
+    "Vale",
+    "mineração"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried, looking down at a few gold coins sliding off the wet dock into the water, standing on a wet pier of a huge iron ore export port at night, a gigantic bulk carrier ship being loaded with reddish iron ore by a long conveyor belt, mountains of iron ore on the dock, Brazilian port workers in raincoats, cold blue light, heavy rain, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-25",
+   "usos": [
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite"
     }
    ]
   }
