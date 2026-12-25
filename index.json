@@ -147,6 +147,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_ranking"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite2"
     }
    ]
   },
@@ -848,6 +852,10 @@
     {
      "data": "2026-12-19",
      "video": "2026-12-19_manha"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite2"
     }
    ]
   },
@@ -1058,6 +1066,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_almoco"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite2"
     }
    ]
   },
@@ -1510,6 +1522,10 @@
     {
      "data": "2026-12-24",
      "video": "2026-12-24_manha"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite2"
     }
    ]
   },
@@ -2234,6 +2250,10 @@
     {
      "data": "2026-12-24",
      "video": "2026-12-24_manha"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite2"
     }
    ]
   },
@@ -2308,6 +2328,10 @@
     {
      "data": "2026-12-24",
      "video": "2026-12-24_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite2"
     }
    ]
   },
@@ -3127,6 +3151,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_tarde"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite2"
     }
    ]
   },
@@ -7116,6 +7144,61 @@
     {
      "data": "2026-12-25",
      "video": "2026-12-25_tarde"
+    }
+   ]
+  },
+  {
+   "id": "166a26a1a5",
+   "arquivo": "img/166a26a1a5.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "salão executivo de luxo",
+    "entardecer",
+    "mesa de mármore",
+    "23 usinas em miniatura",
+    "só uma usina dourada brilhando",
+    "torres de transmissão",
+    "eólicas",
+    "susto",
+    "surpresa",
+    "filtro",
+    "ranking",
+    "ações de energia"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shocked with mouth open and arms wide in surprise, standing in front of a long dark marble table with twenty three miniature power plants, hydroelectric dams, wind turbines and transmission towers, all grey and switched off except ONE single miniature power plant glowing bright gold with light beams, luxury executive hall at dusk with huge window showing electric towers and city lights, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-25",
+   "usos": [
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite2"
+    }
+   ]
+  },
+  {
+   "id": "9e640fa608",
+   "arquivo": "img/9e640fa608.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "torres de alta tensão",
+    "linhas de transmissão",
+    "noite fria com chuva",
+    "raio",
+    "luz azulada",
+    "bola de ferro e corrente",
+    "dívida alta",
+    "preocupação",
+    "Taesa",
+    "energia elétrica",
+    "transmissão"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried expression, pulling a heavy black iron ball with a chain attached to his ankle, walking under huge high voltage transmission towers and power lines on a hill, cold rainy night with bluish light and lightning in the distance, wet ground reflecting the lights, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-25",
+   "usos": [
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_noite2"
     }
    ]
   }
