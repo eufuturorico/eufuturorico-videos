@@ -1073,7 +1073,7 @@ h3{font-size:17px;letter-spacing:-.01em}
     dres.innerHTML = `<div class="dlock"><h3>🔒 ${esc(cod)}${nm ? ' · ' + esc(nm) : ''}</h3>
       <p>${nm ? 'Essa ação está no app, com balanço da CVM e cotação da B3.' : 'Não achei esse código no teste.'} No teste você analisa só a <b>PETR4</b>. No app são <b>${n || 'quase 300'} ações</b>, atualizadas todo dia.</p>
       <a class="btn" href="${LINK}" rel="noopener" data-buy2>Liberar todas as ações</a>
-      <div class="micro"><span>A partir de R$ 9,90/mês</span><span>Reembolso em até 7 dias pela Kiwify</span></div>
+      <div class="micro"><span>A partir de R$ 9,90/mês</span><span>7 dias para desistir, 100% de volta</span></div>
       <button type="button" class="back" id="dback">Ver a análise da PETR4</button></div>`;
     bindBuy();
     $('dback').onclick = () => { dcode.value = LIVRE; rodar(); };
@@ -1117,7 +1117,7 @@ h3{font-size:17px;letter-spacing:-.01em}
       <div class="dlock"><h3>Gostou? Faltam outras ${resto} ações.</h3>
         <p>No app você analisa e simula qualquer uma delas, com gráficos do lucro e dos dividendos por ano, monta sua lista ordenada por retorno e vê em que mês vive de renda.</p>
         <a class="btn" href="${LINK}" rel="noopener" data-buy2>Quero analisar todas</a>
-        <div class="micro"><span>Mensal ou vitalício</span><span>Cancele quando quiser</span><span>Reembolso em até 7 dias pela Kiwify</span></div></div>
+        <div class="micro"><span>Mensal ou vitalício</span><span>Cancele quando quiser</span><span>7 dias para desistir, 100% de volta</span></div></div>
       <p class="dsrc">Ferramenta educativa. Não é recomendação de compra ou venda.</p>`;
     bindBuy();
     ligarAbas(q, d.mercado);
@@ -1206,14 +1206,14 @@ h3{font-size:17px;letter-spacing:-.01em}
     dres.innerHTML = `<div class="dlock"><h3>🔒 ${esc(cod)}</h3>
       <p>No teste você analisa só ${modo === 'eua' ? 'a' : 'o'} <b>${M.livre}</b>. No app são <b>${total}</b>, atualizados todo dia.</p>
       <a class="btn" href="${LINK}" rel="noopener" data-buy2>Liberar todos</a>
-      <div class="micro"><span>A partir de R$ 9,90/mês</span><span>Reembolso em até 7 dias pela Kiwify</span></div>
+      <div class="micro"><span>A partir de R$ 9,90/mês</span><span>7 dias para desistir, 100% de volta</span></div>
       <button type="button" class="back" id="dback">Ver a análise de ${M.livre}</button></div>`;
     bindBuy();
     $('dback').onclick = () => { dcode.value = M.livre; executar(); };
   }
   const veredito = (img, linha1, titulo, okN, retLbl, ret, retOk) => `<div class="dverd ${titulo === 'Passou com folga' ? 'ok' : titulo === 'Passou, sem folga' ? 'mid' : 'no'}"><img src="/img/reacao${Math.max(1, okN)}.webp?v=prem1" alt="" width="56" height="84"><div class="t"><small>${linha1}</small><b>${titulo}</b><small>${okN} de 4 critérios</small></div><div class="r"><small>${retLbl}</small><b class="${retOk ? 'g' : 'r'}">${ret}</b></div></div>`;
   const crit = c => `<div class="dcrit">${c.map(k => `<div class="${k.ok ? 'ok' : 'no'}"><span>${k.ok ? '✓' : '✕'}</span><p>${esc(k.n)}<b>${k.v}</b><em>${esc(k.d)}</em></p></div>`).join('')}</div>`;
-  const cta = (txt, sub) => `<div class="dlock"><h3>${txt}</h3><p>${sub}</p><a class="btn" href="${LINK}" rel="noopener" data-buy2>Quero o app completo</a><div class="micro"><span>A partir de R$ 9,90/mês</span><span>ou R$ 47 vitalício</span><span>Reembolso em até 7 dias pela Kiwify</span></div></div>`;
+  const cta = (txt, sub) => `<div class="dlock"><h3>${txt}</h3><p>${sub}</p><a class="btn" href="${LINK}" rel="noopener" data-buy2>Quero o app completo</a><div class="micro"><span>A partir de R$ 9,90/mês</span><span>ou R$ 47 vitalício</span><span>7 dias para desistir, 100% de volta</span></div></div>`;
   async function rodarEUA() {
     const cod = (dcode.value || '').toUpperCase().replace(/[^A-Z.]/g, ''); dcode.value = cod; marcaChip(cod);
     let d; try { d = await getX('eua'); } catch (e) { if (modo !== 'eua') return; dres.innerHTML = '<p class="dsrc">Não consegui carregar os dados agora. Tente de novo em instantes.</p>'; return; }
