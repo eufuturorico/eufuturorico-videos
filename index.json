@@ -2827,6 +2827,10 @@
     {
      "data": "2026-12-18",
      "video": "2026-12-18_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_almoco"
     }
    ]
   },
@@ -3989,6 +3993,10 @@
     {
      "data": "2026-12-15",
      "video": "2026-12-15_manha"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_almoco"
     }
    ]
   },
@@ -4362,6 +4370,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_almoco"
     }
    ]
   },
@@ -4532,6 +4544,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_ranking"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_almoco"
     }
    ]
   },
@@ -4564,6 +4580,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_ranking"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_almoco"
     }
    ]
   },
@@ -5195,6 +5215,10 @@
     {
      "data": "2026-12-12",
      "video": "2026-12-12_noite"
+    },
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_almoco"
     }
    ]
   },
@@ -6960,6 +6984,58 @@
     {
      "data": "2026-12-25",
      "video": "2026-12-25_noite"
+    }
+   ]
+  },
+  {
+   "id": "c83fe18647",
+   "arquivo": "img/c83fe18647.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "loja de roupas de luxo no shopping",
+    "etiqueta de preço dourada caída e rachada",
+    "seta dourada para baixo",
+    "susto",
+    "menor preço do ano",
+    "Renner",
+    "varejo",
+    "moda",
+    "ação barata"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, looking shocked with wide eyes and both hands up, standing inside an elegant fashion clothing store in a luxury mall, a giant golden price tag hanging from the ceiling has fallen and lies cracked on the marble floor, a huge glowing golden arrow pointing down at the tag, racks of shirts and jackets and mannequins, dramatic twilight, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-25",
+   "usos": [
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_almoco"
+    }
+   ]
+  },
+  {
+   "id": "c7eb7f071b",
+   "arquivo": "img/c7eb7f071b.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "loja de roupas",
+    "noite",
+    "chuva na janela",
+    "nuvem escura levando moedas",
+    "bola de ferro com corrente",
+    "sacolas douradas",
+    "preocupação",
+    "juro alto",
+    "meta de vendas cortada",
+    "varejo",
+    "porém"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried with one hand on his chin, standing inside an elegant clothing store with plain blank walls and no signage, near the big glass windows at night with cold rain on the big glass windows and bluish light, empty shopping bags on the floor, a heavy iron ball chained to a golden shopping bag, interest rate concept shown as a dark storm cloud raining coins away above the store, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-25",
+   "usos": [
+    {
+     "data": "2026-12-25",
+     "video": "2026-12-25_almoco"
     }
    ]
   }
