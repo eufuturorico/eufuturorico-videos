@@ -339,6 +339,10 @@
     {
      "data": "2026-11-30",
      "video": "2026-11-30_noite"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite"
     }
    ]
   },
@@ -508,6 +512,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_noite"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite"
     }
    ]
   },
@@ -1726,6 +1734,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_manha"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite"
     }
    ]
   },
@@ -3019,6 +3031,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_almoco"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite"
     }
    ]
   },
@@ -5452,6 +5468,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_noite2"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite"
     }
    ]
   },
@@ -6316,6 +6336,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_tarde"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite"
     }
    ]
   },
@@ -6506,6 +6530,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_manha"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite"
     }
    ]
   },
@@ -7302,6 +7330,62 @@
     {
      "data": "2026-12-26",
      "video": "2026-12-26_manha"
+    }
+   ]
+  },
+  {
+   "id": "6cbfa968ea",
+   "arquivo": "img/6cbfa968ea.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "saguão de banco de luxo",
+    "escadaria de moedas de ouro desmoronando",
+    "coluna verde de barras de ouro subindo",
+    "chuva na janela",
+    "noite",
+    "susto",
+    "choque",
+    "preço caiu e lucro subiu",
+    "banco",
+    "Itaú",
+    "ações de bancos"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, extremely shocked with both hands on his cheeks and mouth wide open, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, inside a grand luxury bank headquarters lobby with marble floor and tall orange and gold columns at night, a giant golden staircase made of stacked gold coins behind him has its top steps crumbling and gold coins tumbling down toward him, while next to it a tall glowing green pillar of gold bars keeps growing upward, dramatic contrast of falling and rising, cold blue rain outside the huge glass windows, worried ordinary Brazilian customers in the background, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite"
+    }
+   ]
+  },
+  {
+   "id": "0865748bc3",
+   "arquivo": "img/0865748bc3.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "casa alugada",
+    "rua arborizada",
+    "pôr do sol dourado",
+    "chave dourada",
+    "moedas saindo da chaminé",
+    "maleta",
+    "vizinho fugindo",
+    "imóvel vendido no susto",
+    "aluguel",
+    "renda",
+    "calma",
+    "lição",
+    "preço e lucro"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, calm and confident smile holding a big shiny golden house key, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, in front of an elegant small modern rented house on a quiet tree lined Brazilian street at golden sunset, golden coins flowing from the house chimney like a steady stream straight into a leather briefcase at his feet, a nervous neighbor in the background running away from the house in a hurry, warm golden light, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite"
     }
    ]
   }
