@@ -1052,6 +1052,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_noite"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite2"
     }
    ]
   },
@@ -2494,6 +2498,10 @@
     {
      "data": "2026-12-12",
      "video": "2026-12-12_manha"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite2"
     }
    ]
   },
@@ -3553,6 +3561,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_manha"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite2"
     }
    ]
   },
@@ -4163,6 +4175,10 @@
     {
      "data": "2026-12-16",
      "video": "2026-12-16_manha"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite2"
     }
    ]
   },
@@ -4518,6 +4534,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_almoco"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite2"
     }
    ]
   },
@@ -5408,6 +5428,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_tarde"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite2"
     }
    ]
   },
@@ -5729,6 +5753,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_noite2"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite2"
     }
    ]
   },
@@ -7547,6 +7575,61 @@
     {
      "data": "2026-12-26",
      "video": "2026-12-26_tarde"
+    }
+   ]
+  },
+  {
+   "id": "3ec9825f93",
+   "arquivo": "img/3ec9825f93.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "salão da bolsa de valores",
+    "mármore escuro",
+    "parede de 30 pastas de empresas",
+    "4 pastas douradas brilhando",
+    "lupa dourada",
+    "surpresa",
+    "espanto",
+    "ranking",
+    "ações mais negociadas",
+    "gancho",
+    "pôr do sol dourado"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, amazed with wide eyes and both hands raised in surprise, holding a golden magnifying glass, inside a grand stock exchange trading hall of dark marble with a huge wall of thirty plain dark grey document folders on glass shelves, only four of the folders glowing bright gold with light beams, the other twenty six dim and grey, golden sunset light through tall windows, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite2"
+    }
+   ]
+  },
+  {
+   "id": "087f13cf45",
+   "arquivo": "img/087f13cf45.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "mina a céu aberto",
+    "minério de ferro",
+    "caminhões gigantes amarelos",
+    "terra vermelha",
+    "balança dourada vazia",
+    "uma moeda",
+    "decepção",
+    "reprovada",
+    "Vale",
+    "mineração",
+    "chuva fria",
+    "luz azul"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, disappointed shaking his head with a hand on his hat, at the edge of a giant open pit iron ore mine with huge yellow haul trucks and terraced red earth, a tiny single gold coin on a big empty golden scale next to him, cold rainy evening with bluish light and dark clouds, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_noite2"
     }
    ]
   }
