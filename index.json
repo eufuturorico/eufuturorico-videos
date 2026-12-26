@@ -2602,6 +2602,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_noite2"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_manha"
     }
    ]
   },
@@ -2748,6 +2752,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_tarde"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_manha"
     }
    ]
   },
@@ -2828,6 +2836,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_tarde"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_manha"
     }
    ]
   },
@@ -4701,6 +4713,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_noite2"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_manha"
     }
    ]
   },
@@ -4772,6 +4788,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_almoco"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_manha"
     }
    ]
   },
@@ -5893,6 +5913,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_noite"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_manha"
     }
    ]
   },
@@ -7199,6 +7223,85 @@
     {
      "data": "2026-12-25",
      "video": "2026-12-25_noite2"
+    }
+   ]
+  },
+  {
+   "id": "ef1aaff197",
+   "arquivo": "img/ef1aaff197.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "aeroporto à noite",
+    "chuva fria",
+    "malas vazias abertas",
+    "moeda de cobre pequena",
+    "susto",
+    "choque",
+    "turismo",
+    "viagem",
+    "CVC",
+    "ação de centavos",
+    "armadilha"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, extremely shocked with mouth wide open and hands on his cheeks, holding up a single tiny shiny copper coin between two fingers, a huge pile of empty open suitcases in the foreground, inside a luxurious airport departure hall at night with tall glass windows, cold rain outside, airplanes parked on the wet runway, ordinary Brazilian travelers with suitcases walking past, cold bluish light, EXTREME WIDE SHOT from far away, tiny character, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_manha"
+    }
+   ]
+  },
+  {
+   "id": "d77ce3febf",
+   "arquivo": "img/d77ce3febf.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "cozinha de luxo",
+    "pizza gigante fatiada",
+    "cortador de pizza",
+    "lição",
+    "calma",
+    "professor",
+    "luz dourada",
+    "preço baixo é o tamanho da fatia",
+    "quantidade de ações"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, calm and smiling like a teacher, cutting a giant golden pizza into dozens of tiny thin slices with a pizza cutter, the whole pizza stays the same size on a dark marble counter, inside a luxurious warm kitchen with copper pans and dark wood, golden warm light, a few gold coins beside the pizza board, EXTREME WIDE SHOT from far away, tiny character, the giant pizza is huge compared to him, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_manha"
+    }
+   ]
+  },
+  {
+   "id": "42e96e33ad",
+   "arquivo": "img/42e96e33ad.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "campus universitário",
+    "faculdade",
+    "escadaria",
+    "estudantes com mochila",
+    "livros",
+    "moeda pequena",
+    "pôr do sol dourado",
+    "curiosidade",
+    "educação",
+    "Cogna",
+    "Anhanguera"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, curious, holding a small stack of books and a single tiny gold coin, on the grand stone steps of a large private university campus at golden sunset, modern classroom buildings with big windows, ordinary Brazilian students with backpacks walking and chatting, graduation caps on a bench, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_manha"
     }
    ]
   }
