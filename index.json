@@ -66,6 +66,10 @@
     {
      "data": "2026-11-30",
      "video": "2026-11-30_manha"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_almoco"
     }
    ]
   },
@@ -410,6 +414,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_almoco"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_almoco"
     }
    ]
   },
@@ -1000,6 +1008,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_manha_tiktok"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_almoco"
     }
    ]
   },
@@ -2412,6 +2424,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_noite"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_almoco"
     }
    ]
   },
@@ -3142,6 +3158,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_tarde"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_almoco"
     }
    ]
   },
@@ -5000,6 +5020,10 @@
     {
      "data": "2026-12-21",
      "video": "2026-12-21_noite"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_almoco"
     }
    ]
   },
@@ -5395,6 +5419,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_noite2"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_almoco"
     }
    ]
   },
@@ -7386,6 +7414,59 @@
     {
      "data": "2026-12-26",
      "video": "2026-12-26_noite"
+    }
+   ]
+  },
+  {
+   "id": "d05b598e5b",
+   "arquivo": "img/d05b598e5b.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "sede de banco de mármore vermelho e branco",
+    "noite fria com chuva",
+    "fonte de moedas de ouro",
+    "seta vermelha para baixo",
+    "susto",
+    "lucro caindo",
+    "dividendos",
+    "banco",
+    "Santander",
+    "ações de bancos",
+    "luz azul"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shocked with both hands on his hat, looking up at a giant golden fountain of coins in front of a grand red and white marble bank headquarters, the fountain's stream of gold coins is shrinking to a thin trickle while a big red arrow made of light points down above it, cold rainy night with bluish light and wet reflections on the plaza, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_almoco"
+    }
+   ]
+  },
+  {
+   "id": "814c7783c6",
+   "arquivo": "img/814c7783c6.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "sala de reunião de banco à noite",
+    "chuva na janela",
+    "gráfico de barras verdes e vermelha",
+    "relatório dourado",
+    "balanço trimestral",
+    "preocupação",
+    "lucro do trimestre",
+    "banco",
+    "Santander",
+    "luz azul"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried, holding a golden quarterly report folder, inside a luxurious dark wood executive boardroom of a big bank at night, rain on the tall windows, a large glass wall chart with three tall green bars and one much shorter red bar, a calendar page and stacks of gold coins getting smaller on the marble table, cold bluish light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_almoco"
     }
    ]
   }
