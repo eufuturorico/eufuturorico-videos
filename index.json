@@ -278,6 +278,10 @@
     {
      "data": "2026-12-20",
      "video": "2026-12-20_noite"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_tarde"
     }
    ]
   },
@@ -898,6 +902,10 @@
     {
      "data": "2026-12-01",
      "video": "2026-12-01_noite"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_tarde"
     }
    ]
   },
@@ -2741,6 +2749,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_almoco"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_tarde"
     }
    ]
   },
@@ -4909,6 +4921,10 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_manha"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_tarde"
     }
    ]
   },
@@ -4990,6 +5006,10 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_manha"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_tarde"
     }
    ]
   },
@@ -6119,6 +6139,10 @@
     {
      "data": "2026-12-15",
      "video": "2026-12-15_noite"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_tarde"
     }
    ]
   },
@@ -6400,6 +6424,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_manha"
+    },
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_tarde"
     }
    ]
   },
@@ -7467,6 +7495,58 @@
     {
      "data": "2026-12-26",
      "video": "2026-12-26_almoco"
+    }
+   ]
+  },
+  {
+   "id": "ab8fa8fe21",
+   "arquivo": "img/ab8fa8fe21.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "supermercado de luxo à noite",
+    "chuva fria",
+    "carrinho de compras com moedas",
+    "espanto",
+    "susto",
+    "Pão de Açúcar",
+    "varejo alimentar",
+    "ações baratas",
+    "armadilha"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shocked with wide eyes and hands on his head, holding a tiny cracked gold coin, standing in the aisle of a huge elegant supermarket at night, long shelves full of products but a giant shopping cart in front of him is full of cracked broken coins sinking into a dark puddle, cold rainy night seen through big glass windows, cold bluish light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_tarde"
+    }
+   ]
+  },
+  {
+   "id": "44afac4709",
+   "arquivo": "img/44afac4709.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "sala de reunião",
+    "mesa de madeira escura",
+    "credores",
+    "torta dourada fatiada",
+    "fatia encolhendo",
+    "bola de ferro e corrente",
+    "noite chuvosa",
+    "preocupação",
+    "recuperação extrajudicial",
+    "dívida",
+    "diluição"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried, standing next to a long dark wood boardroom table where many faceless grey business figures sit, on the table a giant golden pie is being cut into many tiny slices with silver knives, his own small slice shrinking on a plate in front of him, a heavy iron ball and chain on the floor, rainy night city through tall windows, cold bluish light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-26",
+   "usos": [
+    {
+     "data": "2026-12-26",
+     "video": "2026-12-26_tarde"
     }
    ]
   }
