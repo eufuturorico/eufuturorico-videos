@@ -1,19 +1,19 @@
 {
  "ok": true,
  "dias": 30,
- "desde": "2026-11-26",
+ "desde": "2026-11-27",
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign.",
  "total": {
-  "checkout": 25,
-  "outra": 13,
-  "preco": 308,
-  "teste": 301,
-  "visita": 1633,
-  "rolou": 563,
+  "checkout": 24,
+  "outra": 12,
+  "teste": 299,
+  "visita": 1632,
+  "preco": 309,
+  "rolou": 569,
   "assinatura": 1,
   "renovacao": 1,
   "planos": 5,
-  "viu_teste": 7,
+  "viu_teste": 9,
   "teste_eua": 1,
   "teste_fii": 1,
   "plano_mensal": 1,
@@ -21,23 +21,6 @@
   "teste_sim": 1
  },
  "porDiaOrigem": {
-  "2026-11-26": {
-   "ig": {
-    "checkout": 1,
-    "outra": 1,
-    "teste": 2,
-    "visita": 3
-   },
-   "instagram": {
-    "preco": 1,
-    "teste": 2,
-    "visita": 2
-   },
-   "tiktok": {
-    "teste": 2,
-    "visita": 2
-   }
-  },
   "2026-11-27": {
    "ig": {
     "checkout": 1,
@@ -1112,6 +1095,25 @@
    },
    "direto": {
     "visita": 1
+   }
+  },
+  "2026-12-26": {
+   "youtube.comentario.2026-12-25_noite2": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-25_noite2": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "app.login": {
+    "rolou": 2,
+    "visita": 2,
+    "viu_teste": 2
    }
   }
  }
