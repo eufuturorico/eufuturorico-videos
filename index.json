@@ -1173,6 +1173,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_noite"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite"
     }
    ]
   },
@@ -1886,6 +1890,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_manha"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite"
     }
    ]
   },
@@ -1929,6 +1937,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_ranking"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite"
     }
    ]
   },
@@ -6067,6 +6079,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_almoco"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite"
     }
    ]
   },
@@ -6514,6 +6530,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_manha"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite"
     }
    ]
   },
@@ -6709,6 +6729,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_noite2"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite"
     }
    ]
   },
@@ -6799,6 +6823,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_noite2"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite"
     }
    ]
   },
@@ -7742,6 +7770,61 @@
     {
      "data": "2026-12-27",
      "video": "2026-12-27_manha"
+    }
+   ]
+  },
+  {
+   "id": "83708b8ef5",
+   "arquivo": "img/83708b8ef5.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "sede de banco clássica",
+    "escadaria de mármore",
+    "noite",
+    "chuva fria",
+    "seta vermelha gigante caindo",
+    "moedas e notas espalhadas",
+    "pessoas com guarda-chuva",
+    "susto",
+    "queda da ação",
+    "banco",
+    "Bradesco",
+    "ações de bancos",
+    "perda"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, extremely shocked with mouth wide open and both hands on his hat, standing at the foot of a grand marble staircase in front of a huge classic bank headquarters at night in cold rain, a giant red glowing arrow crashing down the staircase smashing gold coins and stacks of real banknotes that bounce everywhere, Brazilian people with umbrellas looking up worried, blue cold light, puddles reflecting red light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-27",
+   "usos": [
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite"
+    }
+   ]
+  },
+  {
+   "id": "3bd7fd06ee",
+   "arquivo": "img/3bd7fd06ee.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "salão da bolsa de valores de luxo",
+    "cofre de banco",
+    "barras de ouro caindo como dominó",
+    "moedas",
+    "operadores preocupados",
+    "tombo",
+    "queda em um dia",
+    "bancos caem juntos",
+    "ações de bancos",
+    "susto"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, surprised and pushed back with arms up, in the middle of a luxurious stock exchange trading hall at dusk, a giant golden domino line of bank vault doors falling one after another in a row, coins spilling from each vault, traders in suits holding their heads, red light reflections on the marble floor, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-27",
+   "usos": [
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite"
     }
    ]
   }
