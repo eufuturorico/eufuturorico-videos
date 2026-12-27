@@ -1815,6 +1815,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_noite"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite2"
     }
    ]
   },
@@ -2162,6 +2166,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_almoco"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite2"
     }
    ]
   },
@@ -2599,6 +2607,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_ranking"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite2"
     }
    ]
   },
@@ -2989,6 +3001,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_tarde"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite2"
     }
    ]
   },
@@ -3135,6 +3151,10 @@
     {
      "data": "2026-12-22",
      "video": "2026-12-22_noite2"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite2"
     }
    ]
   },
@@ -3393,6 +3413,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_manha"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite2"
     }
    ]
   },
@@ -3424,6 +3448,10 @@
     {
      "data": "2026-12-15",
      "video": "2026-12-15_manha"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite2"
     }
    ]
   },
@@ -7962,6 +7990,57 @@
     {
      "data": "2026-12-27",
      "video": "2026-12-27_tarde"
+    }
+   ]
+  },
+  {
+   "id": "2fe1ae5848",
+   "arquivo": "img/2fe1ae5848.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "salão da bolsa de luxo",
+    "escadaria dourada quebrada",
+    "pastas de empresas caindo",
+    "setas vermelhas para baixo",
+    "chuva",
+    "noite",
+    "susto",
+    "queda",
+    "ações que mais caíram",
+    "só 5 brilhando"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, shocked with wide eyes and hands on his hat, standing on a cracked marble floor of a luxury stock exchange hall at a cold rainy night, dozens of glass company folders and small building models falling down a giant broken golden staircase, huge red neon arrows pointing down on big screens, only five folders glowing gold and floating safely in the air, bluish cold light with rain on tall windows, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-27",
+   "usos": [
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite2"
+    }
+   ]
+  },
+  {
+   "id": "2d68a020c1",
+   "arquivo": "img/2d68a020c1.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "loja de cosméticos e perfumes de luxo",
+    "cofrinho dourado rachado",
+    "seta vermelha",
+    "chuva",
+    "noite",
+    "decepção",
+    "prejuízo",
+    "Natura",
+    "varejo"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, disappointed shaking his head, standing in a luxury cosmetics and perfume boutique at a cold rainy night, elegant shelves with unbranded glass perfume bottles and creams, a cracked golden piggy bank with a red down arrow above the counter, few coins left, closed sign shape without letters, bluish cold light, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-27",
+   "usos": [
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_noite2"
     }
    ]
   }
