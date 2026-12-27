@@ -1399,6 +1399,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_almoco"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_manha"
     }
    ]
   },
@@ -1633,6 +1637,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_noite2"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_manha"
     }
    ]
   },
@@ -4886,6 +4894,10 @@
     {
      "data": "2026-12-10",
      "video": "2026-12-10_noite"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_manha"
     }
    ]
   },
@@ -4970,6 +4982,10 @@
     {
      "data": "2026-12-11",
      "video": "2026-12-11_manha"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_manha"
     }
    ]
   },
@@ -5919,6 +5935,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_noite"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_manha"
     }
    ]
   },
@@ -6253,6 +6273,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_almoco"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_manha"
     }
    ]
   },
@@ -7630,6 +7654,94 @@
     {
      "data": "2026-12-26",
      "video": "2026-12-26_noite2"
+    }
+   ]
+  },
+  {
+   "id": "7e089433c9",
+   "arquivo": "img/7e089433c9.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "supermercado de luxo",
+    "freezer de congelados",
+    "frangos congelados",
+    "etiqueta de preço dourada gigante em branco",
+    "choque",
+    "espanto",
+    "susto",
+    "preço",
+    "Sadia",
+    "MBRF",
+    "alimentos",
+    "ações baratas",
+    "gancho",
+    "luz quente"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, jaw dropped in exaggerated shock, hands on cheeks, staring up at a GIANT shiny BLANK golden price tag (completely blank, smooth, no numbers, no symbols) hanging over an open supermarket freezer full of frozen whole chickens and frozen food boxes, in a premium Brazilian supermarket aisle with glass freezer doors, shelves of rice bags and biscuit packages, ordinary Brazilian shoppers with carts in the background, golden coins scattered on the marble floor, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-27",
+   "usos": [
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_manha"
+    }
+   ]
+  },
+  {
+   "id": "66aa944a7b",
+   "arquivo": "img/66aa944a7b.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "frigorífico",
+    "fábrica de frango congelado",
+    "esteira com frangos",
+    "operários de touca",
+    "noite",
+    "chuva fria",
+    "luz azul",
+    "armadilha de urso dourada com frango",
+    "alerta",
+    "armadilha",
+    "MBRF",
+    "Sadia",
+    "Perdigão",
+    "alimentos",
+    "ação cara"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, worried and cautious, pointing at a big golden bear trap on the floor baited with a shiny frozen chicken, inside a huge modern poultry processing and frozen food factory at night, steel conveyor belts with packaged chickens, workers in white coats and hairnets, cold blue light, light rain on the big windows, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-27",
+   "usos": [
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_manha"
+    }
+   ]
+  },
+  {
+   "id": "0b9effaa04",
+   "arquivo": "img/0b9effaa04.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "armazém de arroz",
+    "pilhas de sacos de arroz",
+    "empilhadeiras",
+    "noite chuvosa",
+    "luz azulada",
+    "bola de ferro com corrente",
+    "preocupação",
+    "dívida alta",
+    "Camil",
+    "alimentos",
+    "porém"
+   ],
+   "prompt": "an original cartoon character: a man with a smooth round pure white head and white gloved hands, thick black eyebrows and simple black dot eyes, black fedora hat with dark grey band, black pinstripe suit, white shirt, red tie, gold wristwatch, glossy premium 3D collectible figure look, struggling and worried, pulling a heavy iron ball and chain attached to a tall pile of rice sacks, inside a giant rice warehouse with towering stacks of white rice sacks, forklifts and Brazilian workers, rainy night outside the open warehouse doors, cold bluish light with some warm lamps, WIDE SHOT, the character is seen full body and SMALL, standing in the lower half of the frame (occupying about one third of the image height), the upper half shows the very detailed environment with clear storytelling details, premium glossy 3D cartoon render like a high end collectible vinyl figure, soft cinematic rim light and warm key light, rich depth of field with creamy bokeh, luxurious materials gold marble dark wood leather glass, ultra detailed background, clear easy to understand visual metaphor, vertical 9:16, no text, no letters, no logos, no brand names",
+   "criada": "2026-12-27",
+   "usos": [
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_manha"
     }
    ]
   }
