@@ -2088,6 +2088,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_noite2"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_tarde"
     }
    ]
   },
@@ -4036,6 +4040,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_manha_tiktok"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_tarde"
     }
    ]
   },
@@ -4459,6 +4467,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_noite2"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_tarde"
     }
    ]
   },
@@ -4645,6 +4657,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_ranking"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_tarde"
     }
    ]
   },
@@ -5550,6 +5566,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_noite2"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_tarde"
     }
    ]
   },
@@ -5843,6 +5863,10 @@
     {
      "data": "2026-12-23",
      "video": "2026-12-23_manha"
+    },
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_tarde"
     }
    ]
   },
@@ -7883,6 +7907,61 @@
     {
      "data": "2026-12-27",
      "video": "2026-12-27_almoco"
+    }
+   ]
+  },
+  {
+   "id": "0d84eadbbc",
+   "arquivo": "img/0d84eadbbc.jpg",
+   "tipo": "gancho",
+   "premium": true,
+   "tags": [
+    "dois bancos",
+    "arranha-céu de vidro com montanha de moedas de ouro",
+    "banco de mármore com poucas moedas",
+    "pôr do sol dourado",
+    "espanto",
+    "surpresa",
+    "BTG",
+    "Banco do Brasil",
+    "ações de bancos",
+    "lucro maior"
+   ],
+   "prompt": "two bank skyscrapers, slim glass tower with gold coin mountain vs wide marble bank with small pile, golden sunset, amazed character",
+   "criada": "2026-12-27",
+   "usos": [
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_tarde"
+    }
+   ]
+  },
+  {
+   "id": "11382ca7a5",
+   "arquivo": "img/11382ca7a5.jpg",
+   "tipo": "cena",
+   "premium": true,
+   "tags": [
+    "fazenda de soja à noite",
+    "chuva fria",
+    "luz azul",
+    "trator",
+    "silos",
+    "moedas escorrendo na lama",
+    "banco de mármore ao fundo",
+    "guarda-chuva",
+    "preocupação",
+    "calote no agro",
+    "inadimplência",
+    "Banco do Brasil",
+    "lucro caiu"
+   ],
+   "prompt": "soybean farm at night in cold blue rain, tractor, silos, gold coins washing away toward marble bank, worried character with umbrella",
+   "criada": "2026-12-27",
+   "usos": [
+    {
+     "data": "2026-12-27",
+     "video": "2026-12-27_tarde"
     }
    ]
   }
