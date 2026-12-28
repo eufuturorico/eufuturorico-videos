@@ -1,15 +1,15 @@
 {
  "ok": true,
  "dias": 30,
- "desde": "2026-11-28",
- "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign.",
+ "desde": "2026-11-29",
+ "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign. webhooks = evento|resultado|plano dos avisos da Kiwify.",
  "total": {
-  "checkout": 23,
-  "outra": 11,
   "preco": 330,
-  "visita": 1668,
-  "teste": 334,
-  "rolou": 609,
+  "teste": 338,
+  "visita": 1669,
+  "checkout": 22,
+  "outra": 10,
+  "rolou": 613,
   "assinatura": 1,
   "renovacao": 1,
   "planos": 8,
@@ -21,18 +21,6 @@
   "teste_sim": 1
  },
  "porDiaOrigem": {
-  "2026-11-28": {
-   "instagram": {
-    "checkout": 1,
-    "preco": 1,
-    "visita": 1
-   },
-   "ig": {
-    "outra": 1,
-    "preco": 1,
-    "visita": 2
-   }
-  },
   "2026-11-29": {
    "instagram": {
     "preco": 1,
@@ -1228,6 +1216,35 @@
     "teste": 2,
     "visita": 2
    }
+  },
+  "2026-12-28": {
+   "youtube.comentario.2026-12-27_noite2": {
+    "preco": 1,
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "youtube.descricao.2026-12-27_noite2": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "robo.youtube.comentario.2026-12-27_noite2": {
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
+   }
+  }
+ },
+ "webhooks": {
+  "order_approved|ativo|mensal": {
+   "n": 1,
+   "ultimo": "2026-12-13"
+  },
+  "subscription_renewed|ativo|mensal": {
+   "n": 1,
+   "ultimo": "2026-12-13"
   }
  }
 }
