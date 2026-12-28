@@ -4,12 +4,12 @@
  "desde": "2026-11-29",
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign. webhooks = evento|resultado|plano dos avisos da Kiwify.",
  "total": {
-  "preco": 330,
-  "teste": 338,
-  "visita": 1669,
+  "preco": 338,
+  "teste": 354,
+  "visita": 1685,
   "checkout": 22,
   "outra": 10,
-  "rolou": 613,
+  "rolou": 629,
   "assinatura": 1,
   "renovacao": 1,
   "planos": 8,
@@ -1218,11 +1218,41 @@
    }
   },
   "2026-12-28": {
+   "robo.youtube.descricao.2026-12-28_almoco": {
+    "preco": 1,
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
+   },
    "youtube.comentario.2026-12-27_noite2": {
     "preco": 1,
     "rolou": 1,
     "teste": 1,
     "visita": 1
+   },
+   "youtube.comentario.2026-12-28_almoco": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.comentario.2026-12-28_manha": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.comentario.2026-12-28_ranking": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.comentario.2026-12-28_tarde": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
    },
    "youtube.descricao.2026-12-27_noite2": {
     "preco": 1,
@@ -1230,7 +1260,30 @@
     "teste": 2,
     "visita": 2
    },
+   "youtube.descricao.2026-12-28_manha": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-28_ranking": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2026-12-28_tarde": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
    "robo.youtube.comentario.2026-12-27_noite2": {
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "youtube.descricao.2026-12-28_almoco": {
     "rolou": 1,
     "teste": 1,
     "visita": 1
