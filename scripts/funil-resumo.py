@@ -9,8 +9,10 @@ perfil = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 dias = d['porDiaOrigem']
 fim = date.fromisoformat(max(dias))
 
-def grupo(s):
+def grupo(s, dia=''):
     if s.startswith('robo'): return 'robôs'
+    # desde 21/12 o anúncio do TikTok chega com ttclid (tiktok.paid.ttclid); 'tiktok.referencia' passa a ser o perfil
+    if s == 'tiktok.referencia' and dia >= '2026-12-21': return 'TikTok perfil'
     if s.startswith('youtube'): return 'YouTube (quase tudo robô)'
     if '.paid' in s or 'ttclid' in s or s == 'tiktok.referencia': return 'anúncios (IG e TikTok)'
     if '.dm' in s: return 'direct'
@@ -23,7 +25,7 @@ def soma(n, antes=0):
     r = defaultdict(Counter)
     for dia, origens in dias.items():
         if a <= date.fromisoformat(dia) <= b:
-            for s, e in origens.items(): r[grupo(s)].update(e)
+            for s, e in origens.items(): r[grupo(s, dia)].update(e)
     return r
 
 def total(r):
@@ -63,6 +65,9 @@ if t['checkout'] >= 10 and not t['venda']:
 for g, e in r.items():
     if e['visita'] >= 200 and not compras(e) and 'robô' not in g:
         al.append(f"{g}: {e['visita']} visitas, {e['checkout']} idas à Kiwify e nenhuma compra")
+tt7 = soma(7)['TikTok perfil']['visita']
+if tt7 < 3:
+    al.append(f"TikTok perfil: {tt7} visita(s) em 7 dias, mesmo com milhares de views: conferir se há link na bio do TikTok e se o vídeo aponta para ele")
 if perfil:
     v = r['Instagram bio e stories']['visita']
     print(f'\nperfil>página: {v} de {perfil} ({pct(v, perfil)})')
