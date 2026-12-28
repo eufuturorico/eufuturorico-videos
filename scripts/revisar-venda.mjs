@@ -37,6 +37,13 @@ for (const f of ['kiwify', 'admin']) {
   const c = readFileSync(new URL(`netlify/functions/${f}.mjs`, raiz), 'utf8').split('\n').filter(l => l.includes('await enviarBoasVindas('));
   if (!c.length || c.some(l => !/siteVenda\(\), .*plano/.test(l))) erros.push(`${f}.mjs: envia as boas-vindas sem informar o plano`);
 }
+// todo evento que o funil registra precisa sair no /api/funil-publico, senão o zero do relatório é falso (abandono e recuperado sumiam até 28/12)
+{
+  const ev = (readFileSync(new URL('netlify/lib/funil.mjs', raiz), 'utf8').match(/EVENTOS = \[([^\]]+)\]/) || [])[1] || '';
+  const ab = (readFileSync(new URL('netlify/functions/funil-publico.mjs', raiz), 'utf8').match(/ABERTOS = \[([^\]]+)\]/) || [])[1] || '';
+  const lista = t => t.match(/'[^']+'/g) || [];
+  for (const e of lista(ev)) if (!lista(ab).includes(e)) erros.push(`funil-publico.mjs: o evento ${e} é registrado mas não sai no relatório público (vira zero falso)`);
+}
 for (const p of ['9,90', '47']) if (!oferta.includes(p)) erros.push(`oferta: preço ${p} não aparece`);
 console.log(`\n${msgs.length} mensagens lidas, ${erros.length} problema(s)`);
 erros.forEach(e => console.log('ERRO ' + e));

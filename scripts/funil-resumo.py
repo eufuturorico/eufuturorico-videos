@@ -43,8 +43,17 @@ for nome, r in (('7 dias', soma(7)), ('7 dias anteriores', soma(7, 7)), ('30 dia
 
 r, t = soma(30), total(soma(30))
 al = []
-if t['checkout'] >= 8 and not t['abandono']:
-    al.append(f"{t['checkout']} idas à Kiwify e nenhum carrinho abandonado recebido: conferir o webhook 'carrinho abandonado' nos DOIS produtos (ou as pessoas saem antes do e-mail)")
+wh = d.get('webhooks') if isinstance(d, dict) else None
+if wh is not None:
+    print('\n## webhooks da Kiwify no período (evento|resultado|plano: quantos, último dia)')
+    for k, v in sorted(wh.items(), key=lambda x: -x[1]['n']): print(f"{k}: {v['n']}, {v['ultimo']}")
+    aband = sum(v['n'] for k, v in wh.items() if any(z in k.split('|')[0] for z in ('abandon', 'refused', 'recusad', 'pix_created', 'billet', 'boleto', 'waiting')))
+    if t['checkout'] >= 8 and not aband:
+        al.append(f"{t['checkout']} idas à Kiwify e a Kiwify não mandou NENHUM aviso de carrinho abandonado ou Pix gerado: ligar esse webhook nos DOIS produtos")
+elif t['checkout'] >= 8 and not t['abandono']:
+    al.append('o funil.json não traz a lista de webhooks: o zero de abandono pode ser de medição (conferir /api/funil-publico)')
+if wh is not None and aband and not t['abandono']:
+    al.append(f"a Kiwify mandou {aband} aviso(s) de abandono/Pix e o funil contou 0: ver resultado desses webhooks (sem e-mail? recusado?) no kiwify.mjs")
 if t['checkout'] >= 10 and compras(t) / t['checkout'] < .1:
     al.append(f"só {compras(t)} compra(s) em {t['checkout']} idas à Kiwify: a perda maior está depois do botão de comprar")
 if t['abandono'] >= 5 and not t['recuperado']:
