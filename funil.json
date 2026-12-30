@@ -7,9 +7,9 @@
   "checkout": 21,
   "outra": 10,
   "preco": 352,
-  "teste": 383,
-  "visita": 1713,
-  "rolou": 661,
+  "teste": 385,
+  "visita": 1715,
+  "rolou": 663,
   "assinatura": 1,
   "renovacao": 1,
   "planos": 8,
@@ -1369,6 +1369,16 @@
     "rolou": 2,
     "teste": 2,
     "visita": 2
+   },
+   "robo.youtube.comentario.2026-12-26_almoco": {
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
+   },
+   "robo.youtube.descricao.2026-12-26_almoco": {
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1
    }
   }
  },
