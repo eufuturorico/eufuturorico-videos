@@ -5,11 +5,11 @@
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign. webhooks = evento|resultado|plano dos avisos da Kiwify.",
  "total": {
   "checkout": 20,
-  "preco": 359,
-  "teste": 399,
-  "visita": 1728,
+  "preco": 363,
+  "teste": 407,
+  "visita": 1736,
   "outra": 8,
-  "rolou": 680,
+  "rolou": 688,
   "assinatura": 1,
   "renovacao": 1,
   "planos": 8,
@@ -1418,6 +1418,32 @@
     "visita": 2
    },
    "youtube.descricao.2026-12-31_tarde": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   }
+  },
+  "2027-01-01": {
+   "youtube.comentario.2027-01-01_almoco": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.comentario.2027-01-01_manha": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2027-01-01_almoco": {
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2
+   },
+   "youtube.descricao.2027-01-01_manha": {
     "preco": 1,
     "rolou": 2,
     "teste": 2,
