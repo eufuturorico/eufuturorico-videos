@@ -1,14 +1,14 @@
 {
  "ok": true,
  "dias": 30,
- "desde": "2026-12-02",
+ "desde": "2026-12-03",
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign. webhooks = evento|resultado|plano dos avisos da Kiwify.",
  "total": {
-  "outra": 9,
-  "preco": 360,
-  "teste": 401,
-  "visita": 1730,
   "checkout": 20,
+  "preco": 359,
+  "teste": 399,
+  "visita": 1728,
+  "outra": 8,
   "rolou": 680,
   "assinatura": 1,
   "renovacao": 1,
@@ -22,14 +22,6 @@
   "teste_rf": 1
  },
  "porDiaOrigem": {
-  "2026-12-02": {
-   "instagram": {
-    "outra": 1,
-    "preco": 1,
-    "teste": 2,
-    "visita": 2
-   }
-  },
   "2026-12-03": {
    "instagram": {
     "checkout": 1,
