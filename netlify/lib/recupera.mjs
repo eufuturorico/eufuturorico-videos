@@ -49,7 +49,7 @@ const MODELOS = [
       P('A maioria das pessoas compra ação pelo preço baixo ou por dica de alguém. Só que preço baixo não é desconto: muita ação "barata" é de empresa que está dando prejuízo.'),
       P('O app faz essa conferência para você em instantes:'),
       L(['se a empresa lucra bem com o dinheiro dos donos', 'se a dívida está sob controle', 'se o preço cabe no lucro', 'se rende mais que a renda fixa (Selic + o risco da bolsa)']),
-      P('…e ainda mostra o preço justo de Graham e a margem de segurança. As outras quase 300 ações, os FIIs, as ações dos EUA e a renda fixa ficam liberadas no app.'),
+      P('…e ainda mostra o preço justo de Graham e a margem de segurança. Quase 300 ações, os FIIs, as ações dos EUA e a renda fixa ficam liberadas no app.'),
       P(`<b>${mensal ? 'R$ 9,90 por mês' : 'R$ 47 uma vez só'}</b> e 7 dias de garantia: se não gostar, você pede o dinheiro de volta.`)
     ],
     botao: 'Terminar meu acesso',

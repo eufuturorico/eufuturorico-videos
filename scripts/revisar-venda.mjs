@@ -27,6 +27,7 @@ for (const { nome, plano, link, m } of msgs) {
   for (const [parte, t] of [['html', semTag(m.html)], ['texto', m.texto], ['assunto', m.assunto]]) {
     const e = t.match(ERRADO[plano]); if (e) erros.push(`${nome} (${plano}, ${parte}): fala "${e[0]}", que não é deste plano`);
     const p = t.match(PROIBIDO); if (p) erros.push(`${nome} (${plano}, ${parte}): termo proibido "${p[0]}"`);
+    if (/\b(as|os) (outr|demais )/i.test(t) && !/\b[A-Z]{4}\d{1,2}\b|Petrobras/.test(t)) erros.push(`${nome} (${plano}, ${parte}): diz "as outras" sem ter citado nenhuma ação antes`);
     if (/undefined|null|NaN|\$\{/.test(t)) erros.push(`${nome} (${plano}, ${parte}): texto quebrado`);
   }
   for (const parte of ['html', 'texto']) if (!link || !m[parte].includes(link)) erros.push(`${nome} (${plano}, ${parte}): não leva para ${link || 'link ausente na oferta'}`);
