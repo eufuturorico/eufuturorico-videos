@@ -1,0 +1,354 @@
+{
+ "gancho": "SALÁRIO:<br><b>R$ 10 MIL</b> OU <b>R$ 2.400</b>?",
+ "gancho_ate": 2.6,
+ "cores": {
+  "r": [
+   "pior",
+   "porém",
+   "nada",
+   "13º"
+  ],
+  "g": [
+   "dobro",
+   "10%",
+   "só 9",
+   "subir"
+  ],
+  "y": [
+   "R$ 10 mil",
+   "R$ 2.400",
+   "sobra",
+   "33%"
+  ],
+  "b": [
+   "método",
+   "régua",
+   "salário"
+  ]
+ },
+ "cenas": [
+  {
+   "cenario": "cidade",
+   "luz": "noite",
+   "titulo": "QUEM GUARDA MELHOR?",
+   "fonte": "Exemplo ilustrativo · 1 moeda = R$ 35",
+   "objetos": [
+    {
+     "tipo": "moedas",
+     "ja": true,
+     "un": 35,
+     "itens": [
+      {
+       "v": 500,
+       "txt": "R$ 500",
+       "rot": "de R$ 10 mil",
+       "cor": "ouro"
+      },
+      {
+       "v": 240,
+       "txt": "R$ 240",
+       "rot": "de R$ 2.400",
+       "cor": "prata",
+       "ja": false,
+       "em": "guarda"
+      }
+     ]
+    }
+   ],
+   "gestos": [
+    [
+     "aponta_esq",
+     "Salário"
+    ],
+    [
+     "duvida",
+     "pior"
+    ],
+    [
+     "pensa",
+     "parece"
+    ]
+   ]
+  },
+  {
+   "cenario": "escritorio",
+   "luz": "dia",
+   "titulo": "CONSEGUIRAM GUARDAR EM 2025",
+   "fonte": "Anbima e Datafolha · Raio X 9ª ed. · 23/04/2026",
+   "objetos": [
+    {
+     "tipo": "numero",
+     "em": "33%",
+     "txt": "33%",
+     "rot": "dos brasileiros"
+    }
+   ],
+   "gestos": [
+    [
+     "triste",
+     "só 33%"
+    ],
+    [
+     "aponta_cima",
+     "três"
+    ]
+   ]
+  },
+  {
+   "cenario": "cofre",
+   "luz": "manha",
+   "titulo": "MÉTODO DA SOBRA",
+   "fonte": "Caderno Eu Futuro Rico · uma régua simples",
+   "objetos": [
+    {
+     "tipo": "placa",
+     "em": "método",
+     "linhas": [
+      {
+       "t": "O que sobrou",
+       "v": "R$",
+       "cor": "g",
+       "em": "o que sobrou"
+      },
+      {
+       "t": "÷ salário",
+       "v": "= %",
+       "cor": "b",
+       "em": "dividido"
+      }
+     ]
+    }
+   ],
+   "gestos": [
+    [
+     "pensa",
+     "método"
+    ],
+    [
+     "aponta_esq",
+     "sobrou"
+    ],
+    [
+     "calma",
+     "Rico confere"
+    ]
+   ]
+  },
+  {
+   "cenario": "sala",
+   "luz": "dia",
+   "titulo": "A CONTA DOS DOIS",
+   "fonte": "Exemplo ilustrativo · sobra ÷ salário",
+   "objetos": [
+    {
+     "tipo": "barras",
+     "em": "Dá 5%",
+     "itens": [
+      {
+       "v": 5,
+       "txt": "5%",
+       "rot": "de R$ 10 mil",
+       "cor": "vermelho",
+       "em": "Dá 5%"
+      },
+      {
+       "v": 10,
+       "txt": "10%",
+       "rot": "de R$ 2.400",
+       "cor": "verde",
+       "em": "Dá 10%"
+      }
+     ]
+    }
+   ],
+   "gestos": [
+    [
+     "aponta_esq",
+     "R$ 500"
+    ],
+    [
+     "surpresa",
+     "O dobro"
+    ]
+   ]
+  },
+  {
+   "cenario": "montanha",
+   "luz": "tarde",
+   "titulo": "1 MÊS DE GASTO GUARDADO",
+   "fonte": "R$ 9.500 ÷ R$ 500 · R$ 2.160 ÷ R$ 240",
+   "objetos": [
+    {
+     "tipo": "barras",
+     "em": "Para juntar",
+     "itens": [
+      {
+       "v": 19,
+       "txt": "19 meses",
+       "rot": "gasta 9.500",
+       "cor": "vermelho",
+       "em": "19 meses"
+      },
+      {
+       "v": 9,
+       "txt": "9 meses",
+       "rot": "gasta 2.160",
+       "cor": "verde",
+       "em": "só 9"
+      }
+     ]
+    }
+   ],
+   "gestos": [
+    [
+     "pensa",
+     "Agora vem"
+    ],
+    [
+     "aponta_dir",
+     "19 meses"
+    ],
+    [
+     "surpresa",
+     "só 9"
+    ]
+   ]
+  },
+  {
+   "cenario": "mercado",
+   "luz": "tempestade",
+   "titulo": "ONDE A CONTA ENGANA",
+   "fonte": "Exemplo ilustrativo · dezembro tem 13º",
+   "objetos": [
+    {
+     "tipo": "placa",
+     "em": "Em reais",
+     "linhas": [
+      {
+       "t": "Em reais",
+       "v": "500 > 240",
+       "cor": "y",
+       "em": "Em reais"
+      },
+      {
+       "t": "Sem sobra",
+       "v": "não é culpa",
+       "cor": "b",
+       "em": "não sobra"
+      },
+      {
+       "t": "13º salário",
+       "v": "tira da conta",
+       "cor": "r",
+       "em": "13º"
+      }
+     ]
+    }
+   ],
+   "gestos": [
+    [
+     "alerta",
+     "porém"
+    ],
+    [
+     "calma",
+     "culpa"
+    ],
+    [
+     "alerta",
+     "13º"
+    ]
+   ]
+  },
+  {
+   "cenario": "escritorio",
+   "luz": "manha",
+   "titulo": "PASSO DE 5 MINUTOS",
+   "fonte": "Use o holerite e o extrato de dezembro",
+   "objetos": [
+    {
+     "tipo": "placa",
+     "em": "Salário de dezembro",
+     "linhas": [
+      {
+       "t": "Salário de dezembro",
+       "v": "R$ ___",
+       "cor": "b",
+       "em": "Salário de dezembro"
+      },
+      {
+       "t": "− gasto do mês",
+       "v": "R$ ___",
+       "cor": "r",
+       "em": "menos o gasto"
+      },
+      {
+       "t": "÷ salário",
+       "v": "= sua %",
+       "cor": "g",
+       "em": "dividido"
+      }
+     ]
+    }
+   ],
+   "gestos": [
+    [
+     "aponta_dir",
+     "Salário"
+    ],
+    [
+     "salva",
+     "régua"
+    ]
+   ]
+  },
+  {
+   "cenario": "praia",
+   "luz": "tarde",
+   "titulo": "RESUMO PARA SALVAR",
+   "fonte": "Anbima/Datafolha 2026 · exemplos ilustrativos",
+   "objetos": [
+    {
+     "tipo": "placa",
+     "em": "Salva",
+     "linhas": [
+      {
+       "t": "Método",
+       "v": "SOBRA",
+       "cor": "y"
+      },
+      {
+       "t": "Conta",
+       "v": "sobra÷salário",
+       "cor": "b"
+      },
+      {
+       "t": "R$ 240 de R$ 2.400",
+       "v": "10%",
+       "cor": "g"
+      },
+      {
+       "t": "Dezembro",
+       "v": "sem o 13º",
+       "cor": "r"
+      }
+     ]
+    }
+   ],
+   "gestos": [
+    [
+     "salva",
+     "Salva"
+    ],
+    [
+     "aponta_esq",
+     "Comenta"
+    ],
+    [
+     "calma",
+     "olha de novo"
+    ]
+   ]
+  }
+ ]
+}
