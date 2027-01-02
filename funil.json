@@ -1,18 +1,18 @@
 {
  "ok": true,
  "dias": 30,
- "desde": "2026-12-03",
+ "desde": "2026-12-04",
  "nota": "Só contagens (sem nomes, e-mails ou valores). venda = plano vitalício, assinatura = nova assinatura mensal. Origem = utm_source.utm_medium.utm_campaign. webhooks = evento|resultado|plano dos avisos da Kiwify.",
  "total": {
-  "checkout": 20,
-  "preco": 363,
-  "teste": 408,
-  "visita": 1737,
+  "preco": 359,
+  "teste": 400,
+  "visita": 1729,
+  "checkout": 19,
   "outra": 8,
-  "rolou": 689,
+  "rolou": 690,
   "assinatura": 1,
   "renovacao": 1,
-  "planos": 8,
+  "planos": 9,
   "viu_teste": 11,
   "teste_eua": 2,
   "teste_fii": 2,
@@ -22,19 +22,6 @@
   "teste_rf": 1
  },
  "porDiaOrigem": {
-  "2026-12-03": {
-   "instagram": {
-    "checkout": 1,
-    "preco": 1,
-    "teste": 1,
-    "visita": 1
-   },
-   "youtube": {
-    "preco": 4,
-    "teste": 8,
-    "visita": 8
-   }
-  },
   "2026-12-04": {
    "youtube.comentario.2026-12-04_manha": {
     "preco": 1,
@@ -1425,6 +1412,14 @@
    }
   },
   "2027-01-01": {
+   "ig.social": {
+    "planos": 1,
+    "preco": 1,
+    "rolou": 2,
+    "teste": 2,
+    "visita": 2,
+    "viu_teste": 1
+   },
    "youtube.comentario.2027-01-01_almoco": {
     "preco": 1,
     "rolou": 2,
@@ -1448,12 +1443,6 @@
     "rolou": 2,
     "teste": 2,
     "visita": 2
-   },
-   "ig.social": {
-    "rolou": 1,
-    "teste": 1,
-    "visita": 1,
-    "viu_teste": 1
    }
   }
  },
