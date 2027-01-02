@@ -6,14 +6,14 @@
  "total": {
   "checkout": 20,
   "preco": 363,
-  "teste": 407,
-  "visita": 1736,
+  "teste": 408,
+  "visita": 1737,
   "outra": 8,
-  "rolou": 688,
+  "rolou": 689,
   "assinatura": 1,
   "renovacao": 1,
   "planos": 8,
-  "viu_teste": 10,
+  "viu_teste": 11,
   "teste_eua": 2,
   "teste_fii": 2,
   "plano_mensal": 2,
@@ -1448,6 +1448,12 @@
     "rolou": 2,
     "teste": 2,
     "visita": 2
+   },
+   "ig.social": {
+    "rolou": 1,
+    "teste": 1,
+    "visita": 1,
+    "viu_teste": 1
    }
   }
  },
